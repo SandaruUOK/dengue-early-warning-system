@@ -1,0 +1,14 @@
+{
+  "Outer_Year": 2022,
+  "Feature_Set": "A",
+  "Candidate_ID": "C06",
+  "Passed_RDHS": 26,
+  "Failed_RDHS": 0,
+  "Status": "COMPLETE",
+  "MAE": 17.56935646552807,
+  "RMSE": 29.39696468319923,
+  "Bias": 0.18182719668196967,
+  "Negative_Predictions": 115.0,
+  "Records": 1274.0,
+  "MLflow_Run_ID": "b563ab716c114b76aad4318c872c37c9"
+}

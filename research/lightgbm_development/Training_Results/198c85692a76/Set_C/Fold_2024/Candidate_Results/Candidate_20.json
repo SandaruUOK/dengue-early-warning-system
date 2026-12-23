@@ -1,0 +1,52 @@
+{
+    "Config_SHA256": "198c85692a769b8d8c54b6655d663560cda43fdbee0519cf2d2e7676161ee9cb",
+    "Feature_Set": "C",
+    "Outer_Fold": 2024,
+    "Candidate_ID": 20,
+    "Parameters": {
+        "subsample": 1.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.1,
+        "num_leaves": 15,
+        "n_estimators": 100,
+        "min_child_samples": 20,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "colsample_bytree": 1.0,
+        "subsample_freq": 0
+    },
+    "Inner_Metrics": [
+        {
+            "Inner_Fold": 2021,
+            "N": 1248,
+            "MAE": 12.822655352801752,
+            "RMSE": 27.760291881802278,
+            "Bias": 4.8930257210353085,
+            "Negative_Predictions": 47
+        },
+        {
+            "Inner_Fold": 2022,
+            "N": 1274,
+            "MAE": 16.080967169814627,
+            "RMSE": 27.758394916484992,
+            "Bias": 5.177935460109061,
+            "Negative_Predictions": 17
+        },
+        {
+            "Inner_Fold": 2023,
+            "N": 1248,
+            "MAE": 29.5683539354704,
+            "RMSE": 63.18800054200897,
+            "Bias": -1.1311614819348448,
+            "Negative_Predictions": 22
+        }
+    ],
+    "Pooled_Metrics": {
+        "N": 3770,
+        "MAE": 19.467143704537794,
+        "RMSE": 42.862815842776506,
+        "Bias": 2.995091869118388,
+        "Negative_Predictions": 86
+    },
+    "Duration_Seconds": 2.8917293499998777
+}

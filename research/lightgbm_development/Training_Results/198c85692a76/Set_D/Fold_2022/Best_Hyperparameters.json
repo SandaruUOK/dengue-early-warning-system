@@ -1,0 +1,41 @@
+{
+    "Candidate_ID": 1,
+    "Tuned_Parameters": {
+        "subsample": 1.0,
+        "reg_lambda": 0.1,
+        "reg_alpha": 0.0,
+        "num_leaves": 31,
+        "n_estimators": 100,
+        "min_child_samples": 20,
+        "max_depth": -1,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 0
+    },
+    "Complete_Model_Parameters": {
+        "objective": "regression",
+        "boosting_type": "gbdt",
+        "random_state": 42,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "deterministic": true,
+        "force_col_wise": true,
+        "subsample": 1.0,
+        "reg_lambda": 0.1,
+        "reg_alpha": 0.0,
+        "num_leaves": 31,
+        "n_estimators": 100,
+        "min_child_samples": 20,
+        "max_depth": -1,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 0
+    },
+    "Inner_Validation_Metrics": {
+        "N": 3744,
+        "MAE": 22.195680581736635,
+        "RMSE": 53.58748731325764,
+        "Bias": 5.636008341543771,
+        "Negative_Predictions": 5
+    }
+}

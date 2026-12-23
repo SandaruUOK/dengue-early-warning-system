@@ -1,0 +1,11 @@
+Reference,Metric,Block_Lengths_Tested,CI_Below_Zero_Count,Consistent_Across_Block_Lengths
+LightGBM_A,MAE,3,3,True
+LightGBM_A,RMSE,3,3,True
+LightGBM_B,MAE,3,3,True
+LightGBM_B,RMSE,3,3,True
+LightGBM_D,MAE,3,3,True
+LightGBM_D,RMSE,3,3,True
+Persistence,MAE,3,0,False
+Persistence,RMSE,3,0,False
+Recent_3_Week_Mean,MAE,3,0,False
+Recent_3_Week_Mean,RMSE,3,0,False

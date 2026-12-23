@@ -1,0 +1,18 @@
+test_conflicting_duplicate_is_rejected (test_original_phase1_snapshot.PipelineTests.test_conflicting_duplicate_is_rejected) ... ok
+test_exact_duplicate_deduped (test_original_phase1_snapshot.PipelineTests.test_exact_duplicate_deduped) ... ok
+test_exact_t_plus_four_and_lag_values (test_original_phase1_snapshot.PipelineTests.test_exact_t_plus_four_and_lag_values) ... ok
+test_gap_does_not_make_false_lag_or_target (test_original_phase1_snapshot.PipelineTests.test_gap_does_not_make_false_lag_or_target) ... ok
+test_no_cross_district_lag (test_original_phase1_snapshot.PipelineTests.test_no_cross_district_lag) ... ok
+test_weather_lag_12_avoids_irregular_week_gap (test_original_phase1_snapshot.PipelineTests.test_weather_lag_12_avoids_irregular_week_gap) ... ok
+test_weather_lags_1_through_12 (test_original_phase1_snapshot.PipelineTests.test_weather_lags_1_through_12) ... ok
+test_32_serialized_outer_references (test_phase1_v4.DevelopmentTests.test_32_serialized_outer_references) ... ok
+test_all_model_feature_configurations (test_phase1_v4.DevelopmentTests.test_all_model_feature_configurations) ... ok
+test_audit (test_phase1_v4.DevelopmentTests.test_audit) ... ok
+test_calendar_policy_synthetic_only (test_phase1_v4.DevelopmentTests.test_calendar_policy_synthetic_only) ... ok
+test_each_saved_split_and_train_only_transformer (test_phase1_v4.DevelopmentTests.test_each_saved_split_and_train_only_transformer) ... ok
+test_protected_rows_not_loaded_into_cleaner (test_phase1_v4.DevelopmentTests.test_protected_rows_not_loaded_into_cleaner) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 12.793s
+
+OK

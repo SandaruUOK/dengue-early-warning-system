@@ -1,0 +1,580 @@
+{
+  "status": "PASS",
+  "outer_folds": 4,
+  "inner_folds": 12,
+  "n_outer_validation": 4914,
+  "version": "4-development-document-corrected",
+  "representation": "document",
+  "cutoff_confirmation": "PENDING",
+  "fold_reports": [
+    {
+      "outer_fold": 2021,
+      "inner_fold": null,
+      "train": 6396,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2021,
+      "inner_fold": 2018,
+      "train": 2340,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2021,
+      "inner_fold": 2019,
+      "train": 3692,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2021,
+      "inner_fold": 2020,
+      "train": 5044,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "inner_fold": null,
+      "train": 7748,
+      "validation": 1274,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "inner_fold": 2019,
+      "train": 3692,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "inner_fold": 2020,
+      "train": 5044,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "inner_fold": 2021,
+      "train": 6396,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "inner_fold": null,
+      "train": 9126,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "inner_fold": 2020,
+      "train": 5044,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "inner_fold": 2021,
+      "train": 6396,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "inner_fold": 2022,
+      "train": 7748,
+      "validation": 1274,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "inner_fold": null,
+      "train": 10478,
+      "validation": 1144,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "inner_fold": 2021,
+      "train": 6396,
+      "validation": 1248,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "inner_fold": 2022,
+      "train": 7748,
+      "validation": 1274,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "inner_fold": 2023,
+      "train": 9126,
+      "validation": 1248,
+      "verification": "PASS"
+    }
+  ],
+  "outer_reference_datasets_checked": 32,
+  "outer_reference_checks": [
+    {
+      "outer_fold": 2021,
+      "split": "train",
+      "set": "A",
+      "rows": 6396,
+      "features": 34,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2021,
+      "split": "train",
+      "set": "B",
+      "rows": 6396,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2021,
+      "split": "train",
+      "set": "C",
+      "rows": 6396,
+      "features": 61,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2021,
+      "split": "train",
+      "set": "D",
+      "rows": 6396,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2021,
+      "split": "validation",
+      "set": "A",
+      "rows": 1248,
+      "features": 34,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2021,
+      "split": "validation",
+      "set": "B",
+      "rows": 1248,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2021,
+      "split": "validation",
+      "set": "C",
+      "rows": 1248,
+      "features": 61,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2021,
+      "split": "validation",
+      "set": "D",
+      "rows": 1248,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "split": "train",
+      "set": "A",
+      "rows": 7748,
+      "features": 34,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "split": "train",
+      "set": "B",
+      "rows": 7748,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "split": "train",
+      "set": "C",
+      "rows": 7748,
+      "features": 61,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "split": "train",
+      "set": "D",
+      "rows": 7748,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "split": "validation",
+      "set": "A",
+      "rows": 1274,
+      "features": 34,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "split": "validation",
+      "set": "B",
+      "rows": 1274,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "split": "validation",
+      "set": "C",
+      "rows": 1274,
+      "features": 61,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2022,
+      "split": "validation",
+      "set": "D",
+      "rows": 1274,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "split": "train",
+      "set": "A",
+      "rows": 9126,
+      "features": 34,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "split": "train",
+      "set": "B",
+      "rows": 9126,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "split": "train",
+      "set": "C",
+      "rows": 9126,
+      "features": 61,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "split": "train",
+      "set": "D",
+      "rows": 9126,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "split": "validation",
+      "set": "A",
+      "rows": 1248,
+      "features": 34,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "split": "validation",
+      "set": "B",
+      "rows": 1248,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "split": "validation",
+      "set": "C",
+      "rows": 1248,
+      "features": 61,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2023,
+      "split": "validation",
+      "set": "D",
+      "rows": 1248,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "split": "train",
+      "set": "A",
+      "rows": 10478,
+      "features": 34,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "split": "train",
+      "set": "B",
+      "rows": 10478,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "split": "train",
+      "set": "C",
+      "rows": 10478,
+      "features": 61,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "split": "train",
+      "set": "D",
+      "rows": 10478,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "split": "validation",
+      "set": "A",
+      "rows": 1144,
+      "features": 34,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "split": "validation",
+      "set": "B",
+      "rows": 1144,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "split": "validation",
+      "set": "C",
+      "rows": 1144,
+      "features": 61,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    },
+    {
+      "outer_fold": 2024,
+      "split": "validation",
+      "set": "D",
+      "rows": 1144,
+      "features": 37,
+      "feature_order_exact": true,
+      "record_metadata_target_exact": true,
+      "maximum_absolute_feature_difference": 0.0,
+      "verification": "PASS"
+    }
+  ],
+  "source_sha256": "c73ca1c73a0b1c64abcc5d4ed1090d05c3c61c1ec195f918f6d96f3f82de329e",
+  "clean_development_audit": {
+    "source_rows": 12142,
+    "clean_rows": 12142,
+    "base_columns": [
+      "Year",
+      "Month",
+      "Week_No",
+      "Week_Start",
+      "Week_End",
+      "District",
+      "Zone",
+      "Avg_Temp_C",
+      "Avg_Humidity_pct",
+      "Total_Rainfall_mm",
+      "Dengue Cases"
+    ],
+    "district_count": 26,
+    "district_names": [
+      "Ampara",
+      "Anuradhapura",
+      "Badulla",
+      "Batticaloa",
+      "Colombo",
+      "Galle",
+      "Gampaha",
+      "Hambantota",
+      "Jaffna",
+      "Kalmunai",
+      "Kalutara",
+      "Kandy",
+      "Kegalle",
+      "Kilinochchi",
+      "Kurunegala",
+      "Mannar",
+      "Matale",
+      "Matara",
+      "Moneragala",
+      "Mullaitivu",
+      "Nuwara Eliya",
+      "Polonnaruwa",
+      "Puttalam",
+      "Ratnapura",
+      "Trincomalee",
+      "Vavuniya"
+    ],
+    "first_week_start": "2015-12-26",
+    "latest_week_start": "2024-11-30",
+    "latest_week_end": "2024-12-06",
+    "exact_duplicates_removed": 0,
+    "non_numeric_value_counts": {
+      "Year": 0,
+      "Week_No": 0,
+      "Avg_Temp_C": 0,
+      "Avg_Humidity_pct": 0,
+      "Total_Rainfall_mm": 0,
+      "Dengue Cases": 0
+    },
+    "missing_weather_counts": {
+      "Avg_Temp_C": 0,
+      "Avg_Humidity_pct": 0,
+      "Total_Rainfall_mm": 0
+    },
+    "unexpected_week_lengths": 0,
+    "non_7_day_intervals": 0,
+    "non_7_day_interval_examples": [],
+    "numeric_out_of_range_flags": {
+      "rainfall_negative": 0,
+      "humidity_outside_0_to_100": 0,
+      "temperature_outside_minus20_to_60": 0
+    },
+    "caution": "Source Year/Month/Week_No are retained as reporting labels; week gaps are flagged, not auto-filled."
+  },
+  "document_reference_reconstruction": "PASS",
+  "feature_counts": {
+    "A": 34,
+    "B": 37,
+    "C": 61,
+    "D": 37
+  },
+  "unique_model_features": 64,
+  "exact_feature_order": "PASS",
+  "document_ohe_and_seasonality": "PASS",
+  "independent_raw_lags": "PASS",
+  "raw_targets_and_28_day_horizon": "PASS",
+  "archived_inner_membership": "PASS",
+  "independent_inner_transformer_fits": "PASS",
+  "training_only_rainfall_anomalies": "PASS",
+  "post_cutoff_outcome_columns_loaded": false,
+  "protected_test_data_used_in_features_or_labels": false,
+  "model_training_performed": false,
+  "local_regression_tests": {
+    "v4_tests": 6,
+    "original_v3_tests": 7,
+    "total_passed": 13,
+    "status": "PASS"
+  },
+  "synthetic_calendar_transition": "PASS \u2014 28-day development and four-reporting-week policy tested separately",
+  "all_candidate_model_feature_configurations": "PASS \u2014 12 selectable combinations; no estimator fitting",
+  "serialized_outer_reference_checks": "PASS \u2014 32 datasets",
+  "original_v3_source_sha256": "fef605b007b000f721f8c79add62b8b369bd37f31b014456eb26c68b8d663ff9",
+  "previous_geographic_package_sha256": "e5b71db131fc150a90bad08efce8e93c3e84951e1357de552f91a4b15f76cefa"
+}

@@ -1,0 +1,13 @@
+{
+  "Inner_Checkpoints": 240,
+  "Verified_Outer_Models": 416,
+  "Outer_Validation_Groups": 16,
+  "Validation_Predictions": 19656,
+  "District_Performance_Records": 104,
+  "Best_Feature_Set": "A",
+  "MAE": 19.69060161200336,
+  "RMSE": 40.884032563195134,
+  "Protected_Test_Data_Used": false,
+  "Final_Deployment_Model_Trained": false,
+  "Status": "PASS"
+}

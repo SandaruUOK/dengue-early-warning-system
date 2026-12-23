@@ -1,0 +1,14 @@
+{
+  "Outer_Year": 2024,
+  "Feature_Set": "B",
+  "Candidate_ID": "C05",
+  "Passed_RDHS": 26,
+  "Failed_RDHS": 0,
+  "Status": "COMPLETE",
+  "MAE": 15.090113404800976,
+  "RMSE": 28.75165850303527,
+  "Bias": 9.301754261146352,
+  "Negative_Predictions": 7.0,
+  "Records": 1144.0,
+  "MLflow_Run_ID": "34b7e4025e564e89a451bff05e040825"
+}

@@ -1,0 +1,6 @@
+Method,Lowest MAE,Lowest RMSE
+LightGBM_C,5,3
+ElasticNet_C,5,8
+SARIMAX_A,0,4
+Mean3,11,10
+Persistence,5,1

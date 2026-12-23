@@ -1,0 +1,10 @@
+{
+    "evaluation_run_id": "e4d88465df934d06b2040d72ac847861",
+    "training_run_id": "24ad16974e86401293d3bb8870f9abe7",
+    "experiment_id": "1",
+    "registered_model": "Dengue_LightGBM_Set_C_v2_1",
+    "registered_model_version": "1",
+    "evaluation_status": "Completed",
+    "protected_targets_accessed": true,
+    "completed_at_utc": "2026-12-23T06:14:13.602047+00:00"
+}

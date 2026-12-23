@@ -1,0 +1,360 @@
+{
+    "package_name": "Final_LightGBM_v2_1_20261223_034331_e395dbe9.zip",
+    "registered_model": "Dengue_LightGBM_Set_C_v2_1",
+    "model_version": "1",
+    "evaluation_run_id": "e4d88465df934d06b2040d72ac847861",
+    "file_count": 70,
+    "contains_evaluation_case_counts": true,
+    "files": [
+        {
+            "file": "Final_Artifact_Verification.json",
+            "size_bytes": 1353,
+            "sha256": "a64b3fd01259e67c5097d0704724d1c516a2172a92b44262a345c05d4fce35e6"
+        },
+        {
+            "file": "Final_Candidate_Ranking.csv",
+            "size_bytes": 2403,
+            "sha256": "517a7f6ee287b0c4695a227e7bbde44c257bcce985953a2930d6ebb689379886"
+        },
+        {
+            "file": "Final_Configuration_Lock.json",
+            "size_bytes": 1082,
+            "sha256": "5f4a1cd92508f6dc6bc3931e5a785e3c463bba4299f3cacbcc7622f659df39ef"
+        },
+        {
+            "file": "Final_Feature_Specification.json",
+            "size_bytes": 3237,
+            "sha256": "71d6212b5081f444e942b2cf2aa221a699010d32c17bda7fa235b9ba62bc622b"
+        },
+        {
+            "file": "Final_Figures/Figure_01_Regression_Comparison.png",
+            "size_bytes": 119455,
+            "sha256": "67930cd08509aa3034961b99651f479da60ba258a0446b45fd23863cb6c1852f"
+        },
+        {
+            "file": "Final_Figures/Figure_02_Alert_Comparison.png",
+            "size_bytes": 96662,
+            "sha256": "84a6739936e4b4293973d70b6061e23e320694c410f1f6ad78811765747719f6"
+        },
+        {
+            "file": "Final_Figures/Figure_03_Confusion_Matrices.png",
+            "size_bytes": 118677,
+            "sha256": "9aa8ea8bc0c8fda3b4efc6c5cccb1d6a40f2bb0ff1277cd66e0b95f3f65ba77c"
+        },
+        {
+            "file": "Final_Figures/Figure_04_Weekly_Case_Forecasts.png",
+            "size_bytes": 695466,
+            "sha256": "1b8a893cc27384c2f76357a11d4613c329168b6cfe5d2dcbf9cb2bbd81d761c8"
+        },
+        {
+            "file": "Final_Figures/Figure_05_Bootstrap_Confidence_Intervals.png",
+            "size_bytes": 269006,
+            "sha256": "7f4c572c89fa6326058ed4d88b1dcd8c3509720f4398f46d1c83d124fd66a3fc"
+        },
+        {
+            "file": "Final_Hyperparameters.json",
+            "size_bytes": 923,
+            "sha256": "995a5812ac85ebfd0fd539a823ca370e8c6bd11856e39d8d0980e08803f88101"
+        },
+        {
+            "file": "Final_LightGBM_Model.joblib",
+            "size_bytes": 325460,
+            "sha256": "92b523f6bc57f2c5264e39ee6527ac0ba33df1ea422b346ae12b4176877f0d10"
+        },
+        {
+            "file": "Final_LightGBM_Model.txt",
+            "size_bytes": 323929,
+            "sha256": "0c8459317ba241d58d20dc377624ff03f5931a58cd829da1989e8c77e146d30f"
+        },
+        {
+            "file": "Final_Training_Dataset.csv",
+            "size_bytes": 4173123,
+            "sha256": "2b4c4838d346dfbe1d523509f166721c6df723e8b6cc7a861329762f76bdee68"
+        },
+        {
+            "file": "Final_Transformers.joblib",
+            "size_bytes": 12096,
+            "sha256": "0dc66af6f6f8d1e92f358147fa45bbfde5d294fda302d04d43707dda0ee9f295"
+        },
+        {
+            "file": "Final_Tuning_Results.csv",
+            "size_bytes": 13767,
+            "sha256": "01407dc1d3c8562f1cf55ffefdbef2816fa74d4bee9bfd4690bb38b4cb5d35ed"
+        },
+        {
+            "file": "Final_Unseen_Evaluation_Run.json",
+            "size_bytes": 377,
+            "sha256": "dd2224a75b492277350a9afe3fad33bb56b62f239c059318b2a442ad7741c033"
+        },
+        {
+            "file": "Final_Unseen_Evaluation_Summary.csv",
+            "size_bytes": 652,
+            "sha256": "9c4982d17f26467020f884d6f0972c3ae978e6138497b55907442de6873d21c9"
+        },
+        {
+            "file": "MLflow_Artifacts/24ad16974e86401293d3bb8870f9abe7/artifacts/Final_Feature_Specification.json",
+            "size_bytes": 3237,
+            "sha256": "71d6212b5081f444e942b2cf2aa221a699010d32c17bda7fa235b9ba62bc622b"
+        },
+        {
+            "file": "MLflow_Artifacts/24ad16974e86401293d3bb8870f9abe7/artifacts/Final_Hyperparameters.json",
+            "size_bytes": 923,
+            "sha256": "995a5812ac85ebfd0fd539a823ca370e8c6bd11856e39d8d0980e08803f88101"
+        },
+        {
+            "file": "MLflow_Artifacts/496269f0360b4585b73b867903521716/artifacts/Final_Candidate_Ranking.csv",
+            "size_bytes": 2403,
+            "sha256": "517a7f6ee287b0c4695a227e7bbde44c257bcce985953a2930d6ebb689379886"
+        },
+        {
+            "file": "MLflow_Artifacts/496269f0360b4585b73b867903521716/artifacts/Final_Hyperparameters.json",
+            "size_bytes": 923,
+            "sha256": "995a5812ac85ebfd0fd539a823ca370e8c6bd11856e39d8d0980e08803f88101"
+        },
+        {
+            "file": "MLflow_Artifacts/496269f0360b4585b73b867903521716/artifacts/Final_Tuning_Results.csv",
+            "size_bytes": 13767,
+            "sha256": "01407dc1d3c8562f1cf55ffefdbef2816fa74d4bee9bfd4690bb38b4cb5d35ed"
+        },
+        {
+            "file": "MLflow_Artifacts/5e9df371c76f4fc0a9f0b094b76f7b26/artifacts/Unseen_Prediction_Lock.json",
+            "size_bytes": 607,
+            "sha256": "0846f4b950de10d9078b2342b08e3e98c551a58157d7f34cb5b7494fbd434feb"
+        },
+        {
+            "file": "MLflow_Artifacts/5e9df371c76f4fc0a9f0b094b76f7b26/artifacts/Unseen_Predictions_LOCKED.csv",
+            "size_bytes": 245156,
+            "sha256": "a88d9fb28d5fb15608ed6b57668b69b699f5d09f833db581b4a7a1a09b365a7e"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/evaluation_reports/Final_Unseen_Evaluation_Summary.csv",
+            "size_bytes": 652,
+            "sha256": "9c4982d17f26467020f884d6f0972c3ae978e6138497b55907442de6873d21c9"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/evaluation_reports/Outbreak_Thresholds_LOCKED.csv",
+            "size_bytes": 21872,
+            "sha256": "8a89a56172a89575fa11355a88dbdd357ecf0950d7bc6fcded679b5990e5fa49"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/evaluation_reports/Unseen_Block_Bootstrap_Metrics.csv",
+            "size_bytes": 5221,
+            "sha256": "fb89331bb1e6b88ea9dd0e8b11c52fc3d8901be8ff6900039c3cc3893b634c5f"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/evaluation_reports/Unseen_Block_Bootstrap_Paired_Comparisons.csv",
+            "size_bytes": 3681,
+            "sha256": "4564f1cd39b71601fe5b9d197db7fd06909332971087bc9e0cded52d727ef40f"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/evaluation_reports/Unseen_Bootstrap_Configuration.json",
+            "size_bytes": 356,
+            "sha256": "3be44334d78d484bfe0a36553b41a9e764f7c348301afa65484e090862853556"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/evaluation_reports/Unseen_Outbreak_Alert_Metrics.csv",
+            "size_bytes": 27420,
+            "sha256": "15ecb924b7421a2edc0cd0226c6cdbd4164775315f4d53538f36e1920f7cb1ef"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/figures/Figure_01_Regression_Comparison.png",
+            "size_bytes": 119455,
+            "sha256": "67930cd08509aa3034961b99651f479da60ba258a0446b45fd23863cb6c1852f"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/figures/Figure_02_Alert_Comparison.png",
+            "size_bytes": 96662,
+            "sha256": "84a6739936e4b4293973d70b6061e23e320694c410f1f6ad78811765747719f6"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/figures/Figure_03_Confusion_Matrices.png",
+            "size_bytes": 118677,
+            "sha256": "9aa8ea8bc0c8fda3b4efc6c5cccb1d6a40f2bb0ff1277cd66e0b95f3f65ba77c"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/figures/Figure_04_Weekly_Case_Forecasts.png",
+            "size_bytes": 695466,
+            "sha256": "1b8a893cc27384c2f76357a11d4613c329168b6cfe5d2dcbf9cb2bbd81d761c8"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/figures/Figure_05_Bootstrap_Confidence_Intervals.png",
+            "size_bytes": 269006,
+            "sha256": "7f4c572c89fa6326058ed4d88b1dcd8c3509720f4398f46d1c83d124fd66a3fc"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/verification/Final_Configuration_Lock.json",
+            "size_bytes": 1082,
+            "sha256": "5f4a1cd92508f6dc6bc3931e5a785e3c463bba4299f3cacbcc7622f659df39ef"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/verification/Outbreak_Threshold_Lock.json",
+            "size_bytes": 513,
+            "sha256": "506cff3d072eaf4c959777077ca57cca09fbb677151fffdb3d9bebb4efbe7354"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/verification/Unseen_Alert_Lock.json",
+            "size_bytes": 504,
+            "sha256": "da778beada4eabfa848d4f8645ab7c14e06d333aa452f07698b0b424ca1f9ec3"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/verification/Unseen_Prediction_Lock.json",
+            "size_bytes": 607,
+            "sha256": "0846f4b950de10d9078b2342b08e3e98c551a58157d7f34cb5b7494fbd434feb"
+        },
+        {
+            "file": "MLflow_Artifacts/e4d88465df934d06b2040d72ac847861/artifacts/verification/Unseen_Target_Access_Receipt.json",
+            "size_bytes": 471,
+            "sha256": "48e224ead45363a23091608d8fe9f1dd0ff830762d35735e0835644e6756fe7a"
+        },
+        {
+            "file": "MLflow_Artifacts/models/m-992a409bc6694e30be3e9cb95df78d64/artifacts/MLmodel",
+            "size_bytes": 5189,
+            "sha256": "c0f01be13bf65ffb02be33ad91d8ff7731d6c18818148a5e69816f853d640f12"
+        },
+        {
+            "file": "MLflow_Artifacts/models/m-992a409bc6694e30be3e9cb95df78d64/artifacts/conda.yaml",
+            "size_bytes": 394,
+            "sha256": "ed1165e304e1f20f1bca8cb7ec45560ed2d3b7f817cddee57a49ed8dd82ceb91"
+        },
+        {
+            "file": "MLflow_Artifacts/models/m-992a409bc6694e30be3e9cb95df78d64/artifacts/input_example.json",
+            "size_bytes": 1743,
+            "sha256": "c780af639cbfb31df9ccec97becc3330d2515025788665b7027656dd30971565"
+        },
+        {
+            "file": "MLflow_Artifacts/models/m-992a409bc6694e30be3e9cb95df78d64/artifacts/model.lgb",
+            "size_bytes": 323929,
+            "sha256": "0c8459317ba241d58d20dc377624ff03f5931a58cd829da1989e8c77e146d30f"
+        },
+        {
+            "file": "MLflow_Artifacts/models/m-992a409bc6694e30be3e9cb95df78d64/artifacts/python_env.yaml",
+            "size_bytes": 123,
+            "sha256": "ad9c44018e2c65918185c272bb6e6d7fa4625016577fb42521b0ccebb7961391"
+        },
+        {
+            "file": "MLflow_Artifacts/models/m-992a409bc6694e30be3e9cb95df78d64/artifacts/requirements.txt",
+            "size_bytes": 240,
+            "sha256": "e01cc8d9940f9ff5b9f8069b27d67ff7364b8618e54280deb0118c3378a0277e"
+        },
+        {
+            "file": "MLflow_Artifacts/models/m-992a409bc6694e30be3e9cb95df78d64/artifacts/serving_input_example.json",
+            "size_bytes": 3162,
+            "sha256": "9c2d13b59945b6321019ebbb007bad2229475d5d5d4409d585e14fbf3611b653"
+        },
+        {
+            "file": "MLflow_Tracking.db",
+            "size_bytes": 1716224,
+            "sha256": "f7d477277d84fe2bbd70201cdbf63982c3f8bddf0728514919e6dce2b7b6a5cf"
+        },
+        {
+            "file": "Outbreak_Threshold_Lock.json",
+            "size_bytes": 513,
+            "sha256": "506cff3d072eaf4c959777077ca57cca09fbb677151fffdb3d9bebb4efbe7354"
+        },
+        {
+            "file": "Outbreak_Thresholds_LOCKED.csv",
+            "size_bytes": 21872,
+            "sha256": "8a89a56172a89575fa11355a88dbdd357ecf0950d7bc6fcded679b5990e5fa49"
+        },
+        {
+            "file": "Portable_MLflow_Model/MLmodel",
+            "size_bytes": 5189,
+            "sha256": "c0f01be13bf65ffb02be33ad91d8ff7731d6c18818148a5e69816f853d640f12"
+        },
+        {
+            "file": "Portable_MLflow_Model/conda.yaml",
+            "size_bytes": 394,
+            "sha256": "ed1165e304e1f20f1bca8cb7ec45560ed2d3b7f817cddee57a49ed8dd82ceb91"
+        },
+        {
+            "file": "Portable_MLflow_Model/input_example.json",
+            "size_bytes": 1743,
+            "sha256": "c780af639cbfb31df9ccec97becc3330d2515025788665b7027656dd30971565"
+        },
+        {
+            "file": "Portable_MLflow_Model/model.lgb",
+            "size_bytes": 323929,
+            "sha256": "0c8459317ba241d58d20dc377624ff03f5931a58cd829da1989e8c77e146d30f"
+        },
+        {
+            "file": "Portable_MLflow_Model/python_env.yaml",
+            "size_bytes": 123,
+            "sha256": "ad9c44018e2c65918185c272bb6e6d7fa4625016577fb42521b0ccebb7961391"
+        },
+        {
+            "file": "Portable_MLflow_Model/requirements.txt",
+            "size_bytes": 240,
+            "sha256": "e01cc8d9940f9ff5b9f8069b27d67ff7364b8618e54280deb0118c3378a0277e"
+        },
+        {
+            "file": "Portable_MLflow_Model/serving_input_example.json",
+            "size_bytes": 3162,
+            "sha256": "9c2d13b59945b6321019ebbb007bad2229475d5d5d4409d585e14fbf3611b653"
+        },
+        {
+            "file": "README_Final_Package.md",
+            "size_bytes": 1044,
+            "sha256": "3d454917f3b9d52d718cbb58f57703f44d99a7aa4dff9d6c7f2275383e807cdd"
+        },
+        {
+            "file": "Unseen_Alert_Lock.json",
+            "size_bytes": 504,
+            "sha256": "da778beada4eabfa848d4f8645ab7c14e06d333aa452f07698b0b424ca1f9ec3"
+        },
+        {
+            "file": "Unseen_Block_Bootstrap_Metrics.csv",
+            "size_bytes": 5221,
+            "sha256": "fb89331bb1e6b88ea9dd0e8b11c52fc3d8901be8ff6900039c3cc3893b634c5f"
+        },
+        {
+            "file": "Unseen_Block_Bootstrap_Paired_Comparisons.csv",
+            "size_bytes": 3681,
+            "sha256": "4564f1cd39b71601fe5b9d197db7fd06909332971087bc9e0cded52d727ef40f"
+        },
+        {
+            "file": "Unseen_Bootstrap_Configuration.json",
+            "size_bytes": 356,
+            "sha256": "3be44334d78d484bfe0a36553b41a9e764f7c348301afa65484e090862853556"
+        },
+        {
+            "file": "Unseen_Evaluation_Data.csv",
+            "size_bytes": 304834,
+            "sha256": "ecf3f460f7410bc533c6aa1b6b3ac8de846f0fc73decb3fbbdd5e09f3e08adc6"
+        },
+        {
+            "file": "Unseen_Outbreak_Alert_Metrics.csv",
+            "size_bytes": 27420,
+            "sha256": "15ecb924b7421a2edc0cd0226c6cdbd4164775315f4d53538f36e1920f7cb1ef"
+        },
+        {
+            "file": "Unseen_Prediction_Lock.json",
+            "size_bytes": 607,
+            "sha256": "0846f4b950de10d9078b2342b08e3e98c551a58157d7f34cb5b7494fbd434feb"
+        },
+        {
+            "file": "Unseen_Predictions_LOCKED.csv",
+            "size_bytes": 245156,
+            "sha256": "a88d9fb28d5fb15608ed6b57668b69b699f5d09f833db581b4a7a1a09b365a7e"
+        },
+        {
+            "file": "Unseen_Predictions_and_Alerts_LOCKED.csv",
+            "size_bytes": 295681,
+            "sha256": "7b8dede2982a8b7771488792cb5e34c54d900a7d76cea35c0b665b3ee711dec0"
+        },
+        {
+            "file": "Unseen_Regression_Metrics.csv",
+            "size_bytes": 24487,
+            "sha256": "c1d0b6509915760a745289cb2fc9c080a2ba9b7ff402c2185b1f571bfb64d817"
+        },
+        {
+            "file": "Unseen_Target_Access_Receipt.json",
+            "size_bytes": 471,
+            "sha256": "48e224ead45363a23091608d8fe9f1dd0ff830762d35735e0835644e6756fe7a"
+        },
+        {
+            "file": "feature_transformers.py",
+            "size_bytes": 16049,
+            "sha256": "b50befa882d19ce7c787aef46b8b5d1a0a630d5dbb129250b3908dbd1bd215ed"
+        }
+    ]
+}

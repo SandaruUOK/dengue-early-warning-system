@@ -1,0 +1,16 @@
+{
+    "Config_SHA256": "198c85692a769b8d8c54b6655d663560cda43fdbee0519cf2d2e7676161ee9cb",
+    "Feature_Set": "C",
+    "Outer_Fold": 2023,
+    "Training_Rows": 9126,
+    "Validation_Rows": 1248,
+    "Features": 61,
+    "Best_Candidate_ID": 5,
+    "Best_Inner_MAE": 14.315921471398509,
+    "Best_Inner_RMSE": 27.819851395132577,
+    "N": 1248,
+    "MAE": 29.05198315657827,
+    "RMSE": 62.071749230596446,
+    "Bias": -0.5606942483237022,
+    "Negative_Predictions": 0
+}

@@ -1,0 +1,5 @@
+Feature_Set,Outer_Fold,Best_Candidate_ID,subsample,reg_lambda,reg_alpha,num_leaves,n_estimators,min_child_samples,max_depth,learning_rate,colsample_bytree,subsample_freq,Inner_MAE,Inner_RMSE
+C,2021,5,0.8,1.0,1.0,63,200,20,8,0.03,1.0,1,22.953010433567947,52.40924253978972
+C,2022,5,0.8,1.0,1.0,63,200,20,8,0.03,1.0,1,19.065612512719806,48.083437264704365
+C,2023,5,0.8,1.0,1.0,63,200,20,8,0.03,1.0,1,14.315921471398509,27.819851395132577
+C,2024,25,1.0,0.0,0.0,31,300,20,-1,0.03,1.0,0,18.65651774564046,41.175152178576326

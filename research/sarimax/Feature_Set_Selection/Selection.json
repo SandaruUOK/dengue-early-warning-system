@@ -1,0 +1,10 @@
+{
+  "Model": "SARIMAX",
+  "Selected_Feature_Set": "A",
+  "Selection_Metric": "Pooled outer validation MAE",
+  "Tie_Breaker": "RMSE",
+  "MAE": 19.69060161200336,
+  "RMSE": 40.884032563195134,
+  "Validation_Period": "2021-2024",
+  "Protected_Test_Data_Used": false
+}

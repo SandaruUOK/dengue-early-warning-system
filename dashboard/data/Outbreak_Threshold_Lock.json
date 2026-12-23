@@ -1,0 +1,17 @@
+{
+    "method": "Historical Mean + 2 SD",
+    "reference_years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+    ],
+    "reference_records": 6786,
+    "grouping": "RDHS and reporting week-end month",
+    "comparison_operator": ">",
+    "threshold_count": 312,
+    "threshold_sha256": "8a89a56172a89575fa11355a88dbdd357ecf0950d7bc6fcded679b5990e5fa49",
+    "prediction_sha256": "a88d9fb28d5fb15608ed6b57668b69b699f5d09f833db581b4a7a1a09b365a7e",
+    "protected_targets_accessed": false
+}

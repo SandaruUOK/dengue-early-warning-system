@@ -1,0 +1,36 @@
+{
+    "model": "LightGBM",
+    "feature_set": "C",
+    "feature_count": 61,
+    "candidate_id": 10,
+    "parameters": {
+        "objective": "regression",
+        "boosting_type": "gbdt",
+        "random_state": 42,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "deterministic": true,
+        "force_col_wise": true,
+        "subsample": 0.8,
+        "reg_lambda": 0.1,
+        "reg_alpha": 0.0,
+        "num_leaves": 63,
+        "n_estimators": 100,
+        "min_child_samples": 40,
+        "max_depth": 8,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.8,
+        "subsample_freq": 1
+    },
+    "selection_rule": "Lowest pooled MAE, then RMSE, then Candidate ID",
+    "validation_folds": [
+        2021,
+        2022,
+        2023,
+        2024
+    ],
+    "validation_records": 4914,
+    "tuning_mae": 16.996368532293655,
+    "tuning_rmse": 37.93302100765288,
+    "protected_test_data_used": false
+}

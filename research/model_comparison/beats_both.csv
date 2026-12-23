@@ -1,0 +1,27 @@
+RDHS,LightGBM_C,ElasticNet_C,SARIMAX_A
+Ampara,False,False,False
+Anuradhapura,False,False,False
+Badulla,True,True,False
+Batticaloa,True,True,False
+Colombo,True,False,False
+Galle,False,False,False
+Gampaha,False,True,False
+Hambantota,True,False,False
+Jaffna,True,True,False
+Kalmunai,False,False,False
+Kalutara,False,True,False
+Kandy,False,False,False
+Kegalle,False,False,False
+Kilinochchi,False,False,False
+Kurunegala,True,True,False
+Mannar,False,False,False
+Matale,False,False,False
+Matara,True,False,False
+Moneragala,False,False,False
+Mullaitivu,False,False,False
+Nuwara Eliya,False,False,False
+Polonnaruwa,False,False,False
+Puttalam,True,True,False
+Ratnapura,False,False,False
+Trincomalee,False,False,False
+Vavuniya,False,False,False

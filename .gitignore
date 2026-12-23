@@ -1,0 +1,19 @@
+# Local development / credentials
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Local inputs and bulky experiment backups
+local_data/
+private_backups/
+mlruns/
+*.sqlite-wal
+*.sqlite-shm

@@ -1,0 +1,17 @@
+{
+  "asset_lock_verification": "PASS",
+  "training_reference_rows": 11518,
+  "feature_count": 61,
+  "max_absolute_feature_difference": 0.0,
+  "max_absolute_prediction_difference": 0.0,
+  "reference_date_alignment": "PASS",
+  "weekly_append_equivalence": "PASS",
+  "calendar_transition": "PASS",
+  "invalid_input_rejection": "PASS",
+  "forecast_rows": 26,
+  "model_refitting": false,
+  "threshold_refitting": false,
+  "unseen_outcome_access": false,
+  "prospective_accuracy_tested": false,
+  "streamlit_replay_interaction": "PASS"
+}

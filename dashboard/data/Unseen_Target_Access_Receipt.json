@@ -1,0 +1,8 @@
+{
+    "target_zip": "M2_Unseen_Test_Targets_PROTECTED_v2.1.zip",
+    "target_zip_sha256": "ff4f96ad10b67e54ef0b1e8a8b6942d2c5db67a8f88505f65b1f9393b7294620",
+    "prediction_sha256": "a88d9fb28d5fb15608ed6b57668b69b699f5d09f833db581b4a7a1a09b365a7e",
+    "threshold_sha256": "8a89a56172a89575fa11355a88dbdd357ecf0950d7bc6fcded679b5990e5fa49",
+    "alert_sha256": "7b8dede2982a8b7771488792cb5e34c54d900a7d76cea35c0b665b3ee711dec0",
+    "protected_targets_accessed": true
+}

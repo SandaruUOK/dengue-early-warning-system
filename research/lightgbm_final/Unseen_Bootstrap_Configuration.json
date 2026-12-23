@@ -1,0 +1,14 @@
+{
+    "method": "Paired Moving Block Bootstrap",
+    "block_lengths": [
+        4,
+        8,
+        12
+    ],
+    "replicates": 2000,
+    "confidence_level": 0.95,
+    "random_seed": 42,
+    "stratification": "Test_Year",
+    "resampling_unit": "All RDHS records within reporting week",
+    "comparison_direction": "Positive means LightGBM improvement"
+}

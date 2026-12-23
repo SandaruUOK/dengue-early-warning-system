@@ -1,0 +1,463 @@
+{
+  "Dataset_SHA256": "a0a604f9810a5345d2e7b99f4339021a0461f81aa154a6b8b7573e1e9959850d",
+  "Districts": [
+    "Ampara",
+    "Anuradhapura",
+    "Badulla",
+    "Batticaloa",
+    "Colombo",
+    "Galle",
+    "Gampaha",
+    "Hambantota",
+    "Jaffna",
+    "Kalmunai",
+    "Kalutara",
+    "Kandy",
+    "Kegalle",
+    "Kilinochchi",
+    "Kurunegala",
+    "Mannar",
+    "Matale",
+    "Matara",
+    "Moneragala",
+    "Mullaitivu",
+    "Nuwara Eliya",
+    "Polonnaruwa",
+    "Puttalam",
+    "Ratnapura",
+    "Trincomalee",
+    "Vavuniya"
+  ],
+  "Feature_Lists": {
+    "A": [
+      "cases_lag4",
+      "cases_lag5",
+      "cases_lag6",
+      "week_sin",
+      "week_cos",
+      "rdhs_Ampara",
+      "rdhs_Anuradhapura",
+      "rdhs_Badulla",
+      "rdhs_Batticaloa",
+      "rdhs_Colombo",
+      "rdhs_Galle",
+      "rdhs_Gampaha",
+      "rdhs_Hambantota",
+      "rdhs_Jaffna",
+      "rdhs_Kalmunai",
+      "rdhs_Kalutara",
+      "rdhs_Kandy",
+      "rdhs_Kegalle",
+      "rdhs_Kilinochchi",
+      "rdhs_Kurunegala",
+      "rdhs_Mannar",
+      "rdhs_Matale",
+      "rdhs_Matara",
+      "rdhs_Moneragala",
+      "rdhs_Mullaitivu",
+      "rdhs_Nuwara Eliya",
+      "rdhs_Polonnaruwa",
+      "rdhs_Puttalam",
+      "rdhs_Ratnapura",
+      "rdhs_Trincomalee",
+      "rdhs_Vavuniya",
+      "zone_Dry",
+      "zone_Intermediate",
+      "zone_Wet"
+    ],
+    "B": [
+      "cases_lag4",
+      "cases_lag5",
+      "cases_lag6",
+      "week_sin",
+      "week_cos",
+      "rdhs_Ampara",
+      "rdhs_Anuradhapura",
+      "rdhs_Badulla",
+      "rdhs_Batticaloa",
+      "rdhs_Colombo",
+      "rdhs_Galle",
+      "rdhs_Gampaha",
+      "rdhs_Hambantota",
+      "rdhs_Jaffna",
+      "rdhs_Kalmunai",
+      "rdhs_Kalutara",
+      "rdhs_Kandy",
+      "rdhs_Kegalle",
+      "rdhs_Kilinochchi",
+      "rdhs_Kurunegala",
+      "rdhs_Mannar",
+      "rdhs_Matale",
+      "rdhs_Matara",
+      "rdhs_Moneragala",
+      "rdhs_Mullaitivu",
+      "rdhs_Nuwara Eliya",
+      "rdhs_Polonnaruwa",
+      "rdhs_Puttalam",
+      "rdhs_Ratnapura",
+      "rdhs_Trincomalee",
+      "rdhs_Vavuniya",
+      "zone_Dry",
+      "zone_Intermediate",
+      "zone_Wet",
+      "rain_lag8",
+      "rain_lag9",
+      "rain_lag10"
+    ],
+    "C": [
+      "cases_lag4",
+      "cases_lag5",
+      "cases_lag6",
+      "week_sin",
+      "week_cos",
+      "rdhs_Ampara",
+      "rdhs_Anuradhapura",
+      "rdhs_Badulla",
+      "rdhs_Batticaloa",
+      "rdhs_Colombo",
+      "rdhs_Galle",
+      "rdhs_Gampaha",
+      "rdhs_Hambantota",
+      "rdhs_Jaffna",
+      "rdhs_Kalmunai",
+      "rdhs_Kalutara",
+      "rdhs_Kandy",
+      "rdhs_Kegalle",
+      "rdhs_Kilinochchi",
+      "rdhs_Kurunegala",
+      "rdhs_Mannar",
+      "rdhs_Matale",
+      "rdhs_Matara",
+      "rdhs_Moneragala",
+      "rdhs_Mullaitivu",
+      "rdhs_Nuwara Eliya",
+      "rdhs_Polonnaruwa",
+      "rdhs_Puttalam",
+      "rdhs_Ratnapura",
+      "rdhs_Trincomalee",
+      "rdhs_Vavuniya",
+      "zone_Dry",
+      "zone_Intermediate",
+      "zone_Wet",
+      "rain_lag4",
+      "rain_lag5",
+      "rain_lag6",
+      "rain_lag7",
+      "rain_lag8",
+      "rain_lag9",
+      "rain_lag10",
+      "rain_lag11",
+      "rain_lag12",
+      "temp_lag4",
+      "temp_lag5",
+      "temp_lag6",
+      "temp_lag7",
+      "temp_lag8",
+      "temp_lag9",
+      "temp_lag10",
+      "temp_lag11",
+      "temp_lag12",
+      "humidity_lag4",
+      "humidity_lag5",
+      "humidity_lag6",
+      "humidity_lag7",
+      "humidity_lag8",
+      "humidity_lag9",
+      "humidity_lag10",
+      "humidity_lag11",
+      "humidity_lag12"
+    ],
+    "D": [
+      "cases_lag4",
+      "cases_lag5",
+      "cases_lag6",
+      "week_sin",
+      "week_cos",
+      "rdhs_Ampara",
+      "rdhs_Anuradhapura",
+      "rdhs_Badulla",
+      "rdhs_Batticaloa",
+      "rdhs_Colombo",
+      "rdhs_Galle",
+      "rdhs_Gampaha",
+      "rdhs_Hambantota",
+      "rdhs_Jaffna",
+      "rdhs_Kalmunai",
+      "rdhs_Kalutara",
+      "rdhs_Kandy",
+      "rdhs_Kegalle",
+      "rdhs_Kilinochchi",
+      "rdhs_Kurunegala",
+      "rdhs_Mannar",
+      "rdhs_Matale",
+      "rdhs_Matara",
+      "rdhs_Moneragala",
+      "rdhs_Mullaitivu",
+      "rdhs_Nuwara Eliya",
+      "rdhs_Polonnaruwa",
+      "rdhs_Puttalam",
+      "rdhs_Ratnapura",
+      "rdhs_Trincomalee",
+      "rdhs_Vavuniya",
+      "zone_Dry",
+      "zone_Intermediate",
+      "zone_Wet",
+      "rain_anom_lag8",
+      "rain_anom_lag9",
+      "rain_anom_lag10"
+    ]
+  },
+  "Implementation_SHA256": "dbc3765d9e2fbcc490647707e45fcfa1001cbd7c0bbb74a03f384e781ea9a491",
+  "Inner_Context_Mapping": [
+    {
+      "Inner_Year": 2018,
+      "Outer_Year": 2021,
+      "Reference_Outer": 2021,
+      "Reuse_Allowed": false
+    },
+    {
+      "Inner_Year": 2019,
+      "Outer_Year": 2021,
+      "Reference_Outer": 2021,
+      "Reuse_Allowed": false
+    },
+    {
+      "Inner_Year": 2020,
+      "Outer_Year": 2021,
+      "Reference_Outer": 2021,
+      "Reuse_Allowed": false
+    },
+    {
+      "Inner_Year": 2019,
+      "Outer_Year": 2022,
+      "Reference_Outer": 2021,
+      "Reuse_Allowed": true
+    },
+    {
+      "Inner_Year": 2020,
+      "Outer_Year": 2022,
+      "Reference_Outer": 2021,
+      "Reuse_Allowed": true
+    },
+    {
+      "Inner_Year": 2021,
+      "Outer_Year": 2022,
+      "Reference_Outer": 2022,
+      "Reuse_Allowed": false
+    },
+    {
+      "Inner_Year": 2020,
+      "Outer_Year": 2023,
+      "Reference_Outer": 2021,
+      "Reuse_Allowed": true
+    },
+    {
+      "Inner_Year": 2021,
+      "Outer_Year": 2023,
+      "Reference_Outer": 2022,
+      "Reuse_Allowed": true
+    },
+    {
+      "Inner_Year": 2022,
+      "Outer_Year": 2023,
+      "Reference_Outer": 2023,
+      "Reuse_Allowed": false
+    },
+    {
+      "Inner_Year": 2021,
+      "Outer_Year": 2024,
+      "Reference_Outer": 2022,
+      "Reuse_Allowed": true
+    },
+    {
+      "Inner_Year": 2022,
+      "Outer_Year": 2024,
+      "Reference_Outer": 2023,
+      "Reuse_Allowed": true
+    },
+    {
+      "Inner_Year": 2023,
+      "Outer_Year": 2024,
+      "Reference_Outer": 2024,
+      "Reuse_Allowed": false
+    }
+  ],
+  "Software_Versions": {
+    "Joblib": "1.6.0",
+    "NumPy": "2.4.6",
+    "Pandas": "2.2.3",
+    "Python": "3.13.18",
+    "SciPy": "1.16.3",
+    "Scikit_Learn": "1.6.1",
+    "Statsmodels": "0.15.0"
+  },
+  "Training_Configuration": {
+    "Architecture": "District-specific SARIMAX",
+    "Candidates": [
+      {
+        "Candidate_ID": "C01",
+        "Order": [
+          0,
+          0,
+          0
+        ],
+        "Seasonal_Order": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "Candidate_ID": "C02",
+        "Order": [
+          1,
+          0,
+          0
+        ],
+        "Seasonal_Order": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "Candidate_ID": "C03",
+        "Order": [
+          2,
+          0,
+          0
+        ],
+        "Seasonal_Order": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "Candidate_ID": "C04",
+        "Order": [
+          0,
+          0,
+          1
+        ],
+        "Seasonal_Order": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "Candidate_ID": "C05",
+        "Order": [
+          1,
+          0,
+          1
+        ],
+        "Seasonal_Order": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "Candidate_ID": "C06",
+        "Order": [
+          0,
+          1,
+          0
+        ],
+        "Seasonal_Order": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "Candidate_ID": "C07",
+        "Order": [
+          1,
+          1,
+          0
+        ],
+        "Seasonal_Order": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "Candidate_ID": "C08",
+        "Order": [
+          0,
+          1,
+          1
+        ],
+        "Seasonal_Order": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "Candidate_ID": "C09",
+        "Order": [
+          1,
+          0,
+          0
+        ],
+        "Seasonal_Order": [
+          1,
+          0,
+          0,
+          52
+        ]
+      },
+      {
+        "Candidate_ID": "C10",
+        "Order": [
+          1,
+          0,
+          0
+        ],
+        "Seasonal_Order": [
+          0,
+          0,
+          1,
+          52
+        ]
+      }
+    ],
+    "Dataset_Version": "2.1",
+    "Exogenous_Standardization": true,
+    "Failed_Candidate_Policy": "Require complete coverage",
+    "Feature_Sets": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "Forecast_Horizon_Weeks": 4,
+    "Initial_Maxiter": 200,
+    "Native_Threads_Per_Fit": 1,
+    "Outer_Validation_Years": [
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "Prediction_Policy": "Raw",
+    "Primary_Metric": "MAE",
+    "Random_State": 42,
+    "Retry_Maxiter": 500,
+    "Target_Scaling": true,
+    "Tie_Breaker": "RMSE"
+  }
+}

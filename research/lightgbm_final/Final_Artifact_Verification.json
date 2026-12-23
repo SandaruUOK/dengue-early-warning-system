@@ -1,0 +1,24 @@
+{
+    "verified_model_artifacts": {
+        "Final_Training_Dataset.csv": "2b4c4838d346dfbe1d523509f166721c6df723e8b6cc7a861329762f76bdee68",
+        "Final_LightGBM_Model.joblib": "92b523f6bc57f2c5264e39ee6527ac0ba33df1ea422b346ae12b4176877f0d10",
+        "Final_LightGBM_Model.txt": "0c8459317ba241d58d20dc377624ff03f5931a58cd829da1989e8c77e146d30f",
+        "Final_Transformers.joblib": "0dc66af6f6f8d1e92f358147fa45bbfde5d294fda302d04d43707dda0ee9f295",
+        "Final_Feature_Specification.json": "71d6212b5081f444e942b2cf2aa221a699010d32c17bda7fa235b9ba62bc622b",
+        "Final_Hyperparameters.json": "995a5812ac85ebfd0fd539a823ca370e8c6bd11856e39d8d0980e08803f88101",
+        "feature_transformers.py": "b50befa882d19ce7c787aef46b8b5d1a0a630d5dbb129250b3908dbd1bd215ed"
+    },
+    "verified_artifact_count": 7,
+    "registered_model": "Dengue_LightGBM_Set_C_v2_1",
+    "model_version": "1",
+    "model_predictors": 61,
+    "maximum_model_prediction_difference": 0.0,
+    "evaluation_run_id": "e4d88465df934d06b2040d72ac847861",
+    "evaluation_status": "Completed",
+    "verified_evaluation_reports": 7,
+    "verified_figures": 5,
+    "mlflow_database_sha256": "f7d477277d84fe2bbd70201cdbf63982c3f8bddf0728514919e6dce2b7b6a5cf",
+    "mlflow_database_integrity": "PASS",
+    "protected_targets_accessed": true,
+    "verification_status": "PASS"
+}

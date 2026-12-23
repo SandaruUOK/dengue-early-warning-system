@@ -1,0 +1,16 @@
+{
+    "method": "Fold-stratified paired moving block bootstrap",
+    "iterations": 2000,
+    "confidence_level": 0.95,
+    "primary_block_length_weeks": 4,
+    "sensitivity_block_lengths_weeks": [
+        8,
+        12
+    ],
+    "random_seed": 42,
+    "weekly_rdhs_count": 26,
+    "total_validation_weeks": 189,
+    "total_validation_records": 4914,
+    "model_retraining": false,
+    "evaluation_scope": "2021-2024 outer validation predictions"
+}

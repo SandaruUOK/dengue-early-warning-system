@@ -1,0 +1,35 @@
+[
+  {
+    "archive": "dengue-dashboard-final.zip",
+    "sha256": "0edf03e239b93dac4ed0d77c8ba16b0ccc26eac102e18f20b70a3057ede6237e"
+  },
+  {
+    "archive": "Dengue_Phase1_v4_Document_Based_Corrected.zip",
+    "sha256": "f96eeceaa19f755f53a48cef3cde1f39d53c937b9f564422fd05142b667a8362"
+  },
+  {
+    "archive": "ElasticNet_v2_1-20261222T093729Z-1-001.zip",
+    "sha256": "f03a883fcb31a937ef60bba370f41f002798b03116940ef85824811681a1abaf"
+  },
+  {
+    "archive": "Elastic_Net_Dengue_Forecasting.ipynb",
+    "sha256": "014166f36cc7987fff87d9b97881cbd0d98d2c7f751455fa6ebc825672246a73"
+  },
+  {
+    "archive": "SARIMAX_Development_Results_M1_v2_1.zip",
+    "sha256": "187981299bdd3d852d96dd189481222e9399db5adde375614cbdac252b8f9fba"
+  },
+  {
+    "archive": "Final_Model_Comparison_v2_1-20261223T063103Z-1-001.zip",
+    "sha256": "cbafa49a683ce125f4ee164cd48bfc587f64e4f63dfed85cdc9a9ac90ab2d13d"
+  },
+  {
+    "archive": "LightGBM_Development_Results_M2_v2_1_198c85692a76.zip",
+    "sha256": "d98539292f1aa44b4ae1f4d1b59f0d184076d0255fe61734dd03242d480ad4ae",
+    "nested_in": "Final_Model_Comparison_v2_1-20261223T063103Z-1-001.zip"
+  },
+  {
+    "archive": "Final_LightGBM_v2_1_20261223_034331_e395dbe9.zip",
+    "sha256": "6f27cdb7b86148716b63fd5c8c4834ac32180d94942d3be25a5c2342cd0cc098"
+  }
+]

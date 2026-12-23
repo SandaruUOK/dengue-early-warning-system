@@ -1,0 +1,20 @@
+{
+  "source_package": "Final_LightGBM_v2_1_20261223_034331_e395dbe9.zip",
+  "source_training_sha256": "2b4c4838d346dfbe1d523509f166721c6df723e8b6cc7a861329762f76bdee68",
+  "history_derivation": "Final training targets with original target dates renamed to observed reporting dates; no imputation",
+  "files": {
+    "Unseen_Predictions_LOCKED.csv": "a88d9fb28d5fb15608ed6b57668b69b699f5d09f833db581b4a7a1a09b365a7e",
+    "Unseen_Predictions_and_Alerts_LOCKED.csv": "7b8dede2982a8b7771488792cb5e34c54d900a7d76cea35c0b665b3ee711dec0",
+    "Outbreak_Thresholds_LOCKED.csv": "8a89a56172a89575fa11355a88dbdd357ecf0950d7bc6fcded679b5990e5fa49",
+    "Unseen_Evaluation_Data.csv": "ecf3f460f7410bc533c6aa1b6b3ac8de846f0fc73decb3fbbdd5e09f3e08adc6",
+    "Final_Unseen_Evaluation_Summary.csv": "9c4982d17f26467020f884d6f0972c3ae978e6138497b55907442de6873d21c9",
+    "Unseen_Block_Bootstrap_Paired_Comparisons.csv": "4564f1cd39b71601fe5b9d197db7fd06909332971087bc9e0cded52d727ef40f",
+    "Unseen_Prediction_Lock.json": "0846f4b950de10d9078b2342b08e3e98c551a58157d7f34cb5b7494fbd434feb",
+    "Outbreak_Threshold_Lock.json": "506cff3d072eaf4c959777077ca57cca09fbb677151fffdb3d9bebb4efbe7354",
+    "Unseen_Alert_Lock.json": "da778beada4eabfa848d4f8645ab7c14e06d333aa452f07698b0b424ca1f9ec3",
+    "Final_Configuration_Lock.json": "5f4a1cd92508f6dc6bc3931e5a785e3c463bba4299f3cacbcc7622f659df39ef",
+    "Final_Hyperparameters.json": "995a5812ac85ebfd0fd539a823ca370e8c6bd11856e39d8d0980e08803f88101",
+    "Unseen_Target_Access_Receipt.json": "48e224ead45363a23091608d8fe9f1dd0ff830762d35735e0835644e6756fe7a",
+    "Development_History.csv": "ad3d3b4074066da4f6fa61478193d4aa13d7f5140f09f54d466b24823227a1c3"
+  }
+}

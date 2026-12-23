@@ -1,0 +1,15 @@
+{
+    "registered_model": "Dengue_LightGBM_Set_C_v2_1",
+    "model_version": "1",
+    "configuration_lock_sha256": "5f4a1cd92508f6dc6bc3931e5a785e3c463bba4299f3cacbcc7622f659df39ef",
+    "unseen_feature_zip_sha256": "d4812927b8b7e165355a535d7370d4ed2d67ef79e652add50f0701312227750f",
+    "prediction_sha256": "a88d9fb28d5fb15608ed6b57668b69b699f5d09f833db581b4a7a1a09b365a7e",
+    "prediction_count": 1898,
+    "records_by_year": {
+        "2025": 1352,
+        "2026": 546
+    },
+    "prediction_policy": "raw",
+    "protected_targets_accessed": false,
+    "timestamp": "2026-12-23T04:16:19.901729+00:00"
+}
