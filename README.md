@@ -1,6 +1,6 @@
 # Dengue Early Warning System — Sri Lanka
 
-**Private research repository draft.** Not an official warning service.
+**Research repository draft.** Not an official warning service.
 This repository packages the research implementation and evidence for four-reporting-week-ahead dengue forecasting across 26 RDHS areas. The final selected model is pooled LightGBM with document-based Set C (61 inputs). No model was retrained during packaging.
 
 ## Repository layout
