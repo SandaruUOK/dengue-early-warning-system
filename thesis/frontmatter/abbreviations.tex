@@ -1,42 +1,67 @@
 %% frontmatter/abbreviations.tex
 %% ============================================================================
-%% LIST OF ABBREVIATIONS - Define all acronyms used in your thesis
+%% LIST OF ABBREVIATIONS
 %% ============================================================================
 %%
-%% TIPS:
-%% - List in ALPHABETICAL order
-%% - Include ALL abbreviations used in your thesis
-%% - First use in text should be: "Application Programming Interface (API)"
-%% - After first use, you can use just "API"
-%% - Keep formatting consistent
-%%
+%% Alphabetical list of acronyms and relevant shorthand used in the thesis.
+%% The two-column template layout is retained.
+%% Longtable permits page breaks and wrapping of the longer full forms.
+%% The existing thesis class already loads the longtable package.
+%% ============================================================================
 
 \begin{abbreviations}
 
-% ⚠️ REPLACE THESE WITH ABBREVIATIONS USED IN YOUR THESIS
-% Add/remove rows as needed, keep alphabetical order
+% Use the available text width and allow the list to span multiple pages.
+\begingroup
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
 
-\begin{tabular}{@{}p{2.5cm}l}
-    API     & Application Programming Interface \\[0.3cm]
-    CSS     & Cascading Style Sheets \\[0.3cm]
-    DB      & Database \\[0.3cm]
-    GUI     & Graphical User Interface \\[0.3cm]
-    HTML    & HyperText Markup Language \\[0.3cm]
-    HTTP    & HyperText Transfer Protocol \\[0.3cm]
-    IDE     & Integrated Development Environment \\[0.3cm]
-    JSON    & JavaScript Object Notation \\[0.3cm]
-    ML      & Machine Learning \\[0.3cm]
-    OOP     & Object-Oriented Programming \\[0.3cm]
-    REST    & Representational State Transfer \\[0.3cm]
-    SDK     & Software Development Kit \\[0.3cm]
-    SQL     & Structured Query Language \\[0.3cm]
-    UI      & User Interface \\[0.3cm]
-    UML     & Unified Modeling Language \\[0.3cm]
-    URL     & Uniform Resource Locator \\[0.3cm]
-    UX      & User Experience \\[0.3cm]
-    XML     & Extensible Markup Language \\[0.3cm]
-\end{tabular}
+\begin{longtable}{@{}p{2.5cm}p{\dimexpr\textwidth-2.5cm-2\tabcolsep\relax}@{}}
+    API       & Application Programming Interface \\[0.3cm]
+    ARIMA     & Autoregressive Integrated Moving Average \\[0.3cm]
+    CI        & Confidence Interval \\[0.3cm]
+    CPU       & Central Processing Unit \\[0.3cm]
+    CSV       & Comma-Separated Values \\[0.3cm]
+    EDA       & Exploratory Data Analysis \\[0.3cm]
+    F1-score  & Harmonic Mean of Precision and Recall \\[0.3cm]
+    FN        & False Negative \\[0.3cm]
+    FP        & False Positive \\[0.3cm]
+    GBDT      & Gradient Boosting Decision Tree \\[0.3cm]
+    GPM       & Global Precipitation Measurement \\[0.3cm]
+    GPU       & Graphics Processing Unit \\[0.3cm]
+    IMERG     & Integrated Multi-satellitE Retrievals for GPM \\[0.3cm]
+    JSON      & JavaScript Object Notation \\[0.3cm]
+    LightGBM  & Light Gradient Boosting Machine \\[0.3cm]
+    LSTM      & Long Short-Term Memory \\[0.3cm]
+    MAE       & Mean Absolute Error \\[0.3cm]
+    MAPE      & Mean Absolute Percentage Error \\[0.3cm]
+    Mean3     & Recent Three-Week Mean \\[0.3cm]
+    MOH       & Medical Officer of Health \\[0.3cm]
+    NASA      & National Aeronautics and Space Administration \\[0.3cm]
+    POWER     & Prediction Of Worldwide Energy Resources \\[0.3cm]
+    RAM       & Random Access Memory \\[0.3cm]
+    RDHS      & Regional Director of Health Services \\[0.3cm]
+    RH2M      & Relative Humidity at 2 Metres \\[0.3cm]
+    RMSE      & Root Mean Squared Error \\[0.3cm]
+    RQ        & Research Question \\[0.3cm]
+    SARIMAX   & Seasonal Autoregressive Integrated Moving Average
+                with Exogenous Variables \\[0.3cm]
+    SHA-256   & Secure Hash Algorithm (256-bit) \\[0.3cm]
+    T2M       & Air Temperature at 2 Metres \\[0.3cm]
+    TN        & True Negative \\[0.3cm]
+    TP        & True Positive \\[0.3cm]
+    URL       & Uniform Resource Locator \\[0.3cm]
+    UTC       & Coordinated Universal Time \\[0.3cm]
+    VS Code   & Visual Studio Code \\[0.3cm]
+    WER       & Weekly Epidemiological Report \\[0.3cm]
+    WHO       & World Health Organization \\[0.3cm]
+    XGBoost   & Extreme Gradient Boosting \\[0.3cm]
+\end{longtable}
 
-% TIP: Delete abbreviations you don't use, add ones specific to your research
+\endgroup
+
+% F1-score, Mean3, RH2M, and T2M are descriptive shorthand/parameter names.
+% Product names such as MLflow, NumPy, Pandas, and Streamlit are not acronyms.
+% Equation variables and units of measurement are not included in this list.
 
 \end{abbreviations}
