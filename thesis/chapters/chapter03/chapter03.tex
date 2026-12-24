@@ -773,6 +773,45 @@ based on the Week\_End calendar month.
 
 Consistent dataset versioning supports reproducibility 
 and fair forecasting model comparison.
+Algorithm~\ref{alg:data_preprocessing} summarises the
+data preparation and validation procedure.
+
+\begin{algorithm}[htbp]
+\caption{Data Validation and Preprocessing}
+\label{alg:data_preprocessing}
+
+\begin{algorithmic}[1]
+
+\Require Weekly dengue records, daily meteorological
+observations and corrected RDHS zone classifications
+
+\Ensure Validated weekly dengue and meteorological dataset
+
+\State Standardise RDHS identifiers and reporting dates
+
+\For{each RDHS area $r$}
+    \For{each reporting period $t$}
+        \State Identify the actual reporting dates
+        \State Calculate mean daily temperature
+        \State Calculate mean daily relative humidity
+        \State Calculate total IMERG rainfall
+        \State Align weather observations with dengue records
+    \EndFor
+\EndFor
+
+\State Apply corrected climatic zone classifications
+\State Validate numerical values and measurement units
+\State Check missing values and duplicate records
+\State Verify coverage of all 26 RDHS areas per week
+\State Preserve the original reporting calendar
+\State Record unresolved source-data discrepancies
+\State Sort records by RDHS area and reporting date
+
+\State \Return Validated 11-column dataset
+
+\end{algorithmic}
+\end{algorithm}
+
 \section{Exploratory Data Analysis}
 \label{sec:exploratory_data_analysis}
 
@@ -2662,6 +2701,50 @@ than individual future predictions or
 uncertainty arising from model refitting
 and selection.
 
+Algorithm~\ref{alg:block_bootstrap} summarises the
+paired moving-block bootstrap procedure used to
+estimate uncertainty in forecasting performance.
+
+\begin{algorithm}[htbp]
+\caption{Paired Moving-Block Bootstrap Analysis}
+\label{alg:block_bootstrap}
+
+\begin{algorithmic}[1]
+
+\Require Observed cases, paired model and baseline
+predictions, reporting weeks and temporal partitions
+
+\Ensure Performance differences and 95\% confidence
+intervals
+
+\State Set the number of bootstrap repetitions $B=2000$
+\State Define block lengths $L=\{4,8,12\}$
+\State Align predictions by RDHS area and reporting week
+\State Group observations by validation fold or test year
+
+\For{each block length $l \in L$}
+    \For{$b=1$ to $B$}
+        \For{each temporal partition}
+            \State Construct contiguous blocks of $l$ reporting weeks
+            \State Sample blocks with replacement
+            \State Retain all RDHS records within sampled weeks
+            \State Retain the original partition sample size
+        \EndFor
+
+        \State Combine the resampled temporal partitions
+        \State Calculate model and baseline MAE and RMSE
+        \State Store paired performance differences
+
+    \EndFor
+
+    \State Calculate the 2.5th and 97.5th percentiles
+    \State Report the corresponding 95\% confidence intervals
+\EndFor
+
+\State \Return Performance differences and confidence intervals
+
+\end{algorithmic}
+\end{algorithm}
 
 \subsection{Regional and Temporal Performance Analysis}
 
@@ -3129,6 +3212,40 @@ historical mean and standard deviation.
 A total of 312 regional monthly thresholds are
 calculated across the 26 RDHS areas and 12 calendar
 months.
+Algorithm~\ref{alg:regional_thresholds} presents the
+historical threshold calculation procedure.
+
+\begin{algorithm}[htbp]
+\caption{Regional Dengue Alert Threshold Calculation}
+\label{alg:regional_thresholds}
+
+\begin{algorithmic}[1]
+
+\Require Historical weekly dengue case counts,
+RDHS identifiers and reporting week-ending dates
+
+\Ensure Fixed RDHS-specific monthly thresholds
+
+\State Select observations from 2019 to 2023
+\State Extract the month from each reporting week-ending date
+
+\For{each RDHS area $r$}
+    \For{$m=1$ to $12$}
+        \State Select historical observations for area $r$ and month $m$
+        \State Calculate the historical mean $\mu_{r,m}$
+        \State Calculate the sample standard deviation $\sigma_{r,m}$
+        \State $T_{r,m} \gets \mu_{r,m} + 2\sigma_{r,m}$
+        \State Store the threshold and reference observation count
+    \EndFor
+\EndFor
+
+\State Verify that all 312 thresholds are available
+\State Lock the thresholds before unseen evaluation
+
+\State \Return Fixed regional monthly thresholds
+
+\end{algorithmic}
+\end{algorithm}
 
 The applicable threshold is selected using the
 forecast target week-ending month. An alert is
