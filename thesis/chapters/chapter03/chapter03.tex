@@ -1,1420 +1,462 @@
-%% chapters/chapter03/chapter03.tex
+%% ============================================================================
 %% CHAPTER 3: METHODOLOGY
-
-\chapterfigpath{chapter03}
-
+%% University of Kelaniya SETU thesis template (Sections 3.1--3.7)
+%% Replace thesis/chapters/chapter03/chapter03.tex with this file.
+%% Existing bibliography, class packages and weather_collection.png are retained.
+%% ============================================================================
 \chapter{Methodology}
 \label{chap:methodology}
 
-\section{Overview}
-\label{sec:methodology_overview}
+This chapter describes the methodology used to develop and evaluate an
+RDHS-level dengue outbreak early warning system for Sri Lanka. The research
+integrated epidemiological and meteorological observations, examined regional
+and temporal patterns, compared forecasting models, and incorporated the
+selected model into an interactive dashboard. The following sections describe
+the research design, development environment, system architecture,
+implementation, data collection, preprocessing, and evaluation procedures.
 
-This chapter presents the methodology for developing 
-a dengue forecasting and early warning system across 
-26 Regional Director of Health Services (RDHS) areas 
-in Sri Lanka. The research integrates historical 
-dengue case records with rainfall, temperature, and 
-relative humidity observations to predict dengue 
-incidence four actual reporting weeks ahead.
-
-The methodology includes data collection, validation, 
-preprocessing, exploratory data analysis, and feature 
-engineering. Four predefined feature sets are evaluated 
-using LightGBM, Elastic Net Regression, and SARIMAX 
-within a common temporal validation framework. Model 
-development incorporates independent hyperparameter 
-optimisation, baseline comparisons, statistical 
-uncertainty assessment, and protected unseen testing.
-
-MLflow supports experiment tracking, model management,
-and reproducibility. The developed system integrates
-the selected forecasting model and its preprocessing
-components directly into an interactive Streamlit
-dashboard. Model monitoring and retraining are
-considered as future operational extensions.
-
+% ============================================================================
+% 3.1 RESEARCH DESIGN
+% ============================================================================
 \section{Research Design}
 \label{sec:research_design}
-
-This research adopts a quantitative, experimental, 
-and applied research design that combines historical 
-data analysis, comparative forecasting experiments, 
-and early warning system development.
-
+\label{sec:methodology_overview}
 
 \subsection{Research Approach}
 
-Historical dengue case counts, rainfall, temperature, 
-and relative humidity observations are analysed to 
-investigate temporal, geographical, and delayed 
-climatic relationships associated with dengue incidence.
+The study employed a quantitative experimental research approach to investigate
+regional dengue forecasting using historical surveillance and meteorological
+observations. It also followed an applied software development approach to
+translate the experimental findings into a decision-support prototype. The
+study covered all 26 Regional Director of Health Services (RDHS) areas in
+Sri Lanka, including Kalmunai as a separate reporting area. Each observation
+represented one RDHS area during one completed reporting week. The observations
+formed a regional time-series panel rather than independent randomly
+distributed records.
 
-The forecasting objective is to predict dengue case 
-counts four actual reporting weeks ahead across 
-all 26 RDHS areas in Sri Lanka.
-
-
-\subsection{Experimental Design}
-
-The experimental framework evaluates four predefined 
-feature configurations:
-
-\begin{itemize}
-    \item Set A: Core configuration (34 features).
-    \item Set B: Core features and selected rainfall 
-    lags (37 features).
-    \item Set C: Core features and extended 
-    meteorological lags (61 features).
-    \item Set D: Core features and selected rainfall 
-    anomalies (37 features).
-\end{itemize}
-
-Each feature set is evaluated using LightGBM, 
-Elastic Net Regression, and SARIMAX, resulting 
-in 12 model--feature-set combinations.
-
-Each combination is trained and tuned independently 
-to assess the predictive contribution of different 
-feature configurations and modelling approaches.
-
-
-\subsection{Controlled Model Comparison}
-
-A common experimental framework is maintained 
-across all forecasting models, including:
-
-\begin{itemize}
-    \item Consistent data sources, forecasting 
-    targets, and geographical coverage.
-
-    \item Four expanding-window outer validation 
-    folds covering 2021--2024.
-
-    \item Inner temporal validation for independent 
-    hyperparameter optimisation.
-
-    \item Consistent evaluation metrics, baseline 
-    comparisons, and statistical uncertainty 
-    assessment.
-
-    \item Protected unseen testing periods covering 
-    2025 and the available period of 2026.
-\end{itemize}
-
-Forecasting performance is assessed using MAE, 
-RMSE, and forecast bias. The unseen testing 
-periods are excluded from feature set selection, 
-hyperparameter optimisation, and model selection.
-
-
-\subsection{System Development Approach}
-
-The developed early warning system follows a modular
-approach that separates data preprocessing, feature
-engineering, model development, forecast generation,
-and result visualisation.
-
-MLflow is used for experiment tracking and model
-management during forecasting model development.
-Following comparative evaluation, the selected LightGBM
-model and its associated preprocessing components are
-integrated directly into a Streamlit application.
-
-The application supports forecast generation and
-historical evaluation across all 26 RDHS areas.
-The dashboard is deployed using Streamlit Community
-Cloud to provide browser-based access.
-
-Automated model monitoring and retraining are considered
-for future operational development.
-
-\section{Proposed Research Pipeline}
-\label{sec:research_pipeline}
-
-The proposed research pipeline integrates data 
-preparation, comparative forecasting experiments, 
-and operational early warning system development.
-
-The pipeline consists of eleven stages:
+The research comprised five main tasks:
 
 \begin{enumerate}
-
-    \item \textbf{Data Ingestion}
-
-    Collect historical dengue case records, rainfall, 
-    temperature, and relative humidity observations 
-    across all 26 RDHS areas.
-
-    \item \textbf{Data Validation and Cleaning}
-
-    Validate data quality, correct inconsistencies, 
-    align meteorological observations with reporting 
-    periods, and conduct exploratory data analysis.
-
-    \item \textbf{Feature Engineering}
-
-    Define historical dengue predictors, RDHS and
-    climatic zone indicators, cyclical seasonal features,
-    meteorological lags, and rainfall anomaly features.
-    Data-dependent transformations are fitted only
-    after temporal dataset splitting, using the
-    corresponding training partitions.
-
-    \item \textbf{Time-Based Dataset Splitting}
-
-    Establish four expanding-window outer validation
-    folds covering 2021--2024 and three inner temporal
-    splits within each outer training partition.
-    Maintain temporal boundaries based on forecast
-    origins and target availability. Reserve the
-    eligible 2025 and 2026 records for unseen testing.
-
-    \item \textbf{Automated Feature Set Selection}
-
-    Establish the automated evaluation of Feature
-    Sets A, B, C, and D for each forecasting model.
-    Feature set selection is based on outer validation
-    performance obtained after independent inner
-    hyperparameter optimisation and outer model fitting,
-    rather than manual correlation-based elimination.
-    
-
-    \item \textbf{Model Training and Hyperparameter 
-    Optimisation}
-
-    Independently train and tune LightGBM, Elastic Net 
-    Regression, and SARIMAX across all four predefined 
-    feature configurations using inner temporal validation.
-
-   \item \textbf{Model Evaluation}
-
-    Assess forecasting performance using MAE, RMSE,
-    forecast bias, baseline comparisons, and block
-    bootstrap analysis. Identify the best feature
-    configuration for each model and subsequently
-    compare the selected model configurations using
-    development validation results.
-
-    Establish the final forecasting configuration,
-    refit the selected model using eligible development
-    observations, and fix its parameters and fitted
-    transformations before conducting unseen testing.
-
-    \item \textbf{Experiment Tracking and Model Registry}
-
-    Record experimental configurations, evaluation 
-    metrics, trained models, and preprocessing 
-    artefacts using MLflow. Register the selected 
-    model following final evaluation.
-
-    \item \textbf{Model Serving}
-
-Integrate the selected trained forecasting model and
-its preprocessing components directly into a Streamlit
-application to generate four-reporting-week-ahead
-dengue forecasts.
-
-\item \textbf{Dashboard Development}
-
-Develop and deploy an interactive dashboard to present
-regional dengue forecasts, threshold-based alerts,
-historical trends, and model evaluation results.
-
-\item \textbf{Model Monitoring and Retraining}
-
-Consider future mechanisms for monitoring data quality,
-forecasting performance, and controlled model retraining.
-
+    \item Collect and integrate reported weekly dengue cases and meteorological
+    observations for all 26 RDHS areas.
+    \item Investigate regional, seasonal, and lagged climate--dengue associations.
+    \item Compare Light Gradient Boosting Machine (LightGBM), Elastic Net
+    Regression, and Seasonal Autoregressive Integrated Moving Average with
+    Exogenous Regressors (SARIMAX) across four predefined feature sets.
+    \item Select the final forecasting configuration using chronological
+    development experiments and evaluate it against held-out observations
+    and simple forecasting baselines.
+    \item Generate regional outbreak-risk indicators using historical
+    thresholds and integrate the selected model into an interactive dashboard.
 \end{enumerate}
 
-The eleven pipeline stages represent interconnected
-research processes rather than a strictly sequential
-execution order. Feature set selection depends on
-model training, hyperparameter optimisation, and
-outer validation results.
-
-MLflow experiment tracking is maintained throughout
-model development and evaluation. The selected model
-is integrated into the deployed Streamlit dashboard
-using its established preprocessing requirements.
-Continuous monitoring and automated retraining remain
-future extensions of the operational framework.
-
-The subsequent sections describe the technical 
-procedures associated with each pipeline stage.
-
-Figure~\ref{fig:research_pipeline} summarises the
-main stages of the implemented research framework.
-
-\begin{figure}[htbp]
-\centering
-
-\begin{tikzpicture}[
-    node distance=0.65cm,
-    process/.style={
-        rectangle,
-        draw=black,
-        rounded corners=2pt,
-        align=center,
-        text width=10cm,
-        minimum height=0.85cm,
-        font=\small
-    },
-    arrow/.style={-{Stealth},thick}
-]
-
-\node[process] (data)
-{Data Collection\\
-Weekly Dengue Cases, NASA POWER and GPM IMERG};
-
-\node[process, below=of data] (prep)
-{Data Preprocessing and Validation\\
-Reporting Calendar and RDHS Alignment};
-
-\node[process, below=of prep] (features)
-{Feature Engineering\\
-Feature Sets A (34), B (37), C (61), D (37)};
-
-\node[process, below=of features] (validation)
-{Temporal Model Development (2021--2024)\\
-Walk-Forward Validation and Inner Hyperparameter Tuning};
-
-\node[process, below=of validation] (compare)
-{Model Comparison\\
-LightGBM, Elastic Net, SARIMAX and Baselines};
-
-\node[process, below=of compare] (final)
-{Final Selection and Training\\
-LightGBM -- Set C and Locked Alert Thresholds};
-
-\node[process, below=of final] (test)
-{Protected Unseen Evaluation\\
-2025 and Partial 2026 Reporting Data};
-
-\node[process, below=of test] (dashboard)
-{Streamlit Dashboard\\
-Four-Reporting-Week Forecasts and Regional Alerts};
-
-\draw[arrow] (data) -- (prep);
-\draw[arrow] (prep) -- (features);
-\draw[arrow] (features) -- (validation);
-\draw[arrow] (validation) -- (compare);
-\draw[arrow] (compare) -- (final);
-\draw[arrow] (final) -- (test);
-\draw[arrow] (test) -- (dashboard);
-
-\end{tikzpicture}
-
-\caption{Overview of the implemented dengue forecasting
-and early warning research framework}
-\label{fig:research_pipeline}
-
-\end{figure}
-
-\section{Data Collection}
-\label{sec:data_collection}
-
-The research integrates historical epidemiological
-and meteorological observations across 26 RDHS
-areas in Sri Lanka, covering the period from
-26 December 2015 to 31 May 2026.
-
-The first reporting week corresponds to
-epidemiological week 1 of 2016, ending on
-1 January 2016.
-
-
-\subsection{Epidemiological Data}
-
-Historical dengue case records were obtained from 
-the Weekly Epidemiological Reports (WER) published 
-by the Epidemiology Unit of the Ministry of Health, 
-Sri Lanka \cite{epidemiologyunit2024wer}.
-
-Reported weekly dengue case counts were collected
-across all 26 RDHS reporting areas, with Ampara
-and Kalmunai represented separately within
-Ampara District.
-
-The collected values represent weekly reported
-case counts rather than cumulative annual totals
-or population-adjusted incidence rates.
-Historical dengue observations are used as predictors 
-and to construct the four-week-ahead forecasting 
-target. The original epidemiological reporting 
-periods were preserved.
-
-
-\subsection{Meteorological Data}
-
-Rainfall, temperature, and relative humidity were 
-selected based on their relevance to dengue 
-transmission and historical data availability 
-\cite{liyanage2016,prabodanie2020coherence,withanage2018}.
-
-Meteorological observations were obtained from 
-two NASA data sources.
-
-
-\subsubsection{NASA POWER}
-
-Daily temperature and relative humidity observations 
-were obtained from the NASA Prediction Of Worldwide 
-Energy Resources (POWER) platform 
-\cite{nasapower_meteorology}.
-
-Daily observations were aggregated into average 
-temperature ($^\circ$C) and average relative 
-humidity (\%) for each epidemiological reporting 
-period.
-
-
-\subsubsection{NASA GPM IMERG}
-
-Rainfall observations were obtained from the 
-Integrated Multi-satellitE Retrievals for Global 
-Precipitation Measurement (IMERG) product 
-\cite{nasa_imerg}.
-
-IMERG rainfall values replaced the rainfall variable 
-in the previously prepared integrated dataset, 
-while the remaining epidemiological, meteorological, 
-and geographical information was preserved.
-
-Daily rainfall observations were aggregated to 
-calculate total rainfall in millimetres (mm) 
-for each reporting period. The original rainfall 
-aggregation method was retained.
-
-\subsubsection{Custom Meteorological Data Collection Application}
-\label{sec:weather_collection_application}
-
-A custom meteorological data collection application was 
-developed using Python and Streamlit to support systematic 
-weather data acquisition across the 26 RDHS areas in 
-Sri Lanka.
-
-The application retrieves daily temperature (T2M), 
-relative humidity (RH2M), and GPM IMERG precipitation 
-(IMERG\_PRECTOT) through the NASA POWER API 
-\cite{nasapower_meteorology,nasa_imerg}. Users can specify 
-a date range and select individual RDHS areas or retrieve 
-observations for all available areas. Predefined 
-geographical coordinates are used to request location-specific 
-meteorological data.
-
-The main functionalities of the application include:
-
-\begin{itemize}
-    \item Automated retrieval of daily meteorological 
-    observations through the NASA POWER API.
-
-    \item Aggregation of daily observations into weekly 
-    mean temperature, mean relative humidity, and 
-    total rainfall.
-
-    \item Alignment of meteorological observations 
-    with the epidemiological reporting calendar.
-
-    \item Validation of duplicate dates, missing 
-    observations, and incomplete reporting weeks.
-
-    \item Export of daily and weekly weather data 
-    in Excel format and weekly weather data in CSV format.
-\end{itemize}
-
-The exported meteorological observations are subsequently 
-integrated with reported dengue case records using RDHS 
-identifiers and corresponding reporting-week dates.
-
-The application supports reproducible data acquisition 
-and reduces manual data collection. It operates as a 
-separate supporting tool within the research workflow, 
-rather than as a component of the deployed dengue 
-forecasting dashboard.
-
-The source code of the meteorological data collection
-application and the IMERG rainfall processing pipeline
-is maintained in a separate GitHub repository, as
-documented in Appendix~\ref{app:code}.
-
-Figure~\ref{fig:weather_collection} illustrates the
-meteorological data collection application. The application
-successfully retrieved 14,144 complete weekly meteorological
-records across all 26 RDHS areas, covering 544 reporting
-weeks from 26 December 2015 to 31 May 2026.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{images/weather_collection.png}
-    \caption{Meteorological data collection application
-    showing weekly weather observations across 26 RDHS areas}
-    \label{fig:weather_collection}
-\end{figure}
-
-\subsection{Geographical Coverage}
-
-The research covers all 26 RDHS reporting areas 
-in Sri Lanka, with Kalmunai retained separately 
-from Ampara.
-
-Each RDHS area is associated with one of three 
-climatic zones:
-
-\begin{itemize}
-    \item Wet Zone.
-    \item Intermediate Zone.
-    \item Dry Zone.
-\end{itemize}
-
-RDHS and climatic zone identifiers are retained
-for one-hot encoding during feature engineering.
-
-Geographical coordinates used for meteorological
-data extraction are distinguished from forecasting
-model inputs. Latitude and longitude are not
-included as predictors in the final feature
-configurations.
-
-
-\subsection{Temporal Coverage and Reporting Frequency}
-
-The integrated dataset contains 544 reporting 
-weeks across 26 RDHS areas, resulting in 14,144 
-records before forecasting target construction 
-and model-specific dataset preparation.
-
-The epidemiological reporting calendar generally 
-followed a Saturday-to-Friday structure before 
-2026 and a Monday-to-Sunday structure in 2026.
-
-The original reporting dates were preserved, 
-and meteorological observations were aligned 
-with the corresponding reporting periods.
-
-Consequently, the forecasting horizon is defined
-as four actual reporting weeks rather than a
-fixed number of calendar days.
-
-The interval between forecast-origin and target
-week start dates is normally 28 days. However,
-forecasting pairs crossing the 2025--2026
-reporting calendar transition may span 30 days.
-
-The original reporting dates are preserved to
-maintain consistency with epidemiological records.
-
-
-\subsection{Summary of Collected Variables}
-
-Table~\ref{tab:data_sources} summarises the 
-primary variables and their corresponding 
-data sources.
+\subsubsection{Experimental Design}
+
+The independent experimental factors were the forecasting model and feature
+configuration. The dependent variable was the reported dengue case count for
+one future reporting week in a particular RDHS area. Forecast quality was
+evaluated using mean absolute error (MAE), root mean squared error (RMSE),
+and bias. A separate evaluation examined binary risk indicators generated
+from the numerical forecasts.
+
+The model--feature set combinations were compared using the same prediction
+target, geographical coverage, temporal validation periods, and evaluation
+records. LightGBM and Elastic Net were pooled regression models, whereas
+SARIMAX was fitted separately for each RDHS area. This distinction allowed
+different modelling approaches to be compared under common forecasting
+conditions without treating independent regional series as one continuous
+time series.
+
+\subsubsection{Forecasting Problem}
+
+Let $y_{r,t}$ denote the number of reported dengue cases in RDHS area $r$
+during reporting week $t$, and let $\mathbf{x}_{r,t}$ denote information
+available at the forecast origin. The forecasting objective was
+
+\begin{equation}
+    \hat{y}_{r,t+4} = f(\mathbf{x}_{r,t}),
+\end{equation}
+
+where $f$ represents the fitted model. The target was the case count during
+the fourth subsequent reporting week, not the cumulative number of cases
+over four weeks. This normally corresponded to a 28-day interval between
+the start dates of the origin and target weeks. The reporting-calendar
+transition at the end of 2025 produced a 30-day interval for affected
+observations. The four-reporting-week definition was maintained throughout
+the research.
+
+The study was a retrospective forecasting experiment followed by prototype
+development. The system supported surveillance and planning; it was not
+designed to diagnose individual patients or independently declare official
+outbreaks.
+
+% ============================================================================
+% 3.2 DEVELOPMENT ENVIRONMENT
+% ============================================================================
+\section{Development Environment}
+\label{sec:development_environment}
+
+\subsection{Hardware Specifications}
+
+Google Colab was used for notebook-based analysis and modelling experiments,
+together with local Windows laptops for development and integration. Colab
+provided cloud-based computational resources that could vary between sessions.
+Exact processor models, RAM capacities, and accelerator allocations were
+not consistently recorded. Therefore, no specific CPU, RAM, or GPU
+specification is claimed as a measured experimental condition.
 
 \begin{table}[htbp]
     \centering
-    \caption{Summary of collected data and sources}
-    \label{tab:data_sources}
+    \caption{Computing environments used in the research}
+    \label{tab:hardware}
     \small
-
-    \begin{tabularx}{\textwidth}{l X l}
-        \toprule
-        \textbf{Variable} &
-        \textbf{Data Source} &
-        \textbf{Resolution / Unit} \\
-        \midrule
-
-        Dengue cases &
-        Epidemiology Unit, Sri Lanka &
-        Weekly case count \\
-
-        Temperature &
-        NASA POWER &
-        Daily / $^\circ$C \\
-
-        Relative humidity &
-        NASA POWER &
-        Daily / \% \\
-
-        Rainfall &
-        NASA GPM IMERG &
-        Daily / mm \\
-
-        RDHS area &
-        Epidemiological reports &
-        26 areas \\
-
-        Climatic zone &
-        Regional climatic classification &
-        3 categories \\
-
-        Reporting dates &
-        Epidemiological reports &
-        Weekly periods \\
-
-        \bottomrule
-    \end{tabularx}
-\end{table}
-\section{Data Validation and Preprocessing}
-\label{sec:data_preprocessing}
-
-Data validation and preprocessing were conducted 
-to ensure data quality, chronological consistency, 
-and suitability for forecasting model development.
-
-
-\subsection{Initial Dataset Preparation}
-
-The integrated dataset contains 14,144 records 
-across 544 reporting weeks and 26 RDHS areas. 
-Each record represents a specific RDHS area 
-and reporting period.
-
-Following rainfall replacement and climatic zone 
-corrections, the compact dataset contains the 
-11 columns presented in 
-Table~\ref{tab:initial_dataset_structure}.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Structure of the integrated dengue 
-    and meteorological dataset}
-    \label{tab:initial_dataset_structure}
-    \small
-
     \begin{tabularx}{\textwidth}{l X}
         \toprule
-        \textbf{Column Name} &
-        \textbf{Description} \\
+        \textbf{Environment} & \textbf{Purpose and characteristics} \\
         \midrule
-
-        Year & Epidemiological reporting year \\
-
-        Month & Month identifier \\
-
-        Week\_No & Reporting week number \\
-
-        Week\_Start & Reporting period start date \\
-
-        Week\_End & Reporting period end date \\
-
-        District & RDHS reporting area identifier \\
-
-        Zone & Assigned climatic zone \\
-
-        Avg\_Temp\_C &
-        Average weekly temperature ($^\circ$C) \\
-
-        Avg\_Humidity\_pct &
-        Average weekly relative humidity (\%) \\
-
-        Total\_Rainfall\_mm &
-        Total weekly rainfall (mm) \\
-
-        Dengue Cases &
-        Reported weekly dengue case count \\
-
+        Google Colab & Cloud-hosted Python notebooks for preprocessing,
+        exploratory analysis, training, and evaluation; allocated hardware
+        depended on the runtime. \\
+        Local Windows laptops & Application development, local testing,
+        data handling, dashboard integration, and version control. \\
+        Streamlit Community Cloud & Hosting environment for the interactive
+        dashboard, separate from the model development environment. \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-The District column represents the 26 RDHS 
-reporting areas, including Kalmunai as a 
-separate reporting area.
-
-
-\subsection{Data Quality Validation}
-
-The data validation procedure considered:
-
-\begin{itemize}
-    \item Missing values and duplicate records.
-    \item Consistency of RDHS and climatic zone 
-    identifiers.
-    \item Validity and chronological ordering 
-    of reporting dates.
-    \item Completeness of geographical coverage.
-    \item Numerical data types and measurement units.
-\end{itemize}
-
-The expected dataset size is calculated as:
-
-\begin{equation}
-    N = R \times W
-      = 26 \times 544
-      = 14,144
-\end{equation}
-
-where $R$ represents the number of RDHS areas 
-and $W$ represents the number of reporting weeks.
-
-Record counts, geographical identifiers, reporting
-dates, and variable values are examined to
-establish dataset consistency.
-
-Discrepancies were identified between the sum
-of reported RDHS-level case counts and the
-published national totals for three reporting
-weeks in 2023.
-
-The original RDHS-level values were retained
-because verified replacement values were not
-available. These discrepancies are recognised
-as limitations of the source data.
-
-
-\subsection{Meteorological Data Aggregation}
-
-Daily meteorological observations were aggregated 
-using the actual epidemiological reporting dates.
-
-Let $D_t$ represent the calendar days within 
-reporting period $t$, and $n_t$ represent the 
-number of days in that period.
-
-Average temperature and relative humidity for 
-RDHS area $r$ are calculated as:
-
-\begin{equation}
-    \overline{T}_{r,t}
-    =
-    \frac{1}{n_t}
-    \sum_{d \in D_t} T_{r,d}
-\end{equation}
-
-\begin{equation}
-    \overline{H}_{r,t}
-    =
-    \frac{1}{n_t}
-    \sum_{d \in D_t} H_{r,d}
-\end{equation}
-
-Total rainfall is calculated as:
-
-\begin{equation}
-    R_{r,t}
-    =
-    \sum_{d \in D_t} P_{r,d}
-\end{equation}
-
-where $T_{r,d}$, $H_{r,d}$, and $P_{r,d}$ 
-represent daily temperature, relative humidity, 
-and rainfall observations, respectively.
-
-These equations assume complete daily observations 
-within the corresponding reporting period.
-
-
-\subsection{Rainfall Data Replacement}
-
-The rainfall variable in the previously prepared 
-dataset was replaced using NASA GPM IMERG 
-precipitation observations \cite{nasa_imerg}.
-
-A separate processing procedure aggregated and 
-aligned IMERG rainfall values using geographical 
-identifiers and reporting dates.
-
-The original weekly rainfall aggregation method 
-was retained, while dengue case counts, temperature, 
-relative humidity, and reporting-period identifiers 
-remained unchanged.
-
-
-\subsection{Climatic Zone Validation}
-
-Identified inconsistencies in climatic zone 
-assignments were corrected during data preparation.
-
-The corrected Wet, Intermediate, and Dry Zone 
-categories are retained alongside RDHS identifiers 
-for subsequent one-hot encoding.
-
-Latitude and longitude are excluded from the 
-final forecasting feature configurations.
-
-
-\subsection{Reporting Calendar Alignment}
-
-As described in Section~\ref{sec:data_collection}, 
-the epidemiological reporting calendar changed 
-from a Saturday-to-Friday structure to a 
-Monday-to-Sunday structure in 2026.
-
-The original Week\_Start and Week\_End dates 
-were preserved and used to align meteorological 
-observations with epidemiological records.
-
-The calendar transition is treated as a temporal
-alignment requirement rather than a data quality
-error.
-
-The final Saturday-to-Friday reporting period
-ended on 26 December 2025, while the subsequent
-Monday-to-Sunday reporting period began on
-29 December 2025.
-
-Forecasting follows actual reporting-week sequences
-without modifying the original epidemiological
-reporting dates.
-
-
-\subsection{Forecasting Target Construction}
-
-Observations are organised chronologically within 
-each RDHS area before constructing the forecasting 
-target.
-
-Let $y_{r,t}$ represent the observed dengue case 
-count for RDHS area $r$ during reporting week $t$.
-
-The four-week-ahead forecasting target is defined as:
-
-\begin{equation}
-    Y_{r,t}^{(4)} = y_{r,t+4}
-\end{equation}
-
-The target represents the reported dengue case
-count in a single reporting week, four reporting
-weeks after the forecast origin. It does not
-represent the cumulative number of cases across
-the following four weeks.
-
-The final four observations within each RDHS 
-sequence do not have corresponding future target 
-values in the available dataset.
-
-The number of unavailable targets is:
-
-\begin{equation}
-    N_{\mathrm{unavailable}} = 26 \times 4 = 104
-\end{equation}
-
-Therefore, the number of labelled observations 
-before additional feature-history and temporal 
-eligibility requirements is:
-
-\begin{equation}
-    N_{\mathrm{labelled}} = 14,144 - 104 = 14,040
-\end{equation}
-
-Observations without available targets are excluded 
-from supervised training and historical performance 
-evaluation but may support future forecast generation.
-
-
-\subsection{Missing Values and Historical Feature 
-Availability}
-
-Missing original observations are distinguished 
-from unavailable historical values introduced 
-during lagged feature construction.
-
-Record eligibility is determined by historical 
-predictor availability, forecasting target 
-availability, and temporal validation boundaries.
-
-Artificially imputed historical values are not 
-treated as genuine observations.
-
-All data-dependent preprocessing transformations 
-are fitted using only the corresponding training 
-partitions to prevent temporal data leakage.
-
-
-\subsection{Prepared Dataset and Version Control}
-
-The validated 11-column dataset provides the 
-foundation for subsequent feature engineering.
-
-Dataset version 2.1 is used as the common 
-development framework across LightGBM, Elastic 
-Net Regression, and SARIMAX.
-
-This version incorporates chronological dataset 
-separation, reporting-period alignment, and 
-training-only rainfall anomaly calculations 
-based on the Week\_End calendar month.
-
-Consistent dataset versioning supports reproducibility 
-and fair forecasting model comparison.
-Algorithm~\ref{alg:data_preprocessing} summarises the
-data preparation and validation procedure.
-
-\begin{algorithm}[htbp]
-\caption{Data Validation and Preprocessing}
-\label{alg:data_preprocessing}
-
-\begin{algorithmic}[1]
-
-\Require Weekly dengue records, daily meteorological
-observations and corrected RDHS zone classifications
-
-\Ensure Validated weekly dengue and meteorological dataset
-
-\State Standardise RDHS identifiers and reporting dates
-
-\For{each RDHS area $r$}
-    \For{each reporting period $t$}
-        \State Identify the actual reporting dates
-        \State Calculate mean daily temperature
-        \State Calculate mean daily relative humidity
-        \State Calculate total IMERG rainfall
-        \State Align weather observations with dengue records
-    \EndFor
-\EndFor
-
-\State Apply corrected climatic zone classifications
-\State Validate numerical values and measurement units
-\State Check missing values and duplicate records
-\State Verify coverage of all 26 RDHS areas per week
-\State Preserve the original reporting calendar
-\State Record unresolved source-data discrepancies
-\State Sort records by RDHS area and reporting date
-
-\State \Return Validated 11-column dataset
-
-\end{algorithmic}
-\end{algorithm}
-
-\section{Exploratory Data Analysis}
-\label{sec:exploratory_data_analysis}
-
-Exploratory Data Analysis (EDA) was conducted 
-to examine historical dengue patterns, geographical 
-variations, seasonal behaviour, and relationships 
-between meteorological conditions and dengue incidence.
-
-
-\subsection{Objectives of Exploratory Data Analysis}
-
-The main objectives of EDA are to:
-
-\begin{itemize}
-    \item Identify historical dengue trends and 
-    seasonal patterns.
-
-    \item Examine geographical and climatic zone 
-    differences in dengue incidence.
-
-    \item Investigate meteorological relationships 
-    and delayed climatic effects.
-
-    \item Support the interpretation of feature 
-    configurations and forecasting results.
-\end{itemize}
-
-
-\subsection{Temporal Analysis of Dengue Incidence}
-
-Historical weekly dengue case counts were examined 
-to identify temporal fluctuations, outbreak periods, 
-and recurring disease patterns.
-
-The aggregate weekly dengue case count across
-the 26 RDHS areas is calculated as:
-
-\begin{equation}
-    Y_t = \sum_{r=1}^{26} y_{r,t}
-\end{equation}
-
-where $Y_t$ represents the sum of reported
-RDHS-level dengue case counts during reporting
-week $t$, and $y_{r,t}$ represents the
-corresponding case count for RDHS area $r$.
-
-This aggregate is used for national-level trend
-analysis and may differ from the published
-national total due to source data discrepancies.
-
-The forecasting framework retains individual
-RDHS-level observations.
-
-
-\subsection{Geographical and Climatic Zone Analysis}
-
-Dengue incidence was examined across the 26 RDHS 
-areas and three climatic zones to identify regional 
-differences in disease activity.
-
-Previous studies have identified geographical 
-variations in dengue incidence and climate--dengue 
-relationships in Sri Lanka 
-\cite{prabodanie2020,wickramasinghe2026,
-prabodanie2020coherence}.
-
-These comparisons support the interpretation of 
-RDHS and climatic zone predictors within the 
-forecasting framework.
-
-
-\subsection{Seasonal Pattern Analysis}
-
-Weekly and monthly patterns in dengue incidence, 
-rainfall, temperature, and relative humidity were 
-examined to investigate recurring seasonal behaviour.
-
-Regional differences in monsoon and inter-monsoon 
-conditions were considered when interpreting 
-seasonal patterns.
-
-Cyclical week-based sine and cosine features 
-are retained in the final feature configurations 
-to represent annual seasonality.
-
-
-\subsection{Meteorological Relationship Analysis}
-
-The relationships between dengue incidence and 
-rainfall, temperature, and relative humidity 
-were examined using correlation analysis.
-
-Previous studies have investigated associations 
-between these climatic variables and dengue 
-incidence in Sri Lanka 
-\cite{liyanage2016,prabodanie2020coherence,
-withanage2018}.
-
-Observed correlations are interpreted alongside 
-seasonal, temporal, and geographical characteristics, 
-rather than as direct evidence of causality.
-
-
-\subsection{Lagged Climate--Dengue Analysis}
-
-Lagged analysis was conducted to investigate 
-delayed relationships between meteorological 
-conditions and dengue incidence.
-
-The consideration of delayed environmental influences follows previous methodological and epidemiological research on infectious disease time series \cite{imai2015,sarma2022}.
-
-A general lagged correlation is expressed as:
-
-\begin{equation}
-    \rho_{r,k}
-    =
-    \mathrm{Corr}
-    \left(X_{r,t-k}, y_{r,t}\right)
-\end{equation}
-
-where $\rho_{r,k}$ represents the correlation 
-at lag $k$ for RDHS area $r$, $X_{r,t-k}$ 
-represents an earlier meteorological observation, 
-and $y_{r,t}$ represents the observed dengue 
-case count.
-
-Lagged climatic relationships are examined
-across geographical areas to investigate
-the strength and timing of associations
-between meteorological observations and
-reported dengue case counts.
-
-These associations are interpreted as
-exploratory evidence rather than direct
-measures of forecasting performance.
-
-The exploratory lag notation is distinguished 
-from the target-relative lag definitions used 
-during forecasting feature construction.
-
-
-\subsection{Seasonal Adjustment and Interpretation}
-
-Seasonal adjustment was considered to investigate 
-whether observed climate--dengue relationships 
-remain after accounting for recurring seasonal 
-patterns.
-
-Accounting for seasonal patterns is an important consideration when interpreting environmental associations in infectious disease time series \cite{imai2015}.
-
-Unadjusted and seasonally adjusted correlations 
-provide complementary information about climatic 
-associations.
-
-Weak or reduced correlations do not necessarily 
-indicate limited predictive usefulness, particularly 
-when variables interact with other predictors 
-or exhibit nonlinear relationships.
-
-
-\subsection{Role of EDA in Feature Set Evaluation}
-
-EDA supports understanding of the dataset and 
-interpretation of forecasting results.
-
-However, the final methodology does not use 
-manual correlation-based feature elimination. 
-Instead, four predefined feature sets are 
-systematically evaluated using temporal validation 
-performance.
-
-Exploratory association analysis is distinguished
-from forecasting model development and automated
-feature set evaluation.
-
-The predefined feature configurations are compared
-using development validation results from
-2021--2024. The protected testing periods are
-not used for automated feature set selection,
-hyperparameter optimisation, or final model
-selection.
-
-Any earlier exploratory findings that informed
-the predefined feature configurations must be
-documented alongside their data coverage.
-
-\section{Feature Engineering}
-\label{sec:feature_engineering}
-
-Feature engineering transforms the validated 
-epidemiological and meteorological observations 
-into structured forecasting predictors.
-
-Following the document-based methodology, dataset 
-version 2.1 incorporates historical dengue 
-predictors, geographical indicators, cyclical 
-seasonal features, meteorological lags, and 
-rainfall anomalies.
-
-
-\subsection{Forecasting Feature Alignment}
-
-Let $r$ represent an RDHS area, $t$ represent
-the latest reporting week for which observations
-are assumed to be available at the forecast
-origin, and $\tau$ represent the target
-reporting week.
-
-The four-week-ahead forecasting horizon is 
-defined as:
-
-\begin{equation}
-    \tau = t + 4
-\end{equation}
-
-For a target-relative lag of $k$ reporting 
-weeks, a historical predictor is expressed as:
-
-\begin{equation}
-    X_{r,\tau-k} = X_{r,t+4-k}
-\end{equation}
-
-To prevent the inclusion of future observations:
-
-\begin{equation}
-    \tau-k \leq t
-    \quad \Rightarrow \quad
-    k \geq 4
-\end{equation}
-
-Therefore, observed meteorological predictors 
-must originate from the forecast origin or 
-earlier reporting periods.
-
-The forecasting horizon follows actual reporting 
-weeks, as described in 
-Section~\ref{sec:data_preprocessing}.
-
-
-\subsection{Historical Dengue Features}
-
-The core feature configuration includes three
-historical dengue predictors at target-relative
-lags of four, five, and six reporting weeks.
-
-These predictors are defined as:
-
-\begin{equation}
-    y_{r,\tau-4} = y_{r,t}
-\end{equation}
-
-\begin{equation}
-    y_{r,\tau-5} = y_{r,t-1}
-\end{equation}
-
-\begin{equation}
-    y_{r,\tau-6} = y_{r,t-2}
-\end{equation}
-
-These features represent the three most recent
-dengue observations available at the forecast
-origin. They are constructed independently
-within each RDHS reporting sequence and retained
-across all four predefined feature sets.
-
-
-\subsection{Geographical Feature Encoding}
-
-RDHS identifiers and climatic zone categories 
-are transformed using one-hot encoding to 
-represent geographical differences without 
-introducing an artificial numerical order.
-
-
-\subsubsection{RDHS Area Encoding}
-
-Each of the 26 RDHS areas is represented by 
-a separate binary indicator:
-
-\begin{equation}
-    D_{r,j} =
-    \begin{cases}
-        1, & \text{if } r=j \\
-        0, & \text{otherwise}
-    \end{cases}
-\end{equation}
-
-where $j$ represents an RDHS category.
-
-This transformation produces 26 binary 
-predictor variables.
-
-
-\subsubsection{Climatic Zone Encoding}
-
-The Wet, Intermediate, and Dry Zone categories 
-are represented using three binary indicators:
-
-\begin{equation}
-    Z_{r,j} =
-    \begin{cases}
-        1, & \text{if area } r
-        \text{ belongs to zone } j \\
-        0, & \text{otherwise}
-    \end{cases}
-\end{equation}
-
-Together, RDHS and climatic zone encoding 
-produce 29 geographical features.
-
-Although these feature groups may contain 
-overlapping geographical information, both 
-are retained according to the predefined 
-research methodology.
-
-Latitude and longitude are excluded from 
-the final feature configurations.
-
-
-\subsection{Cyclical Seasonal Features}
-
-Cyclical seasonal features are constructed using
-the calendar date of the target reporting week
-to represent annual seasonality.
-
-Let $d_{\tau}$ represent the day of the year
-corresponding to the Target\_Week\_Start date,
-and let $D_{\tau}$ represent the number of days
-in the corresponding calendar year.
-
-The annual cycle length is defined as:
-
-\begin{equation}
-    D_{\tau} =
-    \begin{cases}
-        366, & \text{for a leap year} \\
-        365, & \text{otherwise}
-    \end{cases}
-\end{equation}
-
-The cyclical seasonal features are calculated as:
-
-\begin{equation}
-    W_{\sin,\tau}
-    =
-    \sin\left(
-        \frac{2\pi(d_{\tau}-1)}{D_{\tau}}
-    \right)
-\end{equation}
-
-\begin{equation}
-    W_{\cos,\tau}
-    =
-    \cos\left(
-        \frac{2\pi(d_{\tau}-1)}{D_{\tau}}
-    \right)
-\end{equation}
-
-The target reporting date is known at the forecast
-origin and does not require future observed dengue
-or meteorological values.
-
-Both seasonal features are retained across all
-four predefined feature sets, while the original
-target date is excluded from the predictor matrix.
-
-
-\subsection{Meteorological Lag Features}
-
-Lagged meteorological predictors represent 
-historical climatic conditions preceding 
-the target reporting week.
-
-Previous studies have identified delayed climatic associations with dengue incidence \cite{liyanage2016,withanage2018,sarma2022}. The specific lag configurations adopted in the present study are evaluated using the common temporal validation framework.
-
-For a target-relative lag $k$, rainfall, 
-temperature, and relative humidity predictors 
-are expressed as:
-
-\begin{equation}
-    R_{r,\tau}^{(k)} = R_{r,\tau-k}
-\end{equation}
-
-\begin{equation}
-    T_{r,\tau}^{(k)} = T_{r,\tau-k}
-\end{equation}
-
-\begin{equation}
-    H_{r,\tau}^{(k)} = H_{r,\tau-k}
-\end{equation}
-
-
-\subsubsection{Selected Rainfall Lag Features}
-
-The selected rainfall configuration uses 
-target-relative lags of eight, nine, and 
-ten reporting weeks:
-
-\begin{equation}
-    K_R = \{8,9,10\}
-\end{equation}
-
-These three rainfall predictors are added 
-to the core feature configuration to 
-construct Feature Set B.
-
-
-\subsubsection{Extended Meteorological Lag Features}
-
-The extended meteorological configuration 
-includes rainfall, temperature, and relative 
-humidity at target-relative lags ranging 
-from four to twelve reporting weeks:
-
-\begin{equation}
-    K_M = \{4,5,6,7,8,9,10,11,12\}
-\end{equation}
-
-Nine lagged predictors are constructed for 
-each meteorological variable, resulting in:
-
-\begin{equation}
-    N_M = 3 \times 9 = 27
-\end{equation}
-
-These 27 meteorological predictors are added 
-to the core configuration to construct 
-Feature Set C.
-
-
-\subsection{Rainfall Anomaly Features}
-
-Rainfall anomalies represent deviations from 
-historical reference rainfall conditions.
-
-Dataset version 2.1 determines the reference 
-month using the Week\_End date of each 
-rainfall observation.
-
-Let $m(t)$ represent the calendar month 
-associated with the Week\_End date and 
-$\mu_{r,m}^{\mathrm{train}}$ represent the 
-historical mean rainfall for RDHS area $r$ 
-and calendar month $m$, estimated using 
-training observations only.
-
-The rainfall anomaly is calculated as:
-
-\begin{equation}
-    A_{r,t}
-    =
-    R_{r,t}
-    -
-    \mu_{r,m(t)}^{\mathrm{train}}
-\end{equation}
-
-The reference mean represents the average
-weekly rainfall total for the corresponding
-RDHS area and calendar month, calculated
-using eligible training observations only.
-
-For example, a rainfall observation covering
-30 December 2023 to 5 January 2024 is assigned
-to January because its Week\_End date falls
-within that month.
-
-Positive and negative anomalies indicate
-rainfall above and below the historical
-reference mean, respectively. Rainfall anomalies
-are expressed in millimetres.
-
-
-\subsubsection{Training-Only Reference Calculation}
-
-Rainfall reference values are estimated 
-independently using the corresponding inner 
-or outer training partition.
-
-The fitted reference values are applied to 
-validation observations without recalculation 
-using validation data.
-
-For final unseen testing, reference values 
-must be estimated using only eligible final 
-training observations.
-
-This procedure prevents future observations 
-from influencing rainfall anomaly calculations.
-
-
-\subsubsection{Lagged Rainfall Anomaly Predictors}
-
-The rainfall anomaly configuration uses 
-target-relative lags of eight, nine, and 
-ten reporting weeks:
-
-\begin{equation}
-    A_{r,\tau}^{(k)}
-    =
-    R_{r,\tau-k}
-    -
-    \mu_{r,m(\tau-k)}^{\mathrm{train}},
-    \qquad k \in \{8,9,10\}
-\end{equation}
-
-The reference month corresponds to the 
-Week\_End date of the historical rainfall 
-observation rather than the target week.
-
-These three anomaly predictors are added 
-to the core configuration to construct 
-Feature Set D.
-
-
-\subsection{Core Feature Configuration}
-
-The core configuration consists of historical 
-dengue predictors, geographical indicators, 
-and cyclical seasonal features.
-
-The total number of core features is:
-
-\begin{equation}
-    N_{\mathrm{core}}
-    = 3 + 26 + 3 + 2
-    = 34
-\end{equation}
-
-These 34 features constitute Feature Set A 
-and are retained in all alternative feature 
-configurations.
-
-Table~\ref{tab:feature_groups} summarises the 
-constructed feature groups.
+\subsection{Software Tools}
+
+Python was used for data acquisition, preprocessing, exploratory analysis,
+model development, evaluation, and application integration. The development
+environment combined experimental notebooks with reusable Python modules.
 
 \begin{table}[htbp]
     \centering
-    \caption{Feature groups used in the forecasting 
+    \caption{Software tools and their roles in the research}
+    \label{tab:software_tools}
+    \small
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Software or tool} & \textbf{Role} \\
+        \midrule
+        Python and Google Colab & Experimental notebooks and repeatable
+        data-processing and modelling procedures. \\
+        pandas and NumPy & Data integration, temporal alignment, numerical
+        transformations, and calculations. \\
+        SciPy & Correlation and statistical analysis. \\
+        scikit-learn & Elastic Net, feature transformations, scaling,
+        and supporting evaluation functions. \\
+        LightGBM & Gradient-boosted tree regression and final inference. \\
+        statsmodels & Regional SARIMAX modelling and forecasting. \\
+        MLflow & Experiment tracking, artefact logging, and final
+        LightGBM model registration. \\
+        joblib & Serialisation of fitted preprocessing and model artefacts. \\
+        Streamlit and Plotly & Collection interface, interactive dashboard,
+        and visualisation. \\
+        Git, GitHub, and VS Code & Version control, collaboration,
+        and local development. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The LightGBM development environment used Python 3.13.18,
+NumPy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, LightGBM 4.6.0, and
+MLflow 3.18.2. The dashboard dependency file specified, among other packages,
+Streamlit 1.50.0, pandas 2.3.3, NumPy 1.26.3, scikit-learn 1.6.1,
+LightGBM 4.6.0, joblib 1.5.3, and Plotly 6.9.0. These versions refer to
+the respective recorded environments rather than a single environment
+shared by every experiment. Dependency specifications, scripts, notebooks,
+configuration files, and saved outputs supported reproducibility.
+
+% ============================================================================
+% 3.3 SYSTEM ARCHITECTURE
+% ============================================================================
+\section{System Architecture}
+\label{sec:system_architecture}
+
+The system was organised conceptually into data, business logic, and
+presentation layers. The architecture distinguished the offline research
+workflow from the dashboard inference workflow. The former produced
+validated datasets, fitted model and preprocessing artefacts, feature
+specification, and historical thresholds. The dashboard reused the locked
+artefacts without retraining the model.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=8mm,
+        layer/.style={draw, rounded corners=3pt, align=center,
+            text width=0.78\textwidth, inner sep=7pt, font=\small},
+        flow/.style={-{Stealth[length=2mm]}, thick}
+    ]
+        \node[layer, fill=blue!7] (data)
+        {\textbf{Data layer}\\[2pt]
+        Epidemiology Unit reports; NASA POWER and GPM IMERG observations;
+        regional metadata; weekly observation files};
+        \node[layer, fill=green!8, below=of data] (logic)
+        {\textbf{Business logic layer}\\[2pt]
+        Offline: validation, feature engineering, temporal experiments,
+        model training, and threshold calculation\\[3pt]
+        Inference: weekly input validation, locked feature transformations,
+        trained LightGBM prediction, and alert generation};
+        \node[layer, fill=orange!9, below=of logic] (presentation)
+        {\textbf{Presentation layer}\\[2pt]
+        Streamlit weather collection interface; historical evaluation
+        and forecast dashboard; charts, alerts, and downloadable files};
+        \draw[flow] (data) -- (logic);
+        \draw[flow] (logic) -- (presentation);
+    \end{tikzpicture}
+    \caption{Three-layer conceptual architecture of the dengue early warning system}
+    \label{fig:system_architecture}
+\end{figure}
+
+\subsection{Component 1: Data Layer}
+
+The data layer comprised weekly epidemiological records, daily meteorological
+observations, regional identifiers, climatic zone assignments, and the
+reporting calendar. The meteorological application retrieved daily data
+from the NASA POWER application programming interface (API), including
+the GPM IMERG rainfall parameter. Weather observations were aggregated
+according to the dengue reporting weeks and integrated with dengue records.
+
+Research data were maintained using CSV and spreadsheet files, together
+with versioned feature datasets and JSON configuration and verification
+files. The dashboard loaded trusted saved model artefacts and evaluation
+files. New observations were supplied as a structured CSV file. A central
+operational surveillance database was not implemented.
+
+\subsection{Component 2: Business Logic Layer}
+
+The business logic layer performed data validation, reporting-calendar
+alignment, feature construction, offline training and evaluation, and
+forecasting during inference. The final forecasting component loaded
+the trained LightGBM model, fitted preprocessing components, the ordered
+61-feature specification, and 312 historical regional thresholds.
+
+For new inputs, the component reconstructed the relevant predictors,
+generated numerical forecasts, and compared them with the corresponding
+fixed thresholds. It did not fit new model parameters or update the
+thresholds when observations were submitted to the dashboard.
+
+\subsection{Component 3: Presentation Layer}
+
+Two Streamlit-based interfaces supported the research. The separate weather
+collection application allowed meteorological observations to be requested,
+aggregated, inspected, and exported. The early warning dashboard provided
+historical evaluation and forecast-generation functions.
+
+Historical evaluation presented saved observed and predicted case counts,
+performance metrics, regional and temporal comparisons, and alert information.
+Forecast generation accepted completed weekly records, checked their
+structure, and generated forecasts for all 26 RDHS areas, and presented risk
+indicators. This separation did not imply that surveillance or meteorological
+data were automatically received by the dashboard.
+
+% ============================================================================
+% 3.4 IMPLEMENTATION
+% ============================================================================
+\section{Implementation}
+\label{sec:implementation}
+
+\subsection{Research and Development Workflow}
+\label{sec:research_pipeline}
+
+Figure~\ref{fig:research_pipeline} illustrates the research workflow.
+Data acquisition and preprocessing were followed by exploratory analysis,
+feature engineering, temporal model comparison, final training, and
+held-out evaluation. The locked model and threshold artefacts were then
+integrated into the separate dashboard inference workflow.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=5mm,
+        workflowbox/.style={draw, rounded corners=3pt, align=center,
+            text width=0.77\textwidth, inner sep=5pt, font=\small},
+        flow/.style={-{Stealth[length=2mm]}, thick}
+    ]
+        \node[workflowbox, fill=blue!7] (collect)
+        {Collect dengue and meteorological observations};
+        \node[workflowbox, below=of collect] (prepare)
+        {Aggregate, integrate, and validate weekly RDHS observations};
+        \node[workflowbox, below=of prepare] (explore)
+        {Explore temporal, regional, and climate--dengue relationships};
+        \node[workflowbox, below=of explore] (features)
+        {Construct feature sets and chronological development splits};
+        \node[workflowbox, below=of features] (compare)
+        {Compare LightGBM, Elastic Net, and SARIMAX using nested temporal validation};
+        \node[workflowbox, fill=green!8, below=of compare] (lock)
+        {Select and train LightGBM Set C; lock model and transformers};
+        \node[workflowbox, below=of lock] (test)
+        {Generate held-out forecasts and fixed regional risk indicators;
+        evaluate against observations and baselines};
+        \node[workflowbox, fill=orange!9, below=of test] (serve)
+        {Integrate locked artefacts into the dashboard; validate new
+        weekly inputs and perform inference};
+        \draw[flow] (collect) -- (prepare);
+        \draw[flow] (prepare) -- (explore);
+        \draw[flow] (explore) -- (features);
+        \draw[flow] (features) -- (compare);
+        \draw[flow] (compare) -- (lock);
+        \draw[flow] (lock) -- (test);
+        \draw[flow] (test) -- (serve);
+    \end{tikzpicture}
+    \caption{Research and development workflow}
+    \label{fig:research_pipeline}
+    \label{fig:development_workflow}
+\end{figure}
+
+\subsection{Exploratory Data Analysis}
+\label{sec:exploratory_data_analysis}
+
+Exploratory data analysis (EDA) examined yearly and weekly case patterns,
+geographical and climatic zone differences, seasonality, and delayed
+associations between dengue and weather variables. These analyses were
+motivated by the time-varying and geographically heterogeneous relationships
+reported in dengue forecasting literature
+\cite{gharbi2011,imai2015,liyanage2016,prabodanie2020,prabodanie2020coherence}.
+
+\subsubsection{Temporal, Geographical, and Seasonal Analysis}
+
+Weekly reported cases were summarised over time to characterise temporal
+variation. RDHS-level summaries compared regional disease burden. Climatic
+zone summaries examined differences among wet, dry, and intermediate zones.
+Monthly patterns were investigated using the epidemiological reporting
+calendar. Time-series plots, regional comparisons, and seasonal summaries
+supported these analyses. Differences in case counts may also reflect
+population, reporting practices, and other factors not explicitly modelled
+in the study.
+
+\subsubsection{Lagged Climate--Dengue Analysis}
+
+Weather-related effects may emerge after a delay
+\cite{withanage2018,sarma2022,karasinghe2024,wickramasinghe2026}.
+Let $w_{r,t}$ represent a weekly meteorological variable. A lag-$k$
+relationship was examined between $w_{r,t-k}$ and $y_{r,t}$ within the
+same RDHS area. Pearson correlation described linear associations, while
+Spearman rank correlation described monotonic associations. All lag
+operations were performed separately within RDHS areas. The forecasting
+feature analysis used Spearman correlation on 6,370 observations across
+all 26 RDHS areas, with targets restricted to the training period ending
+in 2020. It considered weather available at the origin and earlier weeks,
+and summarised the median regional correlations.
+
+A separate retrospective climate-lag investigation examined lags 0--12
+and shared seasonality across 2016--2025. It compared unadjusted
+associations with associations calculated after removing RDHS-specific
+monthly means. For a variable $v_{r,t}$, the monthly adjustment was
+
+\begin{equation}
+    v^{\prime}_{r,t}=v_{r,t}-\bar{v}_{r,m(t)},
+\end{equation}
+
+where $m(t)$ was the reporting week-ending month and
+$\bar{v}_{r,m(t)}$ the corresponding RDHS-specific monthly mean.
+The investigation also considered temporal subperiods, the influence
+of the 2017 epidemic, resampling-based uncertainty, and multiple
+comparisons. These analyses were exploratory; correlation did not
+establish causality or independent forecasting ability.
+
+The retrospective descriptive and companion climate-lag analyses included
+2025 records. The formal forecasting experiments excluded the protected
+test targets from model fitting, hyperparameter tuning, and formal model
+comparison. Therefore, held-out forecasting evaluation did not imply
+that 2025 had been absent from every descriptive analysis; the chronology
+and potential influence of such descriptive analyses on earlier research
+decisions should be considered when interpreting generalisation. The exploratory
+monthly adjustment was also different from the training-only rainfall
+anomaly transformer described below.
+
+\subsection{Feature Engineering}
+\label{sec:feature_engineering}
+
+The final modelling dataset followed the corrected document-based
+feature configuration (version 2.1). Historical cases, regional and climatic
+zone indicators, calendar features, and lagged meteorological observations
+were constructed for the four-reporting-week-ahead target.
+
+\subsubsection{Forecast Alignment and Historical Case Features}
+
+For the forecast origin $t$ and target $\tau=t+4$, the implementation
+named predictors using target-relative lags. For any historical variable
+$v$, a lag $k$ was defined as
+
+\begin{equation}
+    v^{(k)}_{r,\tau}=v_{r,\tau-k}=v_{r,t+4-k}.
+\end{equation}
+
+Thus, \texttt{cases\_lag4} represented the observed case count at the
+forecast origin rather than four weeks before it.
+The case predictors represented counts in weeks $t$, $t-1$, and $t-2$.
+Their names were \texttt{cases\_lag4}, \texttt{cases\_lag5}, and
+\texttt{cases\_lag6}, respectively.
+
+\subsubsection{Regional and Climatic Zone Encoding}
+
+One-hot encoding transformed RDHS areas into 26 binary indicators and
+climatic zones into three binary indicators. Each observation had exactly
+one active RDHS indicator and one active zone indicator. The category
+mapping was preserved across development and inference.
+
+Latitude and longitude identified representative locations for weather
+acquisition but were not predictors in the final four feature
+configurations. The original date fields, target identities, and
+other alignment metadata were retained for verification rather than used
+as additional numerical inputs.
+
+\subsubsection{Cyclical Seasonal Features}
+
+The day of the year of the target week-ending date was encoded using
+two cyclical predictors, \texttt{week\_sin} and \texttt{week\_cos}.
+For day $d$ of a calendar year of length $D$,
+
+\begin{align}
+    \text{week\_sin} &= \sin\left(\frac{2\pi(d-1)}{D}\right), \\
+    \text{week\_cos} &= \cos\left(\frac{2\pi(d-1)}{D}\right),
+\end{align}
+
+where $D$ was 365 or 366 according to the target year. The transformation
+represented annual seasonality without a discontinuity between the end
+and beginning of a year. Target calendar information was known in advance.
+
+\subsubsection{Meteorological Lag Features}
+
+Rainfall, average temperature, and average relative humidity each
+contributed nine target-relative lags, from 4 to 12, corresponding
+to weather at weeks $t$ through $t-8$. The comprehensive configuration
+therefore contained 27 meteorological predictors.
+
+The three selected predictors, \texttt{rain\_lag8},
+\texttt{rain\_lag9}, and \texttt{rain\_lag10}, represented rainfall
+four, five, and six reporting weeks before the origin, respectively. No future weather measurements or weather forecasts
+were required by the final LightGBM model.
+
+\subsubsection{Rainfall Anomaly Features}
+
+The alternative rainfall representation adjusted the selected lags using
+RDHS-specific monthly reference means. For a training partition
+$\mathcal{T}$, let $\mu_{r,m}^{(\mathcal{T})}$ denote average
+weekly rainfall by RDHS area $r$ and origin week-ending month $m$.
+The transformer fitted this reference to \texttt{rain\_lag4}
+(the rainfall at the input week) using eligible training records only.
+
+For rainfall lag $k$,
+
+\begin{equation}
+    a_{r,\tau}^{(k)}
+    =R_{r,\tau-k}-\mu_{r,m(\tau-k)}^{(\mathcal{T})},
+    \qquad k\in\{8,9,10\},
+\end{equation}
+
+where $m(\tau-k)$ was the month of the historical rainfall observation
+itself. The fitted reference was applied unchanged to the corresponding
+validation data. This prevented future rainfall measurements from
+influencing the climatological reference.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Feature groups used in the forecasting
     framework}
     \label{tab:feature_groups}
     \small
@@ -1452,142 +494,22 @@ constructed feature groups.
     \end{tabularx}
 \end{table}
 
-
-\subsection{Feature Availability and Leakage Prevention}
-
-The following requirements are maintained during 
-feature construction:
-
-\begin{itemize}
-
-    \item Observed predictors must be available 
-    at or before the forecast origin.
-
-    \item Lagged predictors are constructed 
-    within individual RDHS reporting sequences.
-
-    \item Artificially imputed historical values 
-    are not treated as genuine observations.
-
-    \item Data-dependent transformations are 
-    fitted using training partitions only.
-
-    \item Forecasting targets and target dates 
-    are excluded from the predictor matrix.
-
-    \item Reporting dates and geographical 
-    identifiers may be retained separately 
-    as metadata.
-
-    \item The protected 2025 and 2026 unseen 
-    testing periods are excluded from 
-    preprocessing parameter estimation, 
-    feature set selection, hyperparameter 
-    optimisation, and model selection.
-
-\end{itemize}
-
-The resulting predictors provide the foundation 
-for systematic evaluation of the four predefined 
-feature configurations.
-
-Algorithm~\ref{alg:feature_engineering} summarises
-the feature construction procedure.
-
-\begin{algorithm}[htbp]
-\caption{Feature Engineering and Target Generation}
-\label{alg:feature_engineering}
-
-\begin{algorithmic}[1]
-
-\Require Validated weekly dengue and meteorological data
-\Ensure Feature sets A, B, C and D with forecasting targets
-
-\For{each RDHS area $r$}
-    \State Sort observations chronologically
-    \State Align the target to reporting week $\tau=t+4$
-    \State Construct dengue case lags 4--6 relative to $\tau$
-    \State Construct meteorological lags 4--12 relative to $\tau$
-    \State Calculate target-week sine and cosine features
-    \State Apply RDHS and climatic zone one-hot encoding
-\EndFor
-
-\State Fit monthly rainfall averages using training data only
-\State Calculate rainfall anomalies at target-relative lags 8--10
-\State Construct feature sets A, B, C and D
-\State Exclude records without the required historical inputs
-\State Verify feature availability and target alignment
-
-\State \Return Four predefined feature configurations
-
-\end{algorithmic}
-\end{algorithm}
-
-\section{Automated Feature Set Evaluation}
+\subsection{Predefined Feature Sets and Automated Evaluation}
 \label{sec:automated_feature_selection}
 
-The research adopts a systematic feature set 
-evaluation approach to assess the predictive 
-contribution of different feature configurations.
+The four configurations shared 34 core predictors: three historical case
+features, 26 RDHS indicators, three climatic zone indicators, and two
+cyclical seasonal features.
 
-Rather than manually eliminating predictors based 
-on correlation values, four predefined feature 
-sets are evaluated using a common temporal 
-forecasting framework and dataset version 2.1.
-
-
-\subsection{Predefined Feature Configurations}
-
-The four feature configurations are constructed 
-using the feature engineering procedures described 
-in Section~\ref{sec:feature_engineering}.
-
-
-\subsubsection{Feature Set A: Core Configuration}
-
-Set A contains 34 historical dengue, geographical, 
-and seasonal predictors. It provides a reference 
-configuration for assessing the additional 
-predictive contribution of meteorological features.
-
-
-\subsubsection{Feature Set B: Selected Rainfall Lags}
-
-Set B extends the core configuration with three 
-rainfall predictors at target-relative lags of 
-eight, nine, and ten reporting weeks, resulting 
-in 37 features.
-
-
-\subsubsection{Feature Set C: Extended Meteorological 
-Lag Configuration}
-
-Set C extends the core configuration with 27 
-rainfall, temperature, and relative humidity 
-predictors at target-relative lags of four to 
-twelve reporting weeks, resulting in 61 features.
-
-This configuration evaluates the predictive 
-contribution of a broader range of meteorological 
-variables and lag periods.
-
-
-\subsubsection{Feature Set D: Rainfall Anomaly 
-Configuration}
-
-Set D extends the core configuration with three 
-rainfall anomaly predictors at target-relative 
-lags of eight, nine, and ten reporting weeks, 
-resulting in 37 features.
-
-Rainfall anomalies are calculated using the 
-Week\_End-based, training-only reference procedure.
-
-
-\subsection{Feature Configuration Comparison}
-
-Table~\ref{tab:feature_set_comparison} summarises 
-the predictor groups included in each configuration.
+\begin{itemize}
+    \item \textbf{Set A (34):} core predictors without weather variables.
+    \item \textbf{Set B (37):} core predictors and three raw rainfall
+    lags (8--10).
+    \item \textbf{Set C (61):} core predictors and 27 rainfall,
+    temperature, and humidity lags (4--12 for each variable).
+    \item \textbf{Set D (37):} core predictors and three rainfall
+    anomaly lags (8--10).
+\end{itemize}
 
 \begin{table}[htbp]
     \centering
@@ -1643,503 +565,79 @@ the predictor groups included in each configuration.
     \end{tabularx}
 \end{table}
 
-Comparisons between the predefined configurations 
-support the following investigations:
-
-\begin{itemize}
-
-    \item Set A and Set B: Contribution of 
-    selected rainfall lags.
-
-    \item Set A and Set C: Contribution of 
-    extended meteorological predictors.
-
-    \item Set A and Set D: Contribution of 
-    rainfall anomaly predictors.
-
-    \item Set B and Set D: Comparison of 
-    absolute rainfall and rainfall anomalies.
-
-    \item Set B and Set C: Comparison of 
-    focused and extended meteorological 
-    configurations.
-
-\end{itemize}
-
-These comparisons assess the predictive contribution
-of alternative meteorological feature groups.
-
-Historical dengue predictors, geographical indicators,
-and seasonal features are shared across all four
-configurations. Therefore, their individual predictive
-contributions are not evaluated separately.
-
-The comparisons assess forecasting performance
-rather than the independent causal effects of
-individual variables.
-
-
-\subsection{Automated Evaluation Framework}
-
-Each feature configuration is evaluated using 
-LightGBM, Elastic Net Regression, and SARIMAX.
-
-The total number of experimental configurations 
-is calculated as:
-
-\begin{equation}
-    N_{\mathrm{configurations}}
-    = 3 \times 4 = 12
-\end{equation}
-
-Each configuration is evaluated using four 
-expanding-window outer validation folds 
-covering 2021--2024.
-
-The total number of configuration-level outer 
-validation evaluations is:
-
-\begin{equation}
-    N_{\mathrm{outer}}
-    = 3 \times 4 \times 4 = 48
-\end{equation}
-
-The 48 evaluations represent configuration-level
-outer validation experiments rather than the
-total number of individual model fits.
-
-This count excludes inner hyperparameter
-optimisation and final model training. The actual
-number of model fits depends on the tuning
-procedure and model-specific implementation.
-
-The automated evaluation procedure consists 
-of the following steps:
-
-\begin{enumerate}
-
-    \item Select a forecasting model and 
-    predefined feature configuration.
-
-    \item Load the corresponding outer training 
-    and validation datasets.
-
-    \item Establish inner temporal validation 
-    splits and fit preprocessing transformations 
-    using training observations only.
-
-    \item Perform independent hyperparameter 
-    optimisation.
-
-    \item Train the model using the selected 
-    hyperparameters and eligible outer training 
-    observations.
-
-    \item Generate outer validation predictions 
-    and calculate evaluation metrics.
-
-    \item Record experimental artefacts and 
-    repeat the procedure across all configurations 
-    and validation folds.
-
-    \item Compare development validation 
-    performance.
-
-\end{enumerate}
-
-
-\subsection{Feature Set Selection Criteria}
-
-Feature configurations are compared using MAE, 
-RMSE, forecast bias, and performance consistency 
-across outer validation periods.
-
-Baseline comparisons and block bootstrap 
-analysis provide additional evidence regarding 
-forecasting improvements and statistical 
-uncertainty.
-
-Feature set selection is performed independently 
-for each forecasting model. The selected feature 
-configuration may therefore differ between 
-LightGBM, Elastic Net Regression, and SARIMAX.
-
-The selected configurations are subsequently 
-considered in the final cross-model comparison.
-
-
-\subsection{Reproducibility and Temporal Integrity}
-
-Consistent dataset versions, forecasting targets,
-validation periods, and evaluation records are
-maintained across feature configurations.
-
-The predefined feature counts describe the
-prepared predictor configurations. Any
-model-specific handling of constant predictors
-or coefficient regularisation is documented
-separately from automated feature set selection.
-
-Data-dependent transformations are fitted using 
-only the corresponding training partitions.
-
-The protected 2025 and 2026 unseen testing 
-periods are excluded from feature set selection, 
-hyperparameter optimisation, and model selection.
-
-Experimental configurations, evaluation metrics, 
-model artefacts, and preprocessing information 
-are recorded using MLflow to support reproducibility.
-\section{Temporal Dataset Splitting}
-\label{sec:temporal_dataset_splitting}
-
-Temporal dataset splitting is applied to maintain 
-chronological consistency and prevent future 
-observations from influencing model development.
-
-Dataset version 2.1 follows an expanding-window 
-walk-forward validation framework with separate 
-inner temporal validation and protected unseen 
-testing periods.
-
-
-\subsection{Chronological Dataset Organisation}
-
-Observations are organised chronologically using 
-RDHS identifiers, reporting dates, and corresponding 
-forecasting target dates.
-
-Records associated with the same reporting week 
-are grouped across all 26 RDHS areas to maintain 
-consistent temporal boundaries.
-
-Random dataset splitting is not applied because 
-it may introduce future information into the 
-training process.
-
-
-\subsection{Development and Unseen Testing Periods}
-
-The dataset is divided into two main periods:
-
-\begin{itemize}
-
-    \item \textbf{Development period:} Historical 
-    observations used for training, feature set 
-    evaluation, hyperparameter optimisation, and 
-    model selection, with outer validation 
-    covering 2021--2024.
-
-    \item \textbf{Unseen testing period:} Eligible 
-    forecasting records associated with 2025 and 
-    the available reporting periods of 2026.
-
-\end{itemize}
-
-The unseen testing periods remain protected 
-throughout model development.
-
-
-\subsection{Expanding-Window Walk-Forward Validation}
-
-Four chronological outer validation folds are 
-established using 2021, 2022, 2023, and 2024 
-as validation periods.
-
-The training window expands progressively as 
-additional historical observations become 
-available.
-
-Expanding-window model fitting has also been employed in international dengue forecasting research \cite{wu2025}. The present study adopts predefined chronological validation periods appropriate to its weekly forecasting task.
-
-For outer fold $i$, the training and validation 
-partitions satisfy:
-
-\begin{equation}
-    \max(\mathcal{T}_i)
-    <
-    \min(\mathcal{V}_i)
-\end{equation}
-
-where $\mathcal{T}_i$ and $\mathcal{V}_i$ 
-represent the eligible training and validation 
-time indices, respectively.
-
-Training eligibility additionally considers
-forecasting target availability at the
-corresponding temporal cutoff.
-
-The target Week\_End date of every eligible
-training observation must precede the first
-validation forecast-origin Week\_Start date.
-
-This requirement prevents training targets
-from extending into the corresponding
-validation input period.
-
-This validation strategy simulates forecasting 
-under chronological data availability.
-
-
-\subsection{Outer Validation Folds}
-
-Table~\ref{tab:outer_validation_folds} presents 
-the chronological structure of the four outer 
-validation folds.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Expanding-window outer validation
-    framework and dataset sizes}
-    \label{tab:outer_validation_folds}
-    \small
-
-    \begin{tabularx}{\textwidth}{c c r r X}
-        \toprule
-
-        \textbf{Fold} &
-        \textbf{Year} &
-        \textbf{Training} &
-        \textbf{Validation} &
-        \textbf{Inner Validation Years} \\
-
-        \midrule
-
-        1 & 2021 & 6,396 & 1,248 & 2018--2020 \\
-        2 & 2022 & 7,748 & 1,274 & 2019--2021 \\
-        3 & 2023 & 9,126 & 1,248 & 2020--2022 \\
-        4 & 2024 & 10,478 & 1,144 & 2021--2023 \\
-
-        \midrule
-
-        \multicolumn{3}{l}{Total validation records}
-        & 4,914 & \\
-
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-The same temporal validation framework is 
-maintained across all four feature configurations 
-and three forecasting models.
-
-The four outer validation folds contain a total
-of 4,914 eligible records across 189 forecast
-origin weeks.
-
-The 2024 validation partition contains 1,144
-records after applying the development cutoff
-of 6 December 2024.
-
-A total of 104 otherwise labelled records were
-excluded from the 2024 validation partition
-because their forecasting targets extended
-beyond this cutoff.
-
-
-\subsection{Inner Temporal Validation}
-
-Three inner temporal validation splits are 
-constructed within each outer training partition 
-for hyperparameter optimisation.
-
-The total number of inner temporal splits 
-across the four outer folds is:
-
-\begin{equation}
-    N_{\mathrm{inner}} = 4 \times 3 = 12
-\end{equation}
-
-Each inner split maintains chronological
-separation between training and validation
-observations.
-
-The inner validation years advance progressively
-with each outer fold, as presented in
-Table~\ref{tab:outer_validation_folds}.
-
-Training target availability is enforced
-independently within each inner split.
-
-Hyperparameter configurations are evaluated 
-using inner validation performance, while 
-the corresponding outer validation partition 
-remains independent of hyperparameter selection.
-
-
-\subsection{Training Cutoff and Target Availability}
-
-Training observations must satisfy both predictor 
-availability and forecasting target availability 
-requirements.
-
-Let $c_i$ represent the applicable training 
-cutoff date and $e_{r,t+4}$ represent the 
-Week\_End date of the forecasting target.
-
-An observation is eligible for training only 
-when:
-
-\begin{equation}
-    e_{r,t+4} \leq c_i
-\end{equation}
-
-Dataset version 2.1 implements 6 December 2024
-as the target availability cutoff for the
-2024 outer validation partition.
-
-Within this fold, the final eligible training
-target ends on 5 January 2024, while the
-first validation input week begins on
-6 January 2024.
-
-The final eligible validation target covers
-30 November to 6 December 2024.
-
-The final model training cutoff is established
-separately according to the first eligible
-unseen forecast origin and target availability
-requirements.
-
-
-\subsection{Training-Only Preprocessing}
-
-Data-dependent preprocessing transformations 
-are fitted independently within the corresponding 
-training partitions.
-
-Rainfall anomaly reference values are calculated 
-using training observations only, as described 
-in Section~\ref{sec:feature_engineering}.
-
-The fitted transformations are applied to 
-validation observations without incorporating 
-validation data into parameter estimation.
-
-
-\subsection{Cross-Configuration Dataset Alignment}
-
-Consistent record identifiers, RDHS areas, 
-forecasting targets, and temporal boundaries 
-are maintained across feature configurations.
-
-Dataset alignment is verified before model 
-training and evaluation to support fair 
-comparisons between forecasting approaches.
-
-
-\subsection{Protected Unseen Testing}
-
-The 2025 and 2026 unseen testing periods are 
-excluded from:
-
-\begin{itemize}
-
-    \item Feature set selection.
-    \item Hyperparameter optimisation.
-    \item Model selection.
-    \item Preprocessing parameter estimation.
-
-\end{itemize}
-
-Unseen testing is conducted only after the 
-final forecasting configuration and training 
-procedure have been established.
-
-
-\subsection{Dataset Reproducibility}
-
-Dataset versions, temporal boundaries, record 
-identifiers, split configurations, and fitted 
-preprocessing artefacts are retained to support 
-experimental reproducibility.
-
-The resulting temporal datasets provide the 
-foundation for independent model training, 
-hyperparameter optimisation, and forecasting 
-performance evaluation.
-
-\section{Model Development and Hyperparameter Tuning}
+These configurations enabled controlled comparisons of recent disease
+activity and seasonality, selected raw rainfall, extended meteorological
+history, and adjusted rainfall. They were fixed alternatives, not the
+result of unrestricted automated selection of individual features.
+The automated evaluation compared their performance across the models
+and temporal folds.
+
+Reusable feature transformers produced aligned development datasets.
+Version 2.1 implemented the corrected week-ending cutoff and training-only
+rainfall anomaly reference. A subsequent reproduction of the preprocessing
+pipeline verified the 32 corresponding outer-fold train and validation
+datasets against the reference artefacts, including matching record
+identities, targets, and feature values.
+
+\begin{algorithm}[htbp]
+\caption{Feature Engineering and Target Generation}
+\label{alg:feature_engineering}
+
+\begin{algorithmic}[1]
+
+\Require Validated weekly dengue and meteorological data
+\Ensure Feature sets A, B, C and D with forecasting targets
+
+\For{each RDHS area $r$}
+    \State Sort observations chronologically
+    \State Align the target to reporting week $\tau=t+4$
+    \State Construct dengue case lags 4--6 relative to $\tau$
+    \State Construct meteorological lags 4--12 relative to $\tau$
+    \State Calculate target-week sine and cosine features
+    \State Apply RDHS and climatic zone one-hot encoding
+\EndFor
+
+\State Fit RDHS monthly rainfall averages on each training partition
+\State Adjust rainfall lags 8--10 using their historical source months
+\State Construct feature sets A, B, C and D
+\State Exclude records without the required historical inputs
+\State Verify feature availability and target alignment
+
+\State \Return Four predefined feature configurations
+
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Model Development and Hyperparameter Tuning}
 \label{sec:model_development}
 
-Three forecasting approaches are evaluated to 
-compare different modelling techniques for 
-four-week-ahead dengue prediction:
+LightGBM, Elastic Net, and SARIMAX represented tree-based machine learning,
+regularised linear regression, and statistical time-series modelling.
+The approaches differed in their treatment of nonlinearity, regularisation,
+temporal dependence, and exogenous predictors. Comparative forecasting
+research also motivated this experimental design \cite{chen2026,wu2025}.
 
-\begin{itemize}
-    \item Light Gradient Boosting Machine (LightGBM).
-    \item Elastic Net Regression.
-    \item Seasonal Autoregressive Integrated Moving 
-    Average with Exogenous Variables (SARIMAX).
-\end{itemize}
+\subsubsection{Light Gradient Boosting Machine}
 
-Each model is independently trained and tuned 
-using Feature Sets A, B, C, and D within the 
-temporal validation framework described in 
-Section~\ref{sec:temporal_dataset_splitting}.
-
-
-\subsection{Common Model Development Framework}
-
-Let $\mathbf{x}_{r,t}$ represent the predictor 
-vector available at forecast origin $t$ for 
-RDHS area $r$.
-
-The forecasting objective is expressed as:
+LightGBM constructs an ensemble of decision trees to improve numerical
+predictions \cite{ke2017lightgbm}. A pooled regression model was fitted
+to eligible observations from all RDHS areas. Its prediction can be
+represented conceptually as
 
 \begin{equation}
-    \hat{y}_{r,t+4}
-    =
-    f_{\boldsymbol{\theta}}(\mathbf{x}_{r,t})
+    \hat{y}_{r,\tau}=F_0+
+    \sum_{j=1}^{M}\eta h_j(\mathbf{x}_{r,t}),
 \end{equation}
 
-where $f_{\boldsymbol{\theta}}$ represents the 
-forecasting model and its fitted parameters, 
-and $\hat{y}_{r,t+4}$ represents the predicted 
-dengue case count.
+where $F_0$ denotes the initial prediction, $h_j$ the $j$th tree,
+$\eta$ the learning rate, and $M$ the number of boosting iterations.
 
-All model--feature-set combinations follow 
-consistent forecasting targets, temporal 
-boundaries, and evaluation requirements.
-
-
-\subsection{Light Gradient Boosting Machine}
-
-LightGBM is a tree-based gradient boosting 
-algorithm capable of representing nonlinear 
-relationships and interactions between predictors \cite{ke2017lightgbm}.
-
-The model combines multiple decision trees 
-to generate predictions:
-
-\begin{equation}
-    \hat{y}_i
-    =
-    F_0(\mathbf{x}_i)
-    +
-    \eta \sum_{m=1}^{M} h_m(\mathbf{x}_i)
-\end{equation}
-
-where $F_0$ represents the initial prediction, 
-$h_m$ represents the contribution of tree $m$, 
-$M$ represents the number of boosting iterations, 
-and $\eta$ represents the learning rate.
-
-A pooled LightGBM model is developed using 
-observations across all 26 RDHS areas. Geographical 
-and seasonal predictors allow the model to 
-represent regional and temporal differences.
-
-
-\subsubsection{LightGBM Hyperparameter Configuration}
-
-Hyperparameter optimisation evaluates predefined 
-candidate configurations covering model complexity, 
-learning rate, sampling, and regularisation.
-
-Table~\ref{tab:lightgbm_hyperparameters} presents 
-the parameter values represented within the 
-LightGBM candidate configurations.
+The experiment evaluated 27 configurations obtained through randomised
+search with structured coverage supplementation.
+Table~\ref{tab:lightgbm_hyperparameters} lists the values present in the
+saved candidate configurations rather than a full Cartesian grid.
+The regression objective, gradient-boosted decision tree method, and
+random seed 42 were fixed.
 
 \begin{table}[htbp]
     \centering
@@ -2161,1136 +659,266 @@ LightGBM candidate configurations.
 
         num\_leaves & 7, 15, 31, 63 \\
 
-        max\_depth & $-1$, 5, 7, 9 \\
+        max\_depth & $-1$, 4, 6, 8 \\
 
-        min\_child\_samples & 10, 20, 40 \\
+        min\_child\_samples & 10, 20, 40, 60, 100 \\
 
-        subsample & 0.70, 0.85, 1.00 \\
+        subsample & 0.80, 1.00 \\
 
         subsample\_freq & 0, 1 \\
 
-        colsample\_bytree & 0.70, 0.85, 1.00 \\
+        colsample\_bytree & 0.80, 1.00 \\
 
-        reg\_alpha & 0.0, 0.1, 0.5 \\
+        reg\_alpha & 0.0, 0.1, 1.0 \\
 
-        reg\_lambda & 0.0, 0.1, 0.5 \\
+        reg\_lambda & 0.0, 0.1, 1.0, 5.0 \\
 
         \bottomrule
     \end{tabularx}
 \end{table}
 
-The search procedure uses 27 predefined candidate 
-configurations rather than evaluating every 
-possible combination of parameter values.
+For each feature set and outer fold, all candidates were evaluated using
+three inner chronological validation folds. The candidate with the lowest
+pooled MAE was selected, with pooled RMSE and candidate identifier as
+tie-breakers. It was refitted using the outer training partition to
+generate the outer validation predictions. This produced 1,296 inner
+candidate fits and 16 outer refits.
 
-Across four feature sets, four outer folds, 
-and three inner splits, the number of inner 
-tuning fits is:
+\subsubsection{Elastic Net Regression}
 
-\begin{equation}
-    N_{\mathrm{tuning}}
-    = 4 \times 4 \times 27 \times 3
-    = 1296
-\end{equation}
-
-Following hyperparameter selection, one model 
-is fitted for each feature-set and outer-fold 
-combination:
+Elastic Net combines $L_1$ and $L_2$ regularisation to control coefficient
+magnitude and handle correlated predictors \cite{zou2005elasticnet}.
+A pooled linear model was developed using the same feature configurations
+and temporal partitions. The scikit-learn objective was
 
 \begin{equation}
-    N_{\mathrm{outer}} = 4 \times 4 = 16
+    \min_{\boldsymbol{\beta}}
+    \left[
+        \frac{1}{2n}\lVert\mathbf{y}-\mathbf{X}\boldsymbol{\beta}\rVert_2^2
+        +\alpha\rho\lVert\boldsymbol{\beta}\rVert_1
+        +\frac{\alpha(1-\rho)}{2}\lVert\boldsymbol{\beta}\rVert_2^2
+    \right],
 \end{equation}
 
-Therefore, the completed LightGBM development 
-experiment includes 1,312 model fits, excluding 
-future final model training.
-
-
-\subsection{Elastic Net Regression}
-
-Elastic Net Regression combines linear regression 
-with L1 and L2 regularisation to control model 
-complexity and address correlated predictors 
-\cite{zou2005elasticnet}.
-
-The optimisation objective is expressed as:
-
-\begin{equation}
-\begin{split}
-    \min_{\beta_0,\boldsymbol{\beta}}
-    \Bigg[
-    &\frac{1}{2n}
-    \sum_{i=1}^{n}
-    \left(
-    y_i-\beta_0-\mathbf{x}_i^T\boldsymbol{\beta}
-    \right)^2 \\
-    &+
-    \alpha\rho\|\boldsymbol{\beta}\|_1 \\
-    &+
-    \frac{\alpha(1-\rho)}{2}
-    \|\boldsymbol{\beta}\|_2^2
-    \Bigg]
-\end{split}
-\end{equation}
-
-where $\alpha$ controls the overall regularisation
-strength and $\rho$ represents the L1 ratio,
-which controls the balance between L1 and L2
-regularisation.
-
-A pooled Elastic Net model is developed using
-observations across all 26 RDHS areas.
-
-Elastic Net provides a regularised linear
-forecasting approach for comparison with
-tree-based and statistical time-series models.
-
-
-\subsubsection{Elastic Net Hyperparameter Optimisation}
-
-The principal hyperparameters are:
-
-\begin{itemize}
-
-    \item \textbf{Alpha:} Overall regularisation 
-    strength.
-
-    \item \textbf{L1 ratio:} Relative contribution 
-    of L1 and L2 regularisation.
-
-\end{itemize}
-
-Candidate configurations are evaluated independently 
-for each feature set and outer fold using inner 
-temporal validation.
-
-Where feature scaling is applied, scaling 
-parameters must be estimated using training 
-observations only. Model convergence is also 
-considered during hyperparameter evaluation.
-
-
-\subsection{SARIMAX}
-
-SARIMAX extends autoregressive time-series 
-modelling by incorporating seasonal components 
-and external predictors. Autoregressive 
-forecasting approaches have previously been 
-investigated for weekly dengue prediction 
-in Sri Lanka \cite{karasinghe2024}, while seasonal time-series forecasting with climatic predictors has also been investigated internationally \cite{gharbi2011}.
-
-A general SARIMAX formulation is expressed as:
-
-\begin{equation}
-    y_t
-    =
-    \boldsymbol{\beta}^{T}\mathbf{x}_t
-    +
-    u_t
-\end{equation}
-
-where $u_t$ follows a seasonal ARIMA process:
-
-\begin{equation}
-\begin{split}
-    &\phi(B)\Phi(B^s)
-    (1-B)^d(1-B^s)^D u_t \\
-    &\qquad =
-    \theta(B)\Theta(B^s)\varepsilon_t
-\end{split}
-\end{equation}
-
-Here, $B$ represents the backshift operator, 
-$s$ represents the seasonal period, and 
-$\varepsilon_t$ represents the error term.
-
-The forecasting framework evaluates SARIMAX 
-using the predefined feature configurations 
-while maintaining the chronological structure 
-of RDHS-level observations.
-
-
-\subsubsection{SARIMAX Hyperparameter Optimisation}
-
-The principal model orders are represented as:
-
-\begin{equation}
-    \mathrm{SARIMAX}(p,d,q)(P,D,Q)_s
-\end{equation}
-
-where:
-
-\begin{itemize}
-
-    \item $p,d,q$ represent the non-seasonal 
-    autoregressive, differencing, and moving 
-    average orders.
-
-    \item $P,D,Q$ represent the corresponding 
-    seasonal orders.
-
-    \item $s$ represents the seasonal period.
-
-\end{itemize}
-
-Candidate model orders are evaluated using 
-inner temporal validation, considering forecasting 
-performance and model convergence.
-
-SARIMAX is evaluated using separate RDHS-level
-time series rather than concatenating independent
-reporting sequences into a single continuous
-time series.
-
-Within an individual RDHS series, geographical
-indicators remain constant. Constant predictors
-are therefore excluded where required by the
-model-specific implementation.
-
-This treatment does not modify the original
-predefined feature configurations.
-
-
-\subsection{Nested Hyperparameter Optimisation}
-
-Hyperparameter optimisation is performed 
-independently within each outer training 
-partition using three inner temporal splits.
-
-For LightGBM, candidate configurations are
-evaluated using pooled inner validation errors.
-
-Let $n_j$ represent the number of validation
-records in inner split $j$.
-
-The pooled inner validation MAE is calculated as:
-
-\begin{equation}
-    \mathrm{MAE}_{\mathrm{inner}}
-    (\boldsymbol{\theta})
-    =
-    \frac{
-        \sum_{j=1}^{3}
-        n_j \mathrm{MAE}_j(\boldsymbol{\theta})
-    }{
-        \sum_{j=1}^{3} n_j
-    }
-\end{equation}
-
-The corresponding pooled RMSE is calculated as:
-
-\begin{equation}
-    \mathrm{RMSE}_{\mathrm{inner}}
-    (\boldsymbol{\theta})
-    =
-    \sqrt{
-        \frac{
-            \sum_{j=1}^{3}
-            n_j \mathrm{RMSE}_j^2(\boldsymbol{\theta})
-        }{
-            \sum_{j=1}^{3} n_j
-        }
-    }
-\end{equation}
-
-The applicable inner validation loss
-$L_{\mathrm{inner}}$ is determined by the
-model-specific hyperparameter selection procedure.
-
-The selected configuration minimises the 
-applicable inner validation objective:
-
-\begin{equation}
-    \boldsymbol{\theta}^{*}
-    =
-    \arg\min_{\boldsymbol{\theta}}
-    L_{\mathrm{inner}}(\boldsymbol{\theta})
-\end{equation}
-
-The corresponding outer validation partition 
-is not used for hyperparameter selection.
-
-
-\subsection{Model Training Procedure}
-
-For each model, feature configuration, and 
-outer validation fold, the following procedure 
-is applied:
-
-\begin{enumerate}
-
-    \item Load the corresponding temporal datasets.
-
-   \item Fit data-dependent preprocessing
-transformations independently using the eligible
-training observations of each inner split.
-
-    \item Evaluate candidate hyperparameters 
-    using inner temporal validation.
-
-    \item Select the eligible hyperparameter 
-    configuration based on inner validation 
-    performance.
-
-    \item Refit the preprocessing transformations
-and the selected model configuration using
-the corresponding outer training partition.
-
-    \item Generate predictions for the outer 
-    validation partition.
-
-    \item Calculate evaluation metrics and 
-    retain experimental artefacts.
-
-\end{enumerate}
-
-The procedure is repeated across all 12 
-model--feature-set combinations.
-
-Algorithm~\ref{alg:model_selection} summarises the
-temporal model evaluation and selection procedure.
-
-\begin{algorithm}[htbp]
-\caption{Temporal Validation and Model Selection}
-\label{alg:model_selection}
-
-\begin{algorithmic}[1]
-
-\Require Development data, feature sets and candidate models
-\Ensure Selected model and feature configuration
-
-\State Define four outer temporal validation folds
-\State Reserve 2025 and 2026 data for independent testing
-
-\For{each model in LightGBM, Elastic Net and SARIMAX}
-    \For{each feature set in A, B, C and D}
-        \For{each outer validation fold}
-            \State Construct inner temporal validation splits
-            \State Fit preprocessing using inner training data
-            \State Evaluate hyperparameter candidates
-            \State Select the best hyperparameters
-            \State Refit preprocessing on outer training data
-            \State Train the model on outer training data
-            \State Generate outer validation predictions
-        \EndFor
-        \State Calculate pooled MAE, RMSE and bias
-    \EndFor
-    \State Select the best feature set for the model
-\EndFor
-
-\State Compare the selected model configurations
-\State Rank models using MAE and then RMSE
-
-\State \Return Selected model and feature configuration
-
-\end{algorithmic}
-\end{algorithm}
-
-\subsection{Experimental Reproducibility}
-
-Dataset versions, feature configurations, 
-hyperparameters, temporal splits, software 
-configurations, and random seeds, where applicable, 
-are recorded to support reproducibility.
-
-MLflow is used to retain experimental results, 
-trained model artefacts, and preprocessing 
-information.
-
-
-\subsection{Protection of Unseen Testing Data}
-
-The 2025 and 2026 unseen testing periods are 
-excluded from all hyperparameter optimisation 
-and model selection activities.
-
-Final model selection and unseen testing 
-follow the procedures described in 
-Section~\ref{sec:final_model_selection}.
-
-\section{Model Evaluation Strategy}
-\label{sec:model_evaluation_strategy}
-
-The evaluation framework assesses forecasting 
-accuracy, systematic prediction errors, performance 
-relative to baseline methods, and statistical 
-uncertainty.
-
-Consistent evaluation procedures are applied 
-across all model--feature-set combinations 
-using outer validation predictions.
-
-
-\subsection{Forecasting Performance Metrics}
-
-Let $y_i$ represent the observed dengue case 
-count, $\hat{y}_i$ represent the corresponding 
-prediction, and $n$ represent the number of 
-evaluated observations.
-
-
-\subsubsection{Mean Absolute Error (MAE)}
-
-MAE measures the average absolute difference 
-between observed and predicted dengue case counts.
-
-\begin{equation}
-    \mathrm{MAE}
-    =
-    \frac{1}{n}
-    \sum_{i=1}^{n}
-    |y_i-\hat{y}_i|
-\end{equation}
-
-Lower MAE values indicate smaller average 
-forecasting errors.
-
-
-\subsubsection{Root Mean Squared Error (RMSE)}
-
-RMSE assigns greater weight to large forecasting 
-errors and is calculated as:
-
-\begin{equation}
-    \mathrm{RMSE}
-    =
-    \sqrt{
-        \frac{1}{n}
-        \sum_{i=1}^{n}
-        (y_i-\hat{y}_i)^2
-    }
-\end{equation}
-
-Lower RMSE values indicate better forecasting 
-accuracy, particularly in relation to large 
-prediction errors.
-
-
-\subsubsection{Forecast Bias}
-
-Forecast bias measures systematic overprediction 
-or underprediction.
-
-\begin{equation}
-    \mathrm{Bias}
-    =
-    \frac{1}{n}
-    \sum_{i=1}^{n}
-    (\hat{y}_i-y_i)
-\end{equation}
-
-Positive bias indicates average overprediction, 
-while negative bias indicates average 
-underprediction. Values closer to zero indicate 
-lower systematic forecasting error.
-
-
-\subsection{Interpretation of Evaluation Metrics}
-
-Table~\ref{tab:evaluation_metrics} summarises 
-the interpretation of the evaluation metrics.
+where $n$ is the training sample size, $\alpha$ determines
+regularisation strength, and $\rho$ determines the relative contribution
+of the $L_1$ penalty. The intercept was fitted separately.
+
+Inputs were standardised using a scaler fitted exclusively on the
+appropriate training partition and applied unchanged to validation data.
+The target remained in case-count units. Nine regularisation strengths
+and three $L_1$ ratios formed 27 candidate combinations.
 
 \begin{table}[htbp]
     \centering
-    \caption{Forecasting performance metrics}
-    \label{tab:evaluation_metrics}
+    \caption{Elastic Net hyperparameter search space}
+    \label{tab:elastic_net_hyperparameters}
     \small
-
-    \begin{tabularx}{\textwidth}{l X l}
+    \begin{tabularx}{\textwidth}{l X}
         \toprule
-
-        \textbf{Metric} &
-        \textbf{Purpose} &
-        \textbf{Preferred Value} \\
-
+        \textbf{Hyperparameter} & \textbf{Values} \\
         \midrule
-
-        MAE &
-        Average absolute forecasting error &
-        Lower \\
-
-        RMSE &
-        Sensitivity to large forecasting errors &
-        Lower \\
-
-        Bias &
-        Systematic overprediction or underprediction &
-        Closer to zero \\
-
+        $\alpha$ & 0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30, 100 \\
+        $\rho$ (\texttt{l1\_ratio}) & 0.1, 0.5, 0.99 \\
+        Maximum iterations & 50,000 \\
+        Random seed & 42 \\
         \bottomrule
-
     \end{tabularx}
 \end{table}
 
-All three metrics are expressed in dengue 
-case counts and are considered together 
-when interpreting model performance.
+Candidates were ranked using pooled inner MAE followed by RMSE. The
+selected configuration was refitted within each outer fold before
+generating the corresponding validation predictions.
 
+\subsubsection{SARIMAX}
 
-\subsection{Outer Validation Performance}
-
-Forecasting metrics are calculated separately 
-for each outer validation fold covering 
-2021--2024.
-
-Overall development performance is assessed
-using the combined out-of-sample predictions
-from the four outer validation folds.
-
-The common development evaluation contains
-4,914 eligible RDHS-level observations.
-
-Overall MAE, RMSE, and bias are calculated
-from the pooled prediction records rather
-than by taking an unweighted average of
-the four fold-level metrics.
-
-Fold-level and combined results support 
-comparisons of forecasting accuracy and 
-performance consistency across different 
-validation periods.
-
-
-\subsection{Baseline Forecasting Models}
-
-Two historical dengue forecasting baselines 
-are used to assess whether the developed 
-models improve upon simple forecasting methods.
-
-
-\subsubsection{Persistence Baseline}
-
-The persistence baseline assumes that the 
-dengue case count observed at the forecast 
-origin remains unchanged at the target week.
-
+SARIMAX represents autoregressive dependence, differencing, moving average
+behaviour, seasonal effects, and exogenous regressors. Separate regional
+models were fitted to preserve each RDHS area's time-series structure.
+The general model order was
 \begin{equation}
-    \hat{y}_{r,t+4}^{\mathrm{Persistence}}
-    =
-    y_{r,t}
+    \mathrm{SARIMAX}(p,d,q)(P,D,Q)_s,
 \end{equation}
-
-
-\subsubsection{Recent Three-Week Mean Baseline}
-
-This baseline uses the average dengue case 
-count from the three most recent available 
-reporting weeks.
-
-\begin{equation}
-    \hat{y}_{r,t+4}^{\mathrm{Mean3}}
-    =
-    \frac{
-        y_{r,t}+y_{r,t-1}+y_{r,t-2}
-    }{3}
-\end{equation}
-
-The use of simple historical forecasts as reference models is consistent with previous international dengue forecasting evaluations, which have included persistence and seasonal baselines \cite{wu2025}.
-
-Both baselines use only observations available 
-at the forecast origin and are evaluated 
-against the same forecasting targets as 
-the developed models.
-
-
-\subsection{Relative Performance Improvement}
-
-Relative improvement over a baseline can be 
-expressed as:
-
-\begin{equation}
-    I =
-    \frac{
-        E_{\mathrm{baseline}}-E_{\mathrm{model}}
-    }{
-        E_{\mathrm{baseline}}
-    }
-    \times 100
-\end{equation}
-
-where $E$ represents MAE or RMSE, provided 
-that the baseline error is greater than zero.
-
-Positive values indicate improvement over 
-the baseline, while negative values indicate 
-poorer forecasting performance.
-
-
-\subsection{Statistical Uncertainty and Block 
-Bootstrap Analysis}
-
-Weekly dengue observations may exhibit temporal 
-dependence, while observations across RDHS 
-areas may also be related within the same 
-reporting week.
-
-Block bootstrap analysis is used to assess 
-uncertainty in forecasting performance while 
-accounting for temporal dependence.
-
-The approach resamples contiguous blocks of 
-reporting weeks, retaining corresponding 
-RDHS observations and paired model and 
-baseline predictions.
-
-For a selected evaluation metric, the 
-performance difference is defined as:
-
-\begin{equation}
-    \Delta E
-    =
-    E_{\mathrm{model}}
-    -
-    E_{\mathrm{baseline}}
-\end{equation}
-
-Negative values indicate lower forecasting 
-error for the developed model.
-
-Repeated block resampling supports the 
-estimation of uncertainty intervals for 
-performance differences.
-
-The completed LightGBM development analysis
-uses 2,000 paired moving-block bootstrap
-resamples to estimate 95\% confidence
-intervals for performance differences.
-
-Blocks are sampled within individual outer
-validation folds, retaining observations
-from all 26 RDHS areas and their paired
-model and baseline predictions.
-
-A block length of four reporting weeks is
-used for the primary analysis, while lengths
-of eight and twelve weeks are used for
-sensitivity analysis.
-
-Direct cross-model comparisons should use
-the same resampled reporting weeks to
-maintain paired evaluation.
-
-The resulting intervals quantify uncertainty
-in observed performance differences rather
-than individual future predictions or
-uncertainty arising from model refitting
-and selection.
-
-Algorithm~\ref{alg:block_bootstrap} summarises the
-paired moving-block bootstrap procedure used to
-estimate uncertainty in forecasting performance.
-
-\begin{algorithm}[htbp]
-\caption{Paired Moving-Block Bootstrap Analysis}
-\label{alg:block_bootstrap}
-
-\begin{algorithmic}[1]
-
-\Require Observed cases, paired model and baseline
-predictions, reporting weeks and temporal partitions
-
-\Ensure Performance differences and 95\% confidence
-intervals
-
-\State Set the number of bootstrap repetitions $B=2000$
-\State Define block lengths $L=\{4,8,12\}$
-\State Align predictions by RDHS area and reporting week
-\State Group observations by validation fold or test year
-
-\For{each block length $l \in L$}
-    \For{$b=1$ to $B$}
-        \For{each temporal partition}
-            \State Construct contiguous blocks of $l$ reporting weeks
-            \State Sample blocks with replacement
-            \State Retain all RDHS records within sampled weeks
-            \State Retain the original partition sample size
-        \EndFor
-
-        \State Combine the resampled temporal partitions
-        \State Calculate model and baseline MAE and RMSE
-        \State Store paired performance differences
-
-    \EndFor
-
-    \State Calculate the 2.5th and 97.5th percentiles
-    \State Report the corresponding 95\% confidence intervals
-\EndFor
-
-\State \Return Performance differences and confidence intervals
-
-\end{algorithmic}
-\end{algorithm}
-
-\subsection{Regional and Temporal Performance Analysis}
-
-Overall forecasting metrics may conceal 
-differences between RDHS areas, climatic 
-zones, and validation periods.
-
-Regional performance is assessed using MAE
-and RMSE for each of the 26 RDHS areas at
-the four-week forecasting horizon.
-
-The developed models and both baseline methods
-are evaluated using the same eligible regional
-observations.
-
-Detailed regional results will be presented
-in a results table or appendix to support
-the identification of geographical differences
-in forecasting performance.
-
-
-\subsection{Prediction Validity}
-
-Dengue case counts are non-negative. However, 
-regression-based forecasting models may 
-produce negative predictions.
-
-The completed LightGBM and Elastic Net
-development evaluations retain raw model
-predictions, including negative values.
-
-The number of negative predictions is
-reported alongside forecasting error metrics.
-
-If non-negative prediction adjustment is
-introduced for operational presentation,
-the adjustment rule must be established
-before unseen testing.
-
-Adjusted predictions and their effects on
-forecasting accuracy and outbreak-risk
-alerts must be evaluated separately.
-
-
-\subsection{Fair Model Comparison}
-
-Model comparisons maintain consistent:
-
-\begin{itemize}
-
-    \item Forecasting targets and reporting 
-    periods.
-
-    \item Eligible validation observations.
-
-    \item Evaluation metrics and baseline 
-    definitions.
-
-    \item Prediction adjustment procedures, 
-    where applicable.
-
-    \item Temporal data protection requirements.
-
-\end{itemize}
-
-The protected 2025 and 2026 unseen testing 
-periods are not used to determine model 
-rankings during development.
-
-
-\subsection{Evaluation Artefacts}
-
-Evaluation metrics, fold-level predictions, 
-baseline comparisons, uncertainty analysis 
-results, and relevant visualisations are 
-retained to support reproducibility.
-
-These artefacts provide the evidence required 
-for feature set selection, cross-model 
-comparison, and subsequent unseen testing.
-
-\section{Final Model Selection and Unseen Testing}
+where $(p,d,q)$ represented non-seasonal orders, $(P,D,Q)$ seasonal
+orders, and $s$ the seasonal period. Exogenous features followed the relevant
+feature configuration. Constant regional predictors were removed and
+remaining exogenous inputs were standardised on training data. Target
+scaling was based on the regional training series; predictions were
+returned to their original case-count units.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Predefined SARIMAX candidate orders}
+    \label{tab:sarimax_hyperparameters}
+    \small
+    \begin{tabularx}{\textwidth}{l c X}
+        \toprule
+        \textbf{Candidate} & \textbf{Non-seasonal order} &
+        \textbf{Seasonal order} \\
+        \midrule
+        C01 & (0,0,0) & (0,0,0,0) \\
+        C02 & (1,0,0) & (0,0,0,0) \\
+        C03 & (2,0,0) & (0,0,0,0) \\
+        C04 & (0,0,1) & (0,0,0,0) \\
+        C05 & (1,0,1) & (0,0,0,0) \\
+        C06 & (0,1,0) & (0,0,0,0) \\
+        C07 & (1,1,0) & (0,0,0,0) \\
+        C08 & (0,1,1) & (0,0,0,0) \\
+        C09 & (1,0,0) & (1,0,0,52) \\
+        C10 & (1,0,0) & (0,0,1,52) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Ten configurations were evaluated. When identical inner validation
+partitions occurred in different outer folds, the corresponding candidate
+results were reused. Convergence was checked, with a higher iteration
+limit used where necessary. The selected candidates had to provide
+complete required predictions. Across four feature sets and four outer
+folds, 416 regional models were fitted for outer validation.
+
+SARIMAX generated forecasts through a rolling-origin procedure. The
+fitted state was extended using newly available observations up to the
+forecast origin without re-estimating model parameters. The four-step
+exogenous input path used information available at the origin, and the
+fourth-step prediction was retained. Although this differed from direct
+four-week-ahead regression, the target and evaluation records were aligned.
+
+\subsection{Final Model Selection and Training}
 \label{sec:final_model_selection}
 
-Final model selection is based exclusively on 
-development validation performance. The selected 
-forecasting configuration is subsequently evaluated 
-using protected unseen testing datasets to assess 
-its generalisation performance.
+The 12 model--feature set combinations were compared using pooled outer
+validation predictions. The primary selection criterion was MAE, while
+RMSE, bias, regional performance, baseline comparisons, and practical
+model integration were considered in interpreting the results. LightGBM
+with Set C was selected for final development because it achieved the
+lowest comparative validation MAE. Elastic Net achieved the lowest
+comparative RMSE; this difference illustrated the importance of the
+predefined primary metric rather than claiming that LightGBM was best
+under every metric. Detailed experimental results are presented in
+Chapter~4.
 
+After selecting LightGBM and Set C, a final hyperparameter selection
+stage evaluated the 27 candidate configurations across the existing
+four development folds. Candidate rankings were based on the pooled
+development MAE, followed by RMSE and candidate identifier. The selected
+configuration was Candidate 10. This additional tuning reused the
+development folds and its score was treated as a development selection
+score, not as an independent held-out test result.
 
-\subsection{Feature Set and Final Model Selection}
+The final training dataset was prepared from 12,142 historical records
+covering reporting weeks from 26 December 2015 to 6 December 2024.
+After applying the common historical warm-up and the target availability
+cutoff, 11,726 eligible training records with 61 predictors remained.
+The first eligible origin week started on 19 March 2016, the last
+eligible origin week started on 2 November 2024, and the latest target
+week ended on 6 December 2024. The final dataset verification identified
+11,622 records matching the reference development data and 104 additional
+eligible records. The maximum absolute difference in the matched feature
+values was approximately $1.11\times10^{-16}$, consistent with numerical
+rounding precision.
 
-The best-performing feature configuration for
-each forecasting model is identified using
-pooled outer validation results from 2021--2024.
+\begin{table}[htbp]
+    \centering
+    \caption{Locked hyperparameters of the final LightGBM model}
+    \label{tab:final_lightgbm_hyperparameters}
+    \small
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Parameter} & \textbf{Selected value} \\
+        \midrule
+        Candidate identifier & 10 \\
+        Feature set & C (61 predictors) \\
+        Objective / boosting & Regression / GBDT \\
+        \texttt{n\_estimators} & 100 \\
+        \texttt{learning\_rate} & 0.05 \\
+        \texttt{num\_leaves} & 63 \\
+        \texttt{max\_depth} & 8 \\
+        \texttt{min\_child\_samples} & 40 \\
+        \texttt{subsample} / \texttt{subsample\_freq} & 0.8 / 1 \\
+        \texttt{colsample\_bytree} & 0.8 \\
+        \texttt{reg\_alpha} / \texttt{reg\_lambda} & 0.0 / 0.1 \\
+        Random seed / threads & 42 / 2 \\
+        \texttt{deterministic} / \texttt{force\_col\_wise} & True / True \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-The proposed primary selection criterion is
-the lowest pooled MAE, with pooled RMSE used
-as the secondary criterion in the event of
-a tie.
+The preprocessing artefacts were fitted on the eligible historical training
+data, and the final LightGBM model was trained once using the selected
+configuration. The fitted model, transformers, ordered feature
+specification, hyperparameter configuration, and training dataset were
+saved and locked before the held-out targets were accessed.
 
-The same ranking procedure is applied when
-comparing the selected LightGBM, Elastic Net
-Regression, and SARIMAX configurations.
-
-Forecast bias, regional performance, temporal
-consistency, baseline comparisons, and statistical
-uncertainty provide supplementary evidence
-for interpreting forecasting performance.
-
-The ranking criteria must be finalised before
-the final cross-model comparison. The final
-forecasting model is selected before accessing
-unseen testing results.
-
-
-\subsection{Final Training Dataset Preparation}
-
-Following model selection, the final training 
-dataset is prepared using eligible historical 
-development observations.
-
-The selected feature configuration, forecasting 
-target definition, and temporal eligibility 
-requirements are maintained.
-
-The final training cutoff is determined by
-the first eligible unseen forecast origin.
-
-The target Week\_End date of every final
-training observation must precede the
-Week\_Start date of the first unseen
-forecast origin.
-
-Protected testing targets are excluded from
-final model fitting and preprocessing
-parameter estimation.
-
-The final training cutoff and testing
-period definitions must be established
-before final model training.
-
-
-\subsection{Final Hyperparameter Configuration and 
-Model Training}
-
-The final hyperparameter configuration is 
-established using development data only.
-
-Where additional hyperparameter optimisation 
-is required, chronological validation is 
-maintained within the eligible development 
-period.
-
-Preprocessing transformations, including 
-rainfall anomaly reference calculations, 
-are fitted using the final training dataset.
-
-The selected model is then trained using 
-the established feature configuration and 
-hyperparameters. Model parameters, fitted 
-transformations, and any prediction adjustment 
-procedures are fixed before unseen testing.
-
-
-\subsection{Protected Unseen Testing Periods}
-
-Two successive held-out temporal testing
-periods are reserved:
-
-\begin{itemize}
-
-    \item \textbf{Test 2025:} Eligible forecasting 
-    records associated with the 2025 target 
-    reporting period.
-
-    \item \textbf{Test 2026:} Eligible forecasting 
-    records associated with the available 2026 
-    target reporting period.
-
-\end{itemize}
-
-The 2026 testing dataset represents a partial 
-year because the available historical observations 
-end on 31 May 2026.
-
-Neither testing period is used for feature 
-set selection, hyperparameter optimisation, 
-or final model selection.
-
-
-\subsection{Unseen Forecast Generation}
-
-For RDHS area $r$ and forecast origin $t$, 
-the final forecasting model generates predictions 
-as:
-
-\begin{equation}
-    \hat{y}_{r,t+4}
-    =
-    f_{\boldsymbol{\theta}^{*}}
-    (\mathbf{x}_{r,t})
-\end{equation}
-
-where $\boldsymbol{\theta}^{*}$ represents 
-the fitted model parameters.
-
-Historical observations available at each 
-forecast origin may be used to construct 
-predictors, including observations from 
-earlier reporting weeks within the testing 
-period.
-
-However, future observations and target 
-values must not influence forecast generation.
-
-Any time-series state updates must follow 
-a predefined forecasting protocol without 
-re-estimating model parameters using unseen 
-testing results.
-
-
-\subsection{Unseen Performance Evaluation}
-
-Forecasting performance is evaluated separately 
-for the 2025 and 2026 testing periods using 
-MAE, RMSE, forecast bias, and baseline comparisons, 
-as described in 
-Section~\ref{sec:model_evaluation_strategy}.
-
-Development and unseen testing results are 
-compared to assess forecasting generalisation, 
-temporal stability, and potential performance 
-degradation.
-
-Unseen testing results are used for final 
-performance assessment rather than further 
-model selection or optimisation.
-
-
-\subsection{Final Model Artefacts}
-
-The selected feature configuration, hyperparameters,
-trained model, fitted preprocessing transformations,
-and unseen testing results will be retained using
-MLflow.
-
-The final training dataset version, dataset checksum,
-training cutoff, predictor specification, and
-forecasting protocol will also be recorded to
-support experimental reproducibility.
-
-These artefacts support reproducibility and 
-subsequent integration with the proposed 
-dengue early warning system.
-
-\section{Experiment Tracking and Model Registry}
+\subsection{Experiment Tracking and Model Registry}
 \label{sec:experiment_tracking}
 
-MLflow is used to support experiment tracking, 
-reproducibility, and model management throughout 
-the dengue forecasting development process.
+MLflow was used to track LightGBM experiments and preserve the parameters,
+evaluation metrics, configuration identifiers, and model artefacts
+associated with the recorded runs. The final model was registered as
+\texttt{Dengue\_LightGBM\_Set\_C\_v2\_1}, version 1, before its held-out
+evaluation.
 
-The framework provides a structured approach 
-for recording experimental configurations, 
-forecasting performance, and model artefacts 
-associated with the predefined feature sets 
-and temporal validation folds.
+The final research package contained the native LightGBM booster, a
+serialised model, fitted preprocessing artefacts, feature specification,
+hyperparameters, evaluation outputs, and verification reports. A portable
+MLflow model directory and a SQLite backup of tracking and registry
+metadata were also retained. The SQLite file represented experiment
+metadata rather than an operational dengue surveillance database.
+SHA-256 checksums were recorded for the locked artefacts to detect
+unintended changes and maintain the link between training, testing,
+and dashboard inference. These records supported reproducibility without
+requiring the dashboard to reconnect to the original registry.
 
+\subsection{Regional Outbreak-Risk Thresholds}
 
-\subsection{Experiment Tracking}
+The final system used numerical dengue case forecasts and a fixed
+threshold comparison to generate regional outbreak-risk indicators.
+A separate classification model was not trained. A historical
+mean-plus-two-standard-deviations approach was adopted to represent
+unusually high weekly counts relative to local seasonal conditions,
+consistent with the general use of historical surveillance thresholds
+in dengue early warning \cite{who2016denguehandbook}. The exact
+RDHS-by-month implementation and reference period were specific to this
+research and were not asserted to be an official national outbreak
+definition.
 
-Each model development experiment is recorded 
-with its corresponding model type, feature 
-configuration, validation fold, and 
-hyperparameter settings.
+Weekly reported dengue cases from 2019 to 2023 were used as the
+reference period. The 6,786 eligible historical observations were
+grouped by RDHS area and reporting week-ending month. For the $n_{r,m}$
+observations $y_{r,m,i}$ in region $r$ and month $m$,
 
-The experiment tracking framework records 
-the following information:
+\begin{align}
+    \mu_{r,m}
+        &= \frac{1}{n_{r,m}}\sum_{i=1}^{n_{r,m}}y_{r,m,i},\\
+    \sigma_{r,m}
+        &= \sqrt{\frac{1}{n_{r,m}-1}
+           \sum_{i=1}^{n_{r,m}}(y_{r,m,i}-\mu_{r,m})^2},\\
+    T_{r,m}&=\mu_{r,m}+2\sigma_{r,m}.
+\end{align}
 
-\begin{itemize}
+The calculation produced $26\times12=312$ RDHS-specific monthly
+thresholds. Each threshold was saved with its reference observation
+count. The thresholds were fixed before access to the protected test
+targets and were not adjusted to improve the held-out alert metrics.
 
-    \item Model type and feature set identifier.
-
-    \item Dataset version and temporal fold 
-    information.
-
-    \item Hyperparameter configurations.
-
-    \item MAE, RMSE, and forecast bias.
-
-    \item Forecasting predictions and 
-    evaluation artefacts.
-
-    \item Fitted models and preprocessing 
-    artefacts.
-
-\end{itemize}
-
-Maintaining these records supports systematic 
-comparison between LightGBM, Elastic Net 
-Regression, and SARIMAX while reducing the 
-risk of losing important experimental 
-information.
-
-
-\subsection{Model Artefact Management}
-
-Trained models and associated preprocessing 
-artefacts are preserved to support 
-reproducibility and subsequent forecasting.
-
-These artefacts include fitted model parameters, 
-feature definitions, preprocessing configurations, 
-and relevant software environment information.
-
-For feature configurations containing rainfall 
-anomalies, the fitted training-only rainfall 
-reference values are also preserved.
-
-Maintaining the relationship between trained 
-models and their corresponding preprocessing 
-artefacts ensures consistency between model 
-development and future prediction generation.
-
-
-\subsection{Model Registry}
-
-Following final model selection and unseen 
-performance evaluation, the selected forecasting 
-model is intended to be registered within 
-the MLflow Model Registry.
-
-The registry will support model versioning, 
-traceability, and controlled integration 
-with the proposed dengue early warning system.
-
-Each registered model version will be associated 
-with its feature configuration, training 
-dataset version, evaluation results, and 
-required preprocessing artefacts.
-
-This approach provides a structured foundation 
-for managing future model updates without 
-losing information associated with previously 
-evaluated model versions.
-
-
-\subsection{Experimental Reproducibility}
-
-Reproducibility is supported through consistent 
-dataset versioning, preserved temporal split 
-definitions, recorded hyperparameter settings, 
-and documented software environments.
-
-Random seeds are maintained where applicable 
-to reduce variation between repeated experiments.
-
-The combination of experiment tracking and 
-model artefact management supports transparent 
-evaluation, independent verification, and 
-future integration of the selected forecasting 
-model into the proposed early warning system.
-
-\section{Model Serving and Dashboard Development}
-\label{sec:model_serving_dashboard}
-
-
-The developed dengue early warning system integrates
-the selected forecasting model into an interactive
-decision-support application.
-
-The system provides four-reporting-week-ahead dengue
-case forecasts and regional threshold-based alerts
-across the 26 RDHS areas in Sri Lanka.
-
-\subsection{Model Serving Using Streamlit}
-
-Streamlit is used to integrate the trained LightGBM
-model directly into the dashboard application without
-requiring a separate API-based backend service.
-
-The forecasting component uses the final LightGBM
-model trained with Feature Set C, which contains
-61 predictor features.
-
-The main responsibilities of the forecasting component
-include:
-
-\begin{itemize}
-    \item Receiving and validating weekly dengue and
-    meteorological observations.
-
-    \item Applying the established feature engineering
-    procedures and fitted preprocessing components.
-
-    \item Maintaining the predictor definitions and
-    feature ordering specified in the feature manifest.
-
-    \item Loading the final trained LightGBM model.
-
-    \item Generating dengue case predictions four actual
-    reporting weeks ahead.
-
-    \item Comparing predicted case counts with the
-    corresponding historical thresholds.
-\end{itemize}
-
-The deployed application uses the locked model
-artifacts without retraining the model or refitting
-learned transformations during forecast generation.
-
-\subsection{Dashboard Development}
-
-The interactive dashboard is implemented using Python,
-Streamlit, Pandas, and Plotly.
-
-The application provides two main operating modes:
-
-\begin{enumerate}
-    \item \textbf{Forecast Generation:}
-    Users can upload recent weekly dengue and weather
-    observations to generate four-reporting-week-ahead
-    predictions. A historical replay example is also
-    available to demonstrate the forecasting workflow.
-
-    \item \textbf{Historical Evaluation:}
-    Users can examine saved forecasts, observed dengue
-    cases, regional alert results, and model evaluation
-    metrics from the independent testing period.
-\end{enumerate}
-
-The forecast generation mode requires at least nine
-consecutive completed reporting weeks covering all
-26 RDHS areas to construct the required historical
-predictor features.
-
-The dashboard presents predicted case counts, regional
-alert status, forecast-to-threshold comparisons,
-interactive charts, and downloadable results.
-
-The historical evaluation mode provides filtering by
-RDHS area, year, and reporting week.
-
-\subsection{Regional Alert Generation}
-
-The early warning mechanism uses historical
-thresholds calculated separately for each RDHS area
-and calendar month.
-
-The WHO technical handbook discusses historical dengue thresholds based on the mean and standard deviation of previous case observations, while recognising that outbreak definitions require adaptation to local epidemiological conditions \cite{who2016denguehandbook}. Chen and Moraga~\cite{chen2026} similarly investigated historical thresholds based on the mean plus two standard deviations for individual epidemiological weeks. Their approach incorporated predictive intervals, whereas the present study adapts the general threshold principle using RDHS-specific monthly reference distributions and forecasted point estimates.
-
-Historical weekly dengue observations from 2019
-to 2023 are used as the reference period. Each
-threshold is defined as:
+For the target week $\tau$ with ending month $m(\tau)$, the forecast
+risk indicator was
 
 \begin{equation}
-    T_{r,m} = \mu_{r,m} + 2\sigma_{r,m}
+    \hat{a}_{r,\tau}=
+    \begin{cases}
+        1, & \hat{y}_{r,\tau}>T_{r,m(\tau)},\\
+        0, & \hat{y}_{r,\tau}\leq T_{r,m(\tau)}.
+    \end{cases}
 \end{equation}
 
-where $T_{r,m}$ represents the threshold for RDHS
-area $r$ and calendar month $m$, while $\mu_{r,m}$
-and $\sigma_{r,m}$ represent the corresponding
-historical mean and standard deviation.
-
-A total of 312 regional monthly thresholds are
-calculated across the 26 RDHS areas and 12 calendar
-months.
-Algorithm~\ref{alg:regional_thresholds} presents the
-historical threshold calculation procedure.
+The observed indicator used the same threshold and the actual case count
+$y_{r,\tau}$. Both employed a strict greater-than comparison, including
+when the threshold was non-integer. The original numerical predictions
+were used rather than rounded displays. These labels represented
+historical threshold exceedances, not independently confirmed outbreak
+events.
 
 \begin{algorithm}[htbp]
 \caption{Regional Dengue Alert Threshold Calculation}
@@ -3324,28 +952,67 @@ RDHS identifiers and reporting week-ending dates
 \end{algorithmic}
 \end{algorithm}
 
-The applicable threshold is selected using the
-forecast target week-ending month. An alert is
-generated when the predicted dengue case count
-strictly exceeds this threshold:
+\subsection{Model Serving and Dashboard Development}
+\label{sec:model_serving_dashboard}
 
-\begin{equation}
-    A_{r,t+4} =
-    \begin{cases}
-        1, & \hat{y}_{r,t+4} > T_{r,m}, \\
-        0, & \text{otherwise}.
-    \end{cases}
-\end{equation}
+The final model was integrated into an interactive Streamlit dashboard.
+The running application exposed two modes: historical evaluation and
+forecast generation. Historical evaluation presented saved test
+forecasts and actual observations, region- and time-specific comparisons,
+performance summaries, and threshold-based risk indicators. The user
+could filter the results and inspect visualisations or download
+the corresponding data.
 
-The thresholds remain fixed during unseen testing
-and dashboard forecasting.
+Forecast generation reused the locked LightGBM Set C model and original
+fitted preprocessing artefacts. The user supplied at least nine
+consecutive completed reporting weeks with one record for each of the
+26 RDHS areas per week, requiring at least 234 input rows. Nine weeks
+supplied the current origin and eight preceding weeks needed by
+the longest meteorological lag. Longer complete histories were also
+accepted.
 
-These alerts represent predicted exceedances of
-historical thresholds rather than independently
-confirmed epidemiological outbreaks.
+\begin{table}[htbp]
+    \centering
+    \caption{Required dashboard input fields}
+    \label{tab:dashboard_input}
+    \small
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Field} & \textbf{Purpose} \\
+        \midrule
+        \texttt{District} & RDHS identifier matching the locked mapping. \\
+        \texttt{Week\_Start}, \texttt{Week\_End} & Actual reporting week
+        dates (YYYY-MM-DD). \\
+        \texttt{Dengue Cases} & Reported weekly case count. \\
+        \texttt{Total\_Rainfall\_mm} & Weekly total IMERG rainfall (mm). \\
+        \texttt{Avg\_Temp\_C} & Weekly average temperature ($^\circ$C). \\
+        \texttt{Avg\_Humidity\_pct} & Weekly average relative humidity
+        (\%). \\
+        \texttt{Zone} & Optional; if supplied, checked against the
+        locked RDHS zone mapping. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
-Algorithm~\ref{alg:forecast_alert} summarises the
-forecast and regional alert generation procedure.
+The forecasting pipeline comprised the following operations:
+
+\begin{enumerate}
+    \item Load and verify the trusted fitted model, preprocessing artefacts,
+    feature manifest, RDHS mapping, and historical thresholds.
+    \item Validate the CSV file, dates, numerical values, completeness,
+    temporal continuity, and RDHS coverage.
+    \item Determine the most recent completed reporting week and advance
+    four reporting weeks using the supported reporting calendar.
+    \item Construct historical dengue lags, meteorological lags, calendar
+    features, and regional and zone encoding for the 26 forecast records.
+    \item Apply the original fitted preprocessing components, arrange the
+    61 predictors in the locked order, and generate the raw LightGBM
+    predictions.
+    \item Match each prediction to the RDHS and target week-ending month
+    threshold and determine its risk indicator.
+    \item Display the forecasts and risk indicators and provide downloads
+    of the forecasts and retained observation history.
+\end{enumerate}
 
 \begin{algorithm}[htbp]
 \caption{Dengue Forecast and Regional Alert Generation}
@@ -3382,147 +1049,836 @@ model, preprocessing components and locked thresholds
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{System Integration and Deployment}
+The dashboard offered a weekly CSV template and a historical replay example.
+After a new forecast, the user could download the retained nine-week
+observation history and append the next completed week's 26 records.
+Duplicate, skipped, incomplete, or inconsistent weeks were rejected.
+The application checked data structure and reasonable physical ranges,
+but the source accuracy and reporting completeness of uploaded values
+remained the responsibility of the user.
 
-The final system integrates weekly data validation,
-feature construction, forecast generation, regional
-alert calculation, and dashboard visualisation.
+The source code, dependency specifications, trained model artefacts,
+and evaluation files were maintained in the project repository.
+The dashboard was hosted on Streamlit Community Cloud. The weather
+collection application and dashboard inference pipeline remained
+separate: automatic API ingestion into the dashboard, scheduled forecasts,
+and an operational surveillance database were not implemented.
 
-The reporting calendar is maintained throughout
-forecast generation to ensure that the forecasting
-target corresponds to four actual reporting weeks
-ahead.
-
-The application is deployed using Streamlit Community
-Cloud, while the source code and supporting research
-artifacts are maintained in a public GitHub repository.
-
-The integration was demonstrated using the historical
-replay example and previously generated unseen
-forecasting results. Further prospective and operational
-validation is required before the system can be adopted
-within official public health workflows.
-
-The dashboard is therefore presented as a research
-decision-support prototype rather than an official
-public health warning service.
-
-\section{Monitoring and Retraining}
+\subsection{Monitoring and Model Maintenance}
 \label{sec:monitoring_retraining}
 
-Continuous model monitoring and automated retraining
-are proposed as future extensions of the developed
-dengue early warning system. These mechanisms are
-not implemented as automated processes within the
-current research prototype.
+The historical evaluation mode allowed stored predictions and observations
+to be compared. The dashboard prototype did not implement automated
+prospective performance monitoring, drift detection, or scheduled
+retraining. New CSV uploads generated forecasts only; the model and
+thresholds remained fixed. A future maintenance procedure would require
+additional verified observations, offline training and temporal
+evaluation, versioning of new artefacts, and validation before replacing
+the deployed configuration. These activities are not claimed as completed
+features of the present system.
 
-Changes in climatic conditions, dengue 
-transmission patterns, and epidemiological 
-reporting practices may affect the predictive 
-performance of the deployed model.
+% ============================================================================
+% 3.5 DATA COLLECTION
+% ============================================================================
+\section{Data Collection}
+\label{sec:data_collection}
 
+\subsection{Data Sources}
 
-\subsection{Model Performance Monitoring}
+\subsubsection{Epidemiological Data}
 
-Forecasting performance will be monitored 
-by comparing predicted dengue case counts 
-with subsequently available observed values.
+Weekly reported dengue case counts were obtained from the Epidemiology
+Unit of the Ministry of Health, Sri Lanka, using its Weekly
+Epidemiological Reports and relevant regional surveillance records
+\cite{epidemiologyunit2024wer}. The integrated dataset covered all 26 RDHS
+reporting areas. Kalmunai was retained separately rather than merged
+with Ampara. The target represented reported case counts, not population
+incidence rates, estimated infections, or individual-level records.
 
-The monitoring process will consider:
+The integrated historical dataset included reporting weeks starting
+on 26 December 2015 (the first reporting week ending in 2016) and
+continuing through 31 May 2026. It comprised 544 completed reporting
+weeks and 14,144 regional observations, calculated as
+$544\times26$. The incomplete 2026 calendar year was retained only
+through the available completed reporting weeks.
+
+The data review identified discrepancies between some aggregated regional
+counts and published national summaries. Three discrepant reporting weeks
+in 2023 were recorded during source review. The original regional values
+were retained where no verified replacement values were available.
+Consequently, national summaries derived in this research represented
+the sum of the regional records and did not necessarily reproduce
+separately published national totals.
+
+\subsubsection{Meteorological Data}
+
+Daily temperature and relative humidity observations were obtained
+from the National Aeronautics and Space Administration (NASA) Prediction
+Of Worldwide Energy Resources (POWER) service
+\cite{nasapower_meteorology}. Rainfall was obtained using the Integrated
+Multi-satellitE Retrievals for Global Precipitation Measurement (IMERG)
+parameter provided through the NASA POWER API
+\cite{nasa_imerg}. IMERG supplied the rainfall measurements used in the
+final dataset, replacing the earlier rainfall variable.
+
+The meteorological observations were extracted using fixed representative
+coordinates assigned to each RDHS area. These represented point-based
+regional weather estimates rather than area-wide averages across the
+entire RDHS boundary. The same coordinate mapping was used consistently
+during acquisition. This approach provided meteorological coverage
+across the 26 areas but did not resolve all local meteorological
+variation within each area.
+
+\subsubsection{Meteorological Data Collection Application}
+\label{sec:weather_collection_application}
+
+A dedicated Python-based data acquisition application was developed using
+Streamlit. The application requested daily data from the NASA POWER
+daily point API for three weather variables. Temperature and humidity
+used \texttt{T2M} and \texttt{RH2M}, respectively; rainfall used
+\texttt{IMERG\_PRECTOT}.
+The temperature and humidity parameters and rainfall parameter were
+requested using their respective supported parameter groups.
+
+The application specified the geographic coordinates, date range, and
+UTC time standard. The request logic split long historical ranges
+at the end of 2020 where needed and combined the response segments.
+It checked for duplicate dates, missing daily values, invalid response
+values, and incomplete internal reporting weeks. Missing-value
+sentinels were treated as unavailable observations instead of valid
+weather measurements.
+
+Daily observations were converted to weekly values based on the actual
+epidemiological calendar. The application provided daily and weekly
+spreadsheet exports and weekly CSV exports. This provided a repeatable
+meteorological acquisition process and supported preparation of new
+weekly observation records for the forecasting workflow.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{images/weather_collection.png}
+    \caption{Developed meteorological data collection application}
+    \label{fig:weather_collection}
+\end{figure}
+
+\subsubsection{Geographical and Climatic Coverage}
+
+The study used a consistent set of 26 RDHS areas and assigned each
+area one climatic zone category (wet, dry, or intermediate), according
+to the corrected regional mapping. The zone assignment served as a
+categorical regional characteristic rather than a representation of
+every microclimate within an area.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Summary of collected data and sources}
+    \label{tab:data_sources}
+    \small
+
+    \begin{tabularx}{\textwidth}{l X l}
+        \toprule
+        \textbf{Variable} &
+        \textbf{Data Source} &
+        \textbf{Resolution / Unit} \\
+        \midrule
+
+        Dengue cases &
+        Epidemiology Unit, Sri Lanka &
+        Weekly case count \\
+
+        Temperature &
+        NASA POWER &
+        Daily / $^\circ$C \\
+
+        Relative humidity &
+        NASA POWER &
+        Daily / \% \\
+
+        Rainfall &
+        NASA GPM IMERG &
+        Daily / mm \\
+
+        RDHS area &
+        Epidemiological reports &
+        26 areas \\
+
+        Climatic zone &
+        Regional climatic classification &
+        3 categories \\
+
+        Reporting dates &
+        Epidemiological reports &
+        Weekly periods \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Data Preprocessing}
+\label{sec:data_preprocessing}
+
+\subsubsection{Weekly Aggregation and Reporting Calendar}
+
+Meteorological observations were aligned with the actual epidemiological
+reporting weeks rather than being aggregated independently according to
+standard calendar weeks. The reporting periods from 2016 to 2025 ran
+from Saturday to Friday, while 2026 reporting periods ran from Monday
+to Sunday. The last reporting week of 2025 ran from 20 to 26 December;
+the next reporting week ran from 29 December 2025 to 4 January 2026.
+The intervening dates, 27 and 28 December 2025, were not assigned
+artificially to another reporting week.
+
+For the set of daily observations $\mathcal{D}_t$ within reporting week
+$t$, the weekly average temperature and relative humidity and total
+rainfall were calculated as follows:
+
+\begin{align}
+    \overline{T}_{r,t} &= \frac{1}{|\mathcal{D}_t|}
+        \sum_{d\in\mathcal{D}_t}T_{r,d},\\
+    \overline{H}_{r,t} &= \frac{1}{|\mathcal{D}_t|}
+        \sum_{d\in\mathcal{D}_t}H_{r,d},\\
+    R_{r,t} &= \sum_{d\in\mathcal{D}_t}R_{r,d}.
+\end{align}
+
+Each completed reporting week contained seven daily dates.
+Temperature was expressed in degrees Celsius, relative humidity in
+percent, and accumulated rainfall in millimetres. The collection
+application rounded weekly weather summaries to two decimal places.
+The reporting year and month followed the week-ending date. Original
+reported epidemiological dates and counts were preserved.
+
+\subsubsection{Data Integration and Rainfall Replacement}
+
+The weekly weather and epidemiological records were aligned using the
+RDHS identifier and original reporting week start and end dates.
+A separate Python data-preparation script replaced the earlier rainfall
+measurements with the IMERG-derived weekly values. It preserved the
+existing dengue case counts, dates, and other meteorological measurements
+and applied the verified corrected climatic zone mapping. Record
+identities and geographical coverage were checked after integration.
+
+The final compact dataset contained 14,144 records and 11 columns,
+as shown in Table~\ref{tab:initial_dataset_structure}. The prepared
+dataset was retained separately from the engineered feature datasets
+to support independent checks and reproduction.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Structure of the integrated dengue
+    and meteorological dataset}
+    \label{tab:initial_dataset_structure}
+    \small
+
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Column Name} &
+        \textbf{Description} \\
+        \midrule
+
+        Year & Reporting week-ending calendar year \\
+
+        Month & Reporting week-ending calendar month \\
+
+        Week\_No & Reporting week number \\
+
+        Week\_Start & Reporting period start date \\
+
+        Week\_End & Reporting period end date \\
+
+        District & RDHS reporting area identifier \\
+
+        Zone & Assigned climatic zone \\
+
+        Avg\_Temp\_C &
+        Average weekly temperature ($^\circ$C) \\
+
+        Avg\_Humidity\_pct &
+        Average weekly relative humidity (\%) \\
+
+        Total\_Rainfall\_mm &
+        Total weekly rainfall (mm) \\
+
+        Dengue Cases &
+        Reported weekly dengue case count \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Data Quality Validation}
+
+The data validation procedure checked the following conditions:
 
 \begin{itemize}
-
-    \item Changes in MAE, RMSE, and forecast bias.
-
-    \item Changes in predictor distributions.
-
-    \item Missing or inconsistent input data.
-
-    \item Regional differences in forecasting 
-    performance.
-
-    \item Persistent overprediction or 
-    underprediction.
-
+    \item Consistent RDHS identifiers and climatic zone assignments.
+    \item Unique regional reporting-week keys and correct chronological
+    ordering within each RDHS area.
+    \item Complete coverage of all 26 RDHS areas for each reporting week.
+    \item Correct reporting dates and meteorological aggregation periods,
+    including the 2025--2026 calendar transition.
+    \item Availability and numerical validity of dengue cases, rainfall,
+    temperature, and relative humidity.
+    \item Non-negative case counts and rainfall, valid humidity
+    percentages, and inspection of extreme values.
+    \item Preservation of source records and documentation of unresolved
+    source-data discrepancies.
 \end{itemize}
 
-These monitoring activities will support 
-the identification of potential model 
-performance degradation and changes in 
-data characteristics.
+No missing weekly observations were artificially generated to fill the
+reporting-calendar gap. Valid extreme dengue counts were not removed
+merely because they were unusually high; epidemic peaks were important
+to the forecasting problem. The completed compact dataset contained
+14,144 observations after validation.
 
+\begin{algorithm}[htbp]
+\caption{Data Validation and Preprocessing}
+\label{alg:data_preprocessing}
 
-\subsection{Model Retraining}
+\begin{algorithmic}[1]
 
-Model retraining may be considered when 
-additional historical observations become 
-available or when a sustained reduction 
-in forecasting performance is identified.
+\Require Weekly dengue records, daily meteorological
+observations and corrected RDHS zone classifications
 
-Any retraining procedure will follow the 
-established feature engineering, temporal 
-validation, and data leakage prevention 
-requirements.
+\Ensure Validated weekly dengue and meteorological dataset
 
-The retrained model must be evaluated 
-using an independent temporal evaluation 
-period before replacing the existing model.
+\State Standardise RDHS identifiers and reporting dates
 
+\For{each RDHS area $r$}
+    \For{each reporting period $t$}
+        \State Identify the actual reporting dates
+        \State Calculate mean daily temperature
+        \State Calculate mean daily relative humidity
+        \State Calculate total IMERG rainfall
+        \State Align weather observations with dengue records
+    \EndFor
+\EndFor
 
-\subsection{Model Version Management}
+\State Apply corrected climatic zone classifications
+\State Validate numerical values and measurement units
+\State Check missing values and duplicate records
+\State Verify coverage of all 26 RDHS areas per week
+\State Preserve the original reporting calendar
+\State Record unresolved source-data discrepancies
+\State Sort records by RDHS area and reporting date
 
-Updated models and their corresponding 
-preprocessing artefacts will be managed 
-using the proposed MLflow Model Registry.
+\State \Return Validated 11-column dataset
 
-Each model version will retain its training 
-configuration, dataset version, and 
-evaluation results.
+\end{algorithmic}
+\end{algorithm}
 
-This approach supports controlled model 
-updates, reproducibility, and traceability 
-within the proposed dengue early warning 
-system.
+\subsubsection{Forecast Target Construction and Availability}
 
+The target for a given RDHS and input week was formed by shifting the
+case-count sequence four reporting weeks forward within that RDHS.
+The target identity, target reporting dates, original reporting dates,
+and regional identifier were retained to verify alignment.
+
+The last four observed origin weeks in the full dataset lacked observed
+fourth-subsequent-week targets. This accounted for $4\times26=104$
+unlabelled records, leaving 14,040 records with an available outcome
+before the historical warm-up and partition-specific cutoffs.
+A common 12-reporting-week historical warm-up was applied for the
+development datasets to preserve the same eligible sample across feature
+configurations. The final inference-only Set C workflow required nine
+completed weeks because its longest target-relative lag was 12,
+corresponding to eight weeks before the current origin.
+
+The four-reporting-week target was computed from the chronological
+reporting sequence rather than by adding a fixed 28 calendar days.
+This preserved the correct target across the known calendar transition.
+The final held-out evaluation included both 28-day and 30-day
+origin-to-target intervals and did not replace the original reporting
+dates.
+
+% ============================================================================
+% 3.6 TESTING AND EVALUATION STRATEGY
+% ============================================================================
+\section{Testing and Evaluation Strategy}
+\label{sec:model_evaluation_strategy}
+
+The evaluation strategy separated forecasting accuracy, threshold-based
+alert performance, statistical uncertainty, and software verification.
+The chronological structure of the data was preserved during model
+development, final training, and held-out testing.
+
+\subsection{Evaluation Metrics}
+
+\subsubsection{Forecasting Performance}
+
+Let $y_i$ denote the actual reported case count, $\hat{y}_i$ the
+predicted count, and $n$ the number of matched regional observations.
+The three principal evaluation metrics were calculated as follows:
+
+\begin{align}
+    \mathrm{MAE} &= \frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|,\\
+    \mathrm{RMSE} &= \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2},\\
+    \mathrm{Bias} &= \frac{1}{n}\sum_{i=1}^{n}(\hat{y}_i-y_i).
+\end{align}
+
+MAE measured the average magnitude of forecasting errors and was the
+primary model selection metric because it directly represented the
+average absolute error in dengue case counts. RMSE placed greater
+weight on large errors and supported the assessment of performance
+during periods of high incidence. Bias measured systematic
+overprediction (positive values) or underprediction (negative values).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Forecasting performance metrics}
+    \label{tab:evaluation_metrics}
+    \small
+
+    \begin{tabularx}{\textwidth}{l X l}
+        \toprule
+
+        \textbf{Metric} &
+        \textbf{Purpose} &
+        \textbf{Preferred Value} \\
+
+        \midrule
+
+        MAE &
+        Average absolute forecasting error &
+        Lower \\
+
+        RMSE &
+        Sensitivity to large forecasting errors &
+        Lower \\
+
+        Bias &
+        Systematic overprediction or underprediction &
+        Closer to zero \\
+
+        \bottomrule
+
+    \end{tabularx}
+\end{table}
+
+All three metrics were expressed in case counts. The overall metrics
+were calculated from pooled matched predictions rather than unweighted
+averages of fold-level metrics. Regional, annual, and temporal
+performance summaries supported interpretation of the overall metrics.
+
+The raw prediction policy was applied consistently. Although the
+observed case counts were non-negative integers, regression models
+could generate fractional or negative numerical predictions. Predictions
+were not silently clipped or rounded before computing evaluation metrics.
+Negative prediction counts were recorded as an additional diagnostic.
+
+\subsubsection{Baseline Forecasting Methods}
+
+Two reference forecasting methods were evaluated using the same
+forecast origins and target observations. The Persistence baseline
+assumed that the most recently available count remained unchanged:
+
+\begin{equation}
+    \hat{y}_{r,t+4}^{\mathrm{Persistence}}=y_{r,t}.
+\end{equation}
+
+The Recent Three-Week Mean baseline averaged the three most recent
+observed weeks:
+
+\begin{equation}
+    \hat{y}_{r,t+4}^{\mathrm{Mean3}}
+    =\frac{y_{r,t}+y_{r,t-1}+y_{r,t-2}}{3}.
+\end{equation}
+
+Both baselines used only information available at the forecast origin.
+Such simple reference forecasts are important for establishing whether
+a more complex model provides practical improvement
+\cite{wu2025}. Relative percentage improvement for an error metric $E$
+was calculated as
+
+\begin{equation}
+    I_E =
+    \frac{E_{\mathrm{baseline}}-E_{\mathrm{model}}}
+    {E_{\mathrm{baseline}}}\times100.
+\end{equation}
+
+A positive value indicated a lower observed error for the developed
+model; it did not by itself establish statistical significance.
+
+\subsubsection{Outbreak-Risk Evaluation Metrics}
+
+The predicted risk indicator was compared with the observed indicator
+defined using the same locked RDHS-month threshold. A true positive
+(TP) occurred when both the observed and forecast count exceeded the
+threshold. A false positive (FP) occurred when only the predicted count
+exceeded it, and a false negative (FN) occurred when only the observed
+count exceeded it. A true negative (TN) occurred when neither count
+exceeded the threshold.
+
+\begin{align}
+    \mathrm{Precision} &= \frac{TP}{TP+FP},\\
+    \mathrm{Recall} &= \frac{TP}{TP+FN},\\
+    \mathrm{F1\text{-}score} &=
+        \frac{2\,\mathrm{Precision}\,\mathrm{Recall}}
+             {\mathrm{Precision}+\mathrm{Recall}},\\
+    \mathrm{Accuracy} &= \frac{TP+TN}{TP+TN+FP+FN}.
+\end{align}
+
+Precision measured the proportion of predicted threshold exceedances
+that were observed. Recall measured the proportion of observed
+exceedances that were identified by the forecasts. The F1-score
+summarised precision and recall, while accuracy measured the
+proportion of all correctly assigned indicators. These measures were
+interpreted alongside the confusion matrix because overall accuracy
+alone can be misleading when exceedances are less frequent than
+non-exceedances. The baselines were assessed against the same thresholds
+and observed indicators.
+
+\subsection{Testing Approach}
+
+\subsubsection{Temporal Dataset Splitting}
+\label{sec:temporal_dataset_splitting}
+
+Random train--test splitting was avoided because it could allow
+information from future reporting periods to influence training.
+An expanding-window nested temporal validation procedure was
+implemented using four outer validation folds covering 2021--2024.
+Each outer training period comprised eligible historical observations
+before the corresponding validation period. Each outer fold contained
+three inner temporal folds for hyperparameter selection.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Expanding-window outer validation
+    framework and dataset sizes}
+    \label{tab:outer_validation_folds}
+    \small
+
+    \begin{tabularx}{\textwidth}{c c r r X}
+        \toprule
+
+        \textbf{Fold} &
+        \textbf{Year} &
+        \textbf{Training} &
+        \textbf{Validation} &
+        \textbf{Inner Validation Years} \\
+
+        \midrule
+
+        1 & 2021 & 6,396 & 1,248 & 2018--2020 \\
+        2 & 2022 & 7,748 & 1,274 & 2019--2021 \\
+        3 & 2023 & 9,126 & 1,248 & 2020--2022 \\
+        4 & 2024 & 10,478 & 1,144 & 2021--2023 \\
+
+        \midrule
+
+        \multicolumn{3}{l}{Total validation records}
+        & 4,914 & \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The four outer validation folds contained 4,914 matched regional
+records, representing 189 reporting weeks across 26 RDHS areas.
+The three inner validation years for each outer fold moved forward
+chronologically with the outer validation year. The outer validation
+targets were not used to select hyperparameters within the corresponding
+inner validation experiments.
+
+The week-ending dates were used to enforce target availability.
+Training records were included only when their future target week
+ended before the first validation input week began, thereby avoiding
+overlap between the training labels and forecast origins in validation.
+For the final 2024 development and training cutoff, eligible target
+week-ending dates could not exceed 6 December 2024. This ensured
+compatibility with the locked historical dataset and the subsequent
+protected forecasting partitions.
+
+Data-dependent transformations were fitted on the corresponding training
+partition. In particular, rainfall anomaly reference means and
+preprocessing or scaling components were not estimated using the
+matching validation partition. Deterministic lag creation and calendar
+calculations used historical observations or calendar information
+known at the forecast origin.
+
+Record identifiers and target values were checked across all feature
+sets and model outputs to ensure that the performance comparisons
+used corresponding observations. The temporal splits were common to
+the three model families. Each candidate was ranked by pooled inner
+MAE and then RMSE, refitted on the outer training partition, and
+evaluated on the outer validation records.
+
+\begin{algorithm}[htbp]
+\caption{Temporal Validation and Model Selection}
+\label{alg:model_selection}
+
+\begin{algorithmic}[1]
+
+\Require Development data, feature sets and candidate models
+\Ensure Selected model and feature configuration
+
+\State Define four outer temporal validation folds
+\State Reserve the 2025 and partial 2026 targets for held-out testing
+
+\For{each model in LightGBM, Elastic Net and SARIMAX}
+    \For{each feature set in A, B, C and D}
+        \For{each outer validation fold}
+            \State Construct inner temporal validation splits
+            \State Fit preprocessing using inner training data
+            \State Evaluate hyperparameter candidates
+            \State Select the best hyperparameters
+            \State Refit preprocessing on outer training data
+            \State Train the model on outer training data
+            \State Generate outer validation predictions
+        \EndFor
+        \State Calculate pooled MAE, RMSE and bias
+    \EndFor
+    \State Select the best feature set for the model
+\EndFor
+
+\State Compare the selected model configurations
+\State Rank models using MAE and then RMSE
+
+\State \Return Selected model and feature configuration
+
+\end{algorithmic}
+\end{algorithm}
+
+After the outer validation comparison and final development-stage
+hyperparameter selection, the locked model was trained on the
+eligible historical data described in Section~\ref{sec:final_model_selection}.
+The 2025 and partial 2026 forecasting targets were excluded from these
+training and model selection stages.
+
+\subsubsection{Protected Held-Out Forecasting Evaluation}
+
+Separate feature-only files and protected target files were prepared
+for the 2025 and partial 2026 evaluation partitions. The feature-only
+files contained record identifiers, regional metadata, origin and target
+dates, and model inputs but did not include the protected case-count
+targets. The final fitted model and preprocessing artefacts were
+locked before these forecast records were evaluated.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Held-out forecasting partitions and horizon frequencies}
+    \label{tab:unseen_testing_periods}
+    \small
+    \begin{tabularx}{\textwidth}{X r r r}
+        \toprule
+        \textbf{Test partition} & \textbf{28 days} &
+        \textbf{30 days} & \textbf{Records} \\
+        \midrule
+        2025 & 1,326 & 26 & 1,352 \\
+        2026 (partial) & 468 & 78 & 546 \\
+        \midrule
+        Total & 1,794 & 104 & 1,898 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The saved 2025 partition contained target weeks beginning
+4 January to 29 December 2025, including the reporting week that ended
+on 4 January 2026. The partial 2026 partition contained target weeks
+beginning 5 January to 25 May 2026, with the last week ending on
+31 May 2026. The partition labels therefore follow the prepared test
+files, not a regrouping of the data based on the target week-ending
+calendar year.
+
+The final evaluation proceeded in the following order:
+
+\begin{enumerate}
+    \item Load and verify the locked final model, fitted transformers,
+    ordered feature manifest, and feature-only test files.
+    \item Generate LightGBM and baseline predictions for all 1,898
+    corresponding records without accessing the target counts.
+    \item Preserve the prediction outputs and apply the locked
+    2019--2023 regional monthly thresholds to obtain forecast indicators.
+    \item Preserve and verify the forecast and risk indicator artefacts
+    before opening the protected target files.
+    \item Match the actual target counts to the forecasts by record
+    identifier and verify the dates and regional coverage.
+    \item Evaluate the numerical predictions and risk indicators using
+    the predefined metrics, with no further adjustment of the model
+    or thresholds based on the held-out outcomes.
+\end{enumerate}
+
+The final protected evaluation was conducted for the selected LightGBM
+configuration and the two baselines, rather than retraining all three
+model families on the test period. Past observed values from the test
+period were allowed as input once available at their respective forecast
+origins. This is consistent with the intended sequential forecasting
+procedure and is different from using future target counts for model
+fitting.
+
+\subsubsection{Statistical Uncertainty and Paired Block Bootstrap}
+
+Because consecutive reporting weeks and RDHS observations may be
+dependent, independent record-level resampling could underestimate
+uncertainty. A paired moving-block bootstrap was therefore applied
+to the matched forecasting predictions. All 26 RDHS observations
+belonging to a sampled reporting week were retained together.
+
+During development, resampling was stratified by outer validation
+fold; during held-out evaluation, it was stratified by the saved
+test-year partition. Contiguous reporting-week blocks were sampled
+with replacement, and each partition was truncated to its original
+number of weeks. The model and baseline predictions were sampled
+together, preserving their correspondence with actual observations.
+
+The procedure used 2,000 bootstrap repetitions, a fixed random seed
+of 42, and 95\% percentile confidence intervals. Four-week blocks
+were the primary setting in the development comparison, with
+eight- and twelve-week blocks examined for sensitivity. The final
+held-out comparison reported the same three block lengths. No model
+was retrained during bootstrapping.
+
+For an error metric $E$, the development comparison used
+model-minus-baseline differences, so a negative difference indicated
+a lower model error. The final held-out bootstrap stored
+baseline-minus-LightGBM differences, so a positive value indicated
+improvement. The direction of the reported difference was retained
+when interpreting the respective intervals. The 2.5th and 97.5th
+percentiles of the paired differences formed the confidence interval.
+An interval spanning zero did not establish a statistically reliable
+difference between the corresponding forecasting errors.
+
+\begin{algorithm}[htbp]
+\caption{Paired Moving-Block Bootstrap Analysis}
+\label{alg:block_bootstrap}
+
+\begin{algorithmic}[1]
+
+\Require Observed cases, paired model and baseline
+predictions, reporting weeks and temporal partitions
+
+\Ensure Performance differences and 95\% confidence
+intervals
+
+\State Set the number of bootstrap repetitions $B=2000$
+\State Define block lengths $L=\{4,8,12\}$
+\State Align predictions by RDHS area and reporting week
+\State Group observations by validation fold or test year
+
+\For{each block length $l \in L$}
+    \For{$b=1$ to $B$}
+        \For{each temporal partition}
+            \State Construct contiguous blocks of $l$ reporting weeks
+            \State Sample blocks with replacement
+            \State Retain all RDHS records within sampled weeks
+            \State Truncate to the original number of weeks
+        \EndFor
+
+        \State Combine the resampled temporal partitions
+        \State Calculate model and baseline MAE and RMSE
+        \State Store paired performance differences
+
+    \EndFor
+
+    \State Calculate the 2.5th and 97.5th percentiles
+    \State Report the corresponding 95\% confidence intervals
+\EndFor
+
+\State \Return Performance differences and confidence intervals
+
+\end{algorithmic}
+\end{algorithm}
+
+The bootstrap quantified uncertainty in observed forecast comparisons;
+it did not provide a prediction interval for the case count generated
+by the dashboard.
+
+\subsubsection{Data and Feature Pipeline Verification}
+
+The reproducible preprocessing pipeline was checked against the
+reference datasets and the established temporal split definitions.
+Verification included checks of record identities, forecast horizons,
+training target availability, fitted feature components, category
+mapping, feature ordering, and consistency of target values.
+The pipeline reproduction reported verification passes for the
+four outer and twelve inner temporal validation folds. The outer
+reference feature sets were separately compared with the regenerated
+datasets.
+
+The final model preparation also checked the historical cutoff,
+training eligibility, absence of missing feature values, and
+consistency with the reference feature values. File hashes, feature
+manifests, and saved verification reports allowed the prepared
+datasets and fitted artefacts to be traced to the completed training
+procedure.
+
+\subsubsection{Dashboard Integration and Functional Testing}
+
+The dashboard was verified using the original locked final model
+artefacts. The integration verification compared regenerated dashboard
+features and predictions against 11,518 reconstructable training
+reference records. The first eight eligible origin weeks could not be
+reconstructed from the eligible training dataset alone because the
+required earlier weather history was unavailable within that file.
+For the reconstructable records, the maximum absolute difference in
+the 61 input features and the corresponding model predictions was
+zero.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recorded dashboard integration verification}
+    \label{tab:dashboard_verification}
+    \small
+    \begin{tabularx}{\textwidth}{X l}
+        \toprule
+        \textbf{Verification check} & \textbf{Recorded result} \\
+        \midrule
+        Locked model artefact integrity & Pass \\
+        Reconstructable reference records & 11,518 \\
+        Number of input predictors & 61 \\
+        Maximum absolute feature difference & 0.0 \\
+        Maximum absolute prediction difference & 0.0 \\
+        Reference reporting date alignment & Pass \\
+        Weekly history append equivalence & Pass \\
+        2025--2026 calendar transition & Pass \\
+        Invalid input rejection & Pass \\
+        Regional forecast output rows & 26 \\
+        Model and threshold refitting & Not performed \\
+        Streamlit historical replay interaction & Pass \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Functional checks examined incomplete regional coverage, missing or
+invalid inputs, date inconsistencies, interrupted reporting sequences,
+and weekly history updates. The historical replay workflow tested
+the Streamlit forecast interaction with completed historical
+observations. The historical evaluation interface was also supported
+by tests of the saved research data, metric calculations, filters,
+and artefact validation.
+
+These checks verified implementation consistency and functionality
+rather than independent prospective forecast accuracy. Uploaded future
+observations and their outcomes were not available for prospective
+validation, and no formal field deployment or public health user
+acceptance evaluation was conducted. The retrospective forecasting
+results and functional system verification were therefore interpreted
+as different forms of evidence.
+
+% ============================================================================
+% 3.7 CHAPTER SUMMARY
+% ============================================================================
 \section{Chapter Summary}
 \label{sec:methodology_summary}
 
-This chapter presented the research methodology 
-for developing a four-week-ahead dengue forecasting 
-framework across 26 RDHS areas in Sri Lanka.
+This chapter described the design and implementation of the RDHS-level
+dengue outbreak early warning system. Historical dengue observations and
+NASA-derived meteorological measurements were integrated into a validated
+weekly regional dataset. Exploratory analysis examined regional,
+seasonal, and lagged relationships, and four predefined feature sets
+were evaluated using LightGBM, Elastic Net, and SARIMAX under nested
+chronological validation.
 
-The methodology includes epidemiological and 
-meteorological data collection, data validation, 
-preprocessing, exploratory data analysis, and 
-feature engineering. Four predefined feature 
-sets were established to evaluate the predictive 
-contribution of historical dengue observations, 
-geographical information, seasonal patterns, 
-meteorological lags, and rainfall anomalies.
+The selected LightGBM Set C configuration was trained using eligible
+historical observations and evaluated on protected 2025 and partial 2026
+forecasting targets. Fixed 2019--2023 RDHS-specific monthly thresholds
+were used to generate regional outbreak-risk indicators. The fitted
+model and preprocessing artefacts were integrated into a Streamlit
+dashboard that generated four-reporting-week-ahead forecasts without
+retraining. The evaluation strategy included forecast metrics,
+baseline comparisons, paired block bootstrap analysis, alert evaluation,
+and pipeline and dashboard verification. The next chapter presents
+the experimental findings and discusses their implications and limitations.
 
-LightGBM, Elastic Net Regression, and SARIMAX 
-are evaluated using an expanding-window 
-walk-forward validation framework with independent 
-hyperparameter optimisation. Forecasting 
-performance is assessed using MAE, RMSE, 
-forecast bias, baseline comparisons, and 
-statistical uncertainty estimation.
-
-The methodology maintains temporal data integrity 
-through training-only preprocessing and the 
-protection of the 2025 and 2026 unseen testing 
-periods from model development and selection.
-
-MLflow supports experiment tracking and reproducibility.
-The selected LightGBM model is integrated with its
-preprocessing components into a deployed Streamlit
-dashboard that supports dengue forecast generation,
-historical evaluation, and regional threshold-based
-alerts.
-
-Continuous model monitoring and automated retraining
-are identified as future operational extensions.
-
-The following chapter presents and discusses 
-the experimental results obtained through 
-the adopted research methodology.
+%% ============================================================================
+%% END OF CHAPTER 3
+%% ============================================================================
