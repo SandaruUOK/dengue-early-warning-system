@@ -27,6 +27,29 @@ The dashboard supports:
 The application is a research prototype and is not an
 official public health warning service.
 
+## Meteorological Data Collection
+
+A separate Python and Streamlit application was developed
+to retrieve and prepare meteorological observations from
+the NASA POWER API across all 26 RDHS areas in Sri Lanka.
+
+[Weather Data Collection Repository](https://github.com/SandaruUOK/nasa-weather)
+
+The repository supports:
+
+- Daily temperature and relative humidity data retrieval.
+- GPM IMERG rainfall data retrieval.
+- Epidemiological weekly data aggregation.
+- Missing observation and incomplete week validation.
+- Excel and CSV data exports.
+- Replacement of historical rainfall values using IMERG.
+
+The resulting weather observations are integrated with
+weekly dengue case records before feature engineering
+and model training.
+
+[Reviewed source code snapshot](https://github.com/SandaruUOK/nasa-weather/tree/d2cbf57756e22ecca44e650febe825ed69c81fb8)
+
 ## Research Methodology
 
 - Historical data: 2016 to May 2026.

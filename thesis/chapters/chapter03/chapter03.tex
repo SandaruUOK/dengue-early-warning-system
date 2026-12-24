@@ -386,6 +386,71 @@ calculate total rainfall in millimetres (mm)
 for each reporting period. The original rainfall 
 aggregation method was retained.
 
+\subsubsection{Custom Meteorological Data Collection Application}
+\label{sec:weather_collection_application}
+
+A custom meteorological data collection application was 
+developed using Python and Streamlit to support systematic 
+weather data acquisition across the 26 RDHS areas in 
+Sri Lanka.
+
+The application retrieves daily temperature (T2M), 
+relative humidity (RH2M), and GPM IMERG precipitation 
+(IMERG\_PRECTOT) through the NASA POWER API 
+\cite{nasapower_meteorology,nasa_imerg}. Users can specify 
+a date range and select individual RDHS areas or retrieve 
+observations for all available areas. Predefined 
+geographical coordinates are used to request location-specific 
+meteorological data.
+
+The main functionalities of the application include:
+
+\begin{itemize}
+    \item Automated retrieval of daily meteorological 
+    observations through the NASA POWER API.
+
+    \item Aggregation of daily observations into weekly 
+    mean temperature, mean relative humidity, and 
+    total rainfall.
+
+    \item Alignment of meteorological observations 
+    with the epidemiological reporting calendar.
+
+    \item Validation of duplicate dates, missing 
+    observations, and incomplete reporting weeks.
+
+    \item Export of daily and weekly weather data 
+    in Excel format and weekly weather data in CSV format.
+\end{itemize}
+
+The exported meteorological observations are subsequently 
+integrated with reported dengue case records using RDHS 
+identifiers and corresponding reporting-week dates.
+
+The application supports reproducible data acquisition 
+and reduces manual data collection. It operates as a 
+separate supporting tool within the research workflow, 
+rather than as a component of the deployed dengue 
+forecasting dashboard.
+
+The source code of the meteorological data collection
+application and the IMERG rainfall processing pipeline
+is maintained in a separate GitHub repository, as
+documented in Appendix~\ref{app:code}.
+
+Figure~\ref{fig:weather_collection} illustrates the
+meteorological data collection application. The application
+successfully retrieved 14,144 complete weekly meteorological
+records across all 26 RDHS areas, covering 544 reporting
+weeks from 26 December 2015 to 31 May 2026.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/weather_collection.png}
+    \caption{Meteorological data collection application
+    showing weekly weather observations across 26 RDHS areas}
+    \label{fig:weather_collection}
+\end{figure}
 
 \subsection{Geographical Coverage}
 
