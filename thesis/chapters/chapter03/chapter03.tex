@@ -921,6 +921,8 @@ Lagged analysis was conducted to investigate
 delayed relationships between meteorological 
 conditions and dengue incidence.
 
+The consideration of delayed environmental influences follows previous methodological and epidemiological research on infectious disease time series \cite{imai2015,sarma2022}.
+
 A general lagged correlation is expressed as:
 
 \begin{equation}
@@ -957,6 +959,8 @@ Seasonal adjustment was considered to investigate
 whether observed climate--dengue relationships 
 remain after accounting for recurring seasonal 
 patterns.
+
+Accounting for seasonal patterns is an important consideration when interpreting environmental associations in infectious disease time series \cite{imai2015}.
 
 Unadjusted and seasonally adjusted correlations 
 provide complementary information about climatic 
@@ -1180,6 +1184,8 @@ target date is excluded from the predictor matrix.
 Lagged meteorological predictors represent 
 historical climatic conditions preceding 
 the target reporting week.
+
+Previous studies have identified delayed climatic associations with dengue incidence \cite{liyanage2016,withanage2018,sarma2022}. The specific lag configurations adopted in the present study are evaluated using the common temporal validation framework.
 
 For a target-relative lag $k$, rainfall, 
 temperature, and relative humidity predictors 
@@ -1779,6 +1785,8 @@ The training window expands progressively as
 additional historical observations become 
 available.
 
+Expanding-window model fitting has also been employed in international dengue forecasting research \cite{wu2025}. The present study adopts predefined chronological validation periods appropriate to its weekly forecasting task.
+
 For outer fold $i$, the training and validation 
 partitions satisfy:
 
@@ -2034,7 +2042,7 @@ boundaries, and evaluation requirements.
 
 LightGBM is a tree-based gradient boosting 
 algorithm capable of representing nonlinear 
-relationships and interactions between predictors.
+relationships and interactions between predictors \cite{ke2017lightgbm}.
 
 The model combines multiple decision trees 
 to generate predictions:
@@ -2204,7 +2212,7 @@ modelling by incorporating seasonal components
 and external predictors. Autoregressive 
 forecasting approaches have previously been 
 investigated for weekly dengue prediction 
-in Sri Lanka \cite{karasinghe2024}.
+in Sri Lanka \cite{karasinghe2024}, while seasonal time-series forecasting with climatic predictors has also been investigated internationally \cite{gharbi2011}.
 
 A general SARIMAX formulation is expressed as:
 
@@ -2611,6 +2619,8 @@ reporting weeks.
         y_{r,t}+y_{r,t-1}+y_{r,t-2}
     }{3}
 \end{equation}
+
+The use of simple historical forecasts as reference models is consistent with previous international dengue forecasting evaluations, which have included persistence and seasonal baselines \cite{wu2025}.
 
 Both baselines use only observations available 
 at the forecast origin and are evaluated 
@@ -3195,6 +3205,8 @@ RDHS area, year, and reporting week.
 The early warning mechanism uses historical
 thresholds calculated separately for each RDHS area
 and calendar month.
+
+The WHO technical handbook discusses historical dengue thresholds based on the mean and standard deviation of previous case observations, while recognising that outbreak definitions require adaptation to local epidemiological conditions \cite{who2016denguehandbook}. Chen and Moraga~\cite{chen2026} similarly investigated historical thresholds based on the mean plus two standard deviations for individual epidemiological weeks. Their approach incorporated predictive intervals, whereas the present study adapts the general threshold principle using RDHS-specific monthly reference distributions and forecasted point estimates.
 
 Historical weekly dengue observations from 2019
 to 2023 are used as the reference period. Each

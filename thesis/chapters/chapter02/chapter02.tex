@@ -104,6 +104,8 @@ notifications, with Colombo and Gampaha recording
 particularly high notification rates during the period 
 examined.
 
+Sun et al.~\cite{sun2017} investigated spatial and temporal dengue clusters in Sri Lanka and examined their relationships with climatic conditions. Edirisinghe~\cite{edirisinghe2017gis} also applied geographical information systems to investigate spatial vulnerability to dengue within Matara District. These studies highlight the relevance of regional characteristics in dengue analysis.
+
 Such geographical and seasonal heterogeneity highlights 
 the importance of considering regional differences when 
 developing dengue forecasting models. A nationwide 
@@ -191,6 +193,8 @@ Similarly, Withanage et al.~\cite{withanage2018} identified
 a significant association between rainfall and dengue 
 incidence at a two-month lag in Gampaha District.
 
+Edirisinghe~\cite{edirisinghe2017rainfall} examined relationships between rainfall patterns and dengue incidence across six districts in Sri Lanka. This investigation further supports the consideration of rainfall within regional dengue forecasting research.
+
 These findings support the inclusion of historical 
 rainfall observations as candidate predictors in dengue 
 forecasting models. However, rainfall thresholds and 
@@ -270,6 +274,8 @@ meteorological variables at different monthly lag
 periods. These findings highlight the importance of 
 considering historical weather observations rather than 
 relying exclusively on contemporaneous measurements.
+
+Imai and Hashizume~\cite{imai2015} reviewed time-series regression methodologies for examining environmental influences on infectious diseases, highlighting methodological considerations associated with seasonality and temporal dependence. Sarma et al.~\cite{sarma2022} investigated non-linear and delayed associations between environmental variables and dengue incidence in Central India. Zhang et al.~\cite{zhang2026} further examined climate influences on dengue dynamics at different temporal scales in Singapore. These studies support the systematic examination of climatic relationships across alternative lag periods.
 
 However, a statistically significant lagged relationship 
 does not necessarily guarantee improved forecasting 
@@ -640,6 +646,8 @@ developed forecasting models incorporating historical
 dengue incidence and meteorological variables for
 Gampaha District.
 
+Gharbi et al.~\cite{gharbi2011} investigated statistical time-series forecasting models incorporating climatic variables in Guadeloupe. Their work provides international evidence for integrating meteorological information into seasonal dengue forecasting models.
+
 Statistical approaches provide a relatively structured
 and interpretable modelling framework. However, their
 performance depends on the selected model formulation
@@ -671,6 +679,8 @@ interpretable tree-based machine learning techniques
 for dengue outbreak prediction and early warning
 in Bangladesh.
 
+Al Bannoud et al.~\cite{albannoud2026} investigated machine learning approaches incorporating virtual data augmentation and urban incident predictors for dengue forecasting in Brazil. Saeed et al.~\cite{saeed2024} compared several machine learning algorithms for predicting dengue cases and deaths using historical observations from the Philippines. These studies illustrate the diversity of predictor configurations and modelling approaches adopted internationally.
+
 These studies demonstrate the relevance of machine
 learning approaches to dengue forecasting and outbreak
 prediction. However, differences in geographical
@@ -699,6 +709,8 @@ data.
 Such models can incorporate historical dengue
 incidence and environmental observations to learn
 relationships across multiple time periods.
+
+Chen and Moraga~\cite{chen2026} investigated dengue forecasting and outbreak detection in Brazil using LSTM models that incorporated climatic conditions and human mobility information. This study demonstrates the application of sequential deep learning techniques to dengue early warning research.
 
 However, deep learning models may require additional
 computational resources, architectural optimisation,
@@ -819,6 +831,8 @@ model complexity while maintaining a relatively
 interpretable representation of predictive
 relationships.
 
+Wu et al.~\cite{wu2025} incorporated Elastic Net as a base learner within a stacked machine learning approach in an international dengue forecasting evaluation. Rahman~\cite{rahman2025elasticnet} applied Elastic Net regularisation within a hurdle negative binomial regression model to investigate climatic influences on dengue transmission in Bangladesh. Although these studies differ from the regression formulation adopted in the present research, they demonstrate the relevance of Elastic Net regularisation to dengue-related predictive modelling.
+
 However, its linear formulation may limit its
 ability to represent complex non-linear relationships
 unless suitable feature transformations are introduced.
@@ -832,7 +846,7 @@ and non-linear machine learning models.
 \subsection{Light Gradient Boosting Machine (LightGBM)}
 
 LightGBM is a tree-based gradient boosting framework
-designed for efficient predictive modelling.
+designed for efficient predictive modelling \cite{ke2017lightgbm}.
 
 Gradient boosting constructs an ensemble of decision
 trees sequentially, with successive trees contributing
@@ -1352,6 +1366,8 @@ investigated interpretable tree-based machine learning
 techniques for dengue outbreak prediction and early 
 warning in Bangladesh.
 
+Within Sri Lanka, Wickramathilaka et al.~\cite{wickramathilaka_dengue} proposed a technology-supported framework for epidemiological surveillance, dengue pattern recognition, and predictive analytics in a white paper. Rahulan et al.~\cite{rahulan2024} examined dengue outbreak control and prevention within Gampaha District. From a broader public health perspective, Feng et al.~\cite{feng2024} reviewed dengue prevention programmes in China through a One Health framework. These contributions emphasise the importance of connecting predictive information with surveillance and preventive activities.
+
 Forecast-based early warning information may support 
 public health authorities in planning vector-control 
 activities, allocating resources, and preparing for 
@@ -1422,6 +1438,8 @@ the spatial and temporal distribution of dengue
 outbreaks in Sri Lanka, while Wickramasinghe et 
 al.~\cite{wickramasinghe2026} reviewed geographical 
 patterns of dengue incidence within the country.
+
+Del-Aguila-Mejia et al.~\cite{delaguila2024} proposed a system dynamics framework for imported dengue outbreak surveillance and geographical risk mapping. Their research illustrates how epidemiological modelling and spatial information can be combined to support public health risk assessment.
 
 Geographical visualisation provides a mechanism 
 for communicating spatial differences in observed 
@@ -1611,6 +1629,8 @@ forecasting datasets. These include changes in
 circulating viral strains, population immunity, 
 human mobility, and public health interventions 
 \cite{tissera2020severe,prabodanie2020}.
+
+Dalvi et al.~\cite{dalvi2023} investigated sociodemographic and environmental factors associated with arboviral infections among adolescents in Brazil. Schaber et al.~\cite{schaber2021} examined how illness-related changes in human mobility influence mosquito contact and dengue transmission dynamics. These studies demonstrate that climatic observations alone do not represent all factors contributing to dengue transmission.
 
 Consequently, forecasting models based on historical 
 dengue incidence and climatic observations may not 
@@ -2094,6 +2114,8 @@ Prabodanie et al.~\cite{prabodanie2020,
 prabodanie2020coherence} identified considerable
 geographical and temporal differences in dengue
 dynamics across Sri Lanka.
+
+Although Faruk et al.~\cite{faruk2022} examined monthly dengue incidence across 26 Sri Lankan regions, the present research addresses a different forecasting task by systematically evaluating four-reporting-week-ahead predictions at the RDHS level under a common temporal validation framework.
 
 These differences highlight the need for forecasting
 frameworks that consider regional heterogeneity
