@@ -226,6 +226,15 @@ Further prospective evaluation and operational validation
 are required before adoption within official public health
 decision-making processes.
 
+## Research Publications
+
+Academic contributions associated with this research
+project are documented in the
+[Research Publications](publications/README.md) section.
+
+The associated IAMST 2027 conference short paper is
+currently awaiting publication.
+
 ## Institution
 
 Software Engineering Teaching Unit  
