@@ -23,27 +23,57 @@
 % ⚠️ REPLACE THIS SAMPLE TEXT WITH YOUR OWN ABSTRACT
 
 % Background (why is this important?)
-Dengue outbreak forecasting is important because timely
-warnings can support preventive public health interventions.
-Understanding regional dengue patterns and delayed
-climate--dengue relationships is crucial for developing
-effective early warning systems.
+Dengue forecasting is important because retrospective
+surveillance limits the time available for preventive
+interventions. Understanding regional dengue patterns
+and delayed climatic associations is essential for
+developing effective early warning systems.
 
 % Problem (what problem are you solving?)
-However, current approaches face challenges including [challenge 1], [challenge 2], and [challenge 3]. This research addresses the problem of [specific problem statement].
+However, current approaches face challenges including limited
+geographical coverage, monthly data aggregation,
+uneven meteorological data availability, limited
+systematic climate-lag analysis, and limited integration
+with decision-support tools. This research addresses
+these challenges by providing four-reporting-week-ahead
+dengue forecasts and regional outbreak-risk alerts
+across all 26 Regional Director of Health Services
+(RDHS) areas in Sri Lanka.
 
 % Methodology (how did you approach it?)
-This study employs [methodology type, e.g., experimental/analytical/simulation-based] approach to investigate [what you investigated]. The research implements [tool/technique/method] using [technology/platform] and evaluates performance through [evaluation method].
+This study employed a quantitative experimental approach
+using 14,144 weekly regional observations from 2016 to May 2026,
+combining reported dengue cases with NASA GPM IMERG
+rainfall and NASA POWER temperature and relative humidity.
+LightGBM, Elastic Net Regression, and SARIMAX were evaluated
+across four predefined feature sets using nested temporal
+validation from 2021 to 2024, followed by unseen testing
+for 2025 and partial 2026.
 
 % Results (what did you find?)
-Experimental results demonstrate that [key finding 1]. Furthermore, [key finding 2]. The proposed approach achieves [quantitative result, e.g., X\% improvement] compared to [baseline/existing methods].
+LightGBM with Feature Set C achieved the lowest validation
+mean absolute error of 17.2564, while Elastic Net achieved
+the lowest root mean squared error of 37.3461. The final
+LightGBM model achieved a mean absolute error of 15.5277
+and a root mean squared error of 31.1343 on 1,898 unseen
+records. Threshold-based alerts achieved 48.88\% precision
+and 58.74\% recall. Observed mean absolute errors were
+1.49\% and 3.21\% lower than the Persistence and Recent
+Three-Week Mean baselines, respectively.
 
 % Conclusion (what does it mean?)
-These findings suggest that [implication of results]. The contributions of this research provide [benefit to the field/practitioners].
+These findings suggest that regional dengue forecasting
+and outbreak-risk assessment are feasible in Sri Lanka.
+This research provides Python-based meteorological data
+acquisition and reproducible forecasting pipelines.
+The forecasting pipeline integrates data validation,
+preprocessing, feature engineering, the trained LightGBM
+model, and regional alert generation within an interactive
+dashboard to support public health decision-making.
 
 \vspace{0.5cm}
 
-\textbf{Keywords:} Keyword One, Keyword Two, Keyword Three, Keyword Four, Keyword Five
+\textbf{Keywords:} Dengue Forecasting, Early Warning System, LightGBM, Elastic Net Regression, SARIMAX
 
 % TIP: Choose keywords that someone might search for to find your research
 
