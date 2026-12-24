@@ -1,0 +1,402 @@
+\chapter{Conclusion and Future Work}
+\label{chap:conclusion}
+
+\section{Introduction}
+
+This chapter presents the overall conclusions of the
+research conducted to develop a four-week-ahead dengue
+forecasting and early warning approach for Sri Lanka.
+
+The study investigated the effectiveness of historical
+dengue observations, meteorological variables, seasonal
+patterns and regional characteristics using three
+forecasting models: LightGBM, Elastic Net and SARIMAX.
+
+The conclusions are drawn from the comparative model
+evaluation, baseline comparisons and unseen data
+testing results presented in Chapter 4.
+
+This chapter summarizes the key research findings,
+evaluates the achievement of the research objectives,
+identifies the main contributions and limitations,
+and provides recommendations for future improvements
+to the proposed dengue early warning system.
+
+\section{Summary of Research Findings}
+
+This research investigated the effectiveness of
+statistical and machine learning models for forecasting
+dengue cases four reporting weeks ahead across
+26 RDHS areas in Sri Lanka.
+
+The major findings of the study are summarized below.
+
+\begin{itemize}
+
+    \item Dengue cases showed considerable temporal,
+    seasonal and geographical variation, highlighting
+    the importance of regional and seasonal information
+    in forecasting.
+
+    \item Feature Set C, containing 61 input features,
+    achieved the best validation performance for
+    LightGBM and Elastic Net, while the core Feature
+    Set A performed best for SARIMAX.
+
+    \item LightGBM achieved the lowest pooled
+    validation MAE of 17.2564 among the three
+    forecasting models and was selected for final
+    training.
+
+    \item The final LightGBM model achieved an MAE
+    of 15.5277 and an RMSE of 31.1343 when evaluated
+    on 1,898 unseen observations from the 2025 and
+    partial 2026 reporting years.
+
+    \item Although LightGBM achieved lower observed
+    forecasting errors than the Persistence and
+    Recent Three-Week Mean baselines, statistically
+    significant improvements could not be established.
+
+    \item The threshold-based outbreak alert mechanism
+    achieved a recall of 58.74\% and a precision
+    of 48.88\%. Its relatively high number of false
+    alerts indicates the need for further refinement.
+
+    \item The selected LightGBM model was successfully
+integrated into an interactive Streamlit dashboard
+that supports four-reporting-week-ahead dengue
+forecasting, regional threshold-based alerts, and
+historical model evaluation across all 26 RDHS areas.
+
+\end{itemize}
+
+Overall, the findings demonstrate the feasibility of
+developing a regional dengue forecasting framework
+using historical epidemiological and meteorological
+data. However, the additional predictive value of
+complex forecasting models over simple historical
+baselines remains limited under the evaluated
+conditions.
+
+\section{Achievement of Research Objectives}
+
+The achievement of the research objectives defined
+in Chapter 1 is discussed below.
+
+\begin{enumerate}
+
+    \item \textbf{Data Integration:}
+    A unified weekly dataset containing 14,144 records
+    was constructed by integrating historical dengue
+    cases with rainfall, temperature and relative
+    humidity data across all 26 RDHS areas.
+
+    \item \textbf{Regional and Climatic Analysis:}
+    Exploratory data analysis was conducted to identify
+    geographical differences, seasonal patterns and
+    delayed associations between meteorological
+    variables and dengue cases.
+
+    \item \textbf{Systematic Feature Set Evaluation:}
+    Four predefined feature sets were constructed
+    and systematically evaluated using a common
+    temporal validation framework.
+
+    \item \textbf{Comparative Model Development:}
+    LightGBM, Elastic Net and SARIMAX were developed,
+    tuned and evaluated across the four feature sets,
+    resulting in 12 model--feature set combinations.
+
+    \item \textbf{Forecasting Performance Evaluation:}
+    The forecasting models were compared using MAE,
+    RMSE, bias and baseline forecasting methods.
+    The selected LightGBM model was subsequently
+    evaluated using 1,898 unseen observations.
+
+    \item \textbf{Early Warning Generation:}
+    Four-reporting-week-ahead dengue forecasts and
+    regional threshold-based outbreak alerts were
+    successfully generated and evaluated. However,
+    the alert performance requires further improvement
+    before operational application.
+
+   \item \textbf{Decision-Support System Development:}
+An interactive Streamlit dashboard was developed
+and integrated with the final trained LightGBM model
+and its associated preprocessing components.
+The application supports four-reporting-week-ahead
+dengue forecasts, regional threshold-based alerts,
+historical trends, and model evaluation results.
+
+The dashboard was deployed using Streamlit Community
+Cloud, achieving the intended research prototype
+development objective. Further prospective and
+operational validation is required before its adoption
+within official public health workflows.
+
+\end{enumerate}
+
+Overall, the primary forecasting objective was
+achieved through the development and evaluation of
+a four-reporting-week-ahead dengue forecasting model
+covering all 26 RDHS areas in Sri Lanka.
+
+However, further refinement and operational validation
+are required before the proposed system can be
+considered a reliable public health early warning tool.  
+
+\section{Research Contributions}
+
+The main contributions of this research are as follows.
+
+\begin{itemize}
+
+    \item \textbf{Integrated Regional Dataset:}
+    A structured weekly dataset combining dengue
+    case records and meteorological observations
+    was established for all 26 RDHS areas in Sri Lanka.
+
+    \item \textbf{Reusable Data Processing Pipeline:}
+    A reproducible data preprocessing and feature
+    engineering pipeline was developed to support
+    consistent dataset preparation, temporal splitting
+    and leakage prevention.
+
+    \item \textbf{Systematic Feature Set Evaluation:}
+    Four predefined feature configurations were
+    evaluated to investigate the predictive value
+    of historical dengue observations, seasonal
+    indicators and delayed meteorological variables.
+
+    \item \textbf{Comparative Forecasting Framework:}
+    A common temporal evaluation framework was
+    established to compare LightGBM, Elastic Net
+    and SARIMAX under consistent forecasting
+    conditions.
+
+    \item \textbf{Empirical Evidence on Forecasting Performance:}
+    The study demonstrated the importance of comparing
+    complex forecasting models against simple baselines
+    and assessing the statistical uncertainty of
+    observed performance differences.
+
+    \item \textbf{Regional Early Warning Mechanism:}
+    An RDHS-specific monthly threshold approach was
+    implemented to convert predicted dengue case
+    counts into potential outbreak alerts four
+    reporting weeks ahead.
+
+    \item \textbf{Interactive Decision-Support Prototype:}
+A web-based dashboard was developed and deployed
+using Streamlit, integrating the selected forecasting
+model, preprocessing pipeline, and regional alert
+mechanism. The application provides an accessible
+interface for demonstrating forecast generation
+and exploring historical evaluation results.
+
+\item \textbf{Research Reproducibility Resources:}
+The source code, supporting research artifacts,
+model outputs, and implementation documentation
+are maintained in a public GitHub repository
+to support academic review and future research.
+
+\end{itemize}
+
+Together, these contributions provide a foundation
+for further research into regional dengue forecasting
+and data-driven public health decision-support
+systems in Sri Lanka. 
+
+\section{Research Limitations}
+
+Despite the findings of this study, several limitations
+should be considered when interpreting the results.
+
+\begin{itemize}
+
+    \item \textbf{Limited Explanatory Variables:}
+    The study primarily considered historical dengue
+    cases, rainfall, temperature, humidity, seasonal
+    information and regional characteristics.
+    Other potentially relevant factors, such as
+    population density, human mobility, mosquito
+    abundance and vector control activities, were
+    not included.
+
+    \item \textbf{Spatial Resolution of Meteorological Data:}
+    Meteorological observations represented selected
+    geographical locations within each RDHS area.
+    Therefore, localized weather variations within
+    individual regions may not have been fully captured.
+
+    \item \textbf{Population Data Availability:}
+    Reliable population data were not available for
+    model development. Consequently, the study
+    predicted reported dengue case counts rather than
+    population-adjusted dengue incidence rates.
+
+    \item \textbf{Limited Improvement over Baselines:}
+    Although LightGBM achieved lower observed forecasting
+    errors than the simple baseline methods, statistically
+    significant improvements could not be established.
+
+    \item \textbf{Temporal and Regional Variation:}
+    Forecasting performance varied across reporting
+    periods and RDHS areas. The model did not consistently
+    outperform the baseline methods across all regions.
+
+    \item \textbf{Reporting Calendar Changes:}
+    The reporting calendar transition at the end of
+    2025 resulted in forecasting horizons of both
+    28 and 30 days. Although the target alignment
+    preserved four actual reporting weeks, this
+    variation complicated direct performance comparisons.
+
+    \item \textbf{Outbreak Alert Limitations:}
+    Outbreak alerts were evaluated using historical
+    threshold exceedances rather than officially
+    confirmed outbreak events. The relatively low
+    precision and moderate recall indicate that
+    further improvements are required.
+
+    \item \textbf{Limited Independent Evaluation Period:}
+    The unseen evaluation covered the 2025 reporting
+    year and the available portion of 2026.
+    Additional testing across future reporting periods
+    is required to assess long-term generalization.
+
+    \item \textbf{Operational Validation:}
+    The forecasting framework was evaluated using
+    historical observations. Its effectiveness under
+    real-time reporting delays, missing observations
+    and practical public health conditions has not
+    been independently established.
+
+\end{itemize}
+
+These limitations indicate that the deployed system
+should be considered a research-based decision-support
+prototype. Although the application is accessible
+online, further prospective testing, methodological
+improvements, and operational validation are required
+before its adoption within official public health
+decision-making processes.
+
+\section{Recommendations and Future Work}
+
+Based on the research findings and identified limitations,
+the following recommendations are proposed for future
+research and system improvements.
+
+\begin{itemize}
+
+    \item \textbf{Incorporation of Additional Predictors:}
+    Future studies could incorporate population density,
+    human mobility, mosquito abundance, land use and
+    vector control activities to investigate whether
+    these variables improve forecasting accuracy.
+
+    \item \textbf{Improved Spatial Representation:}
+    Higher-resolution meteorological data and multiple
+    observation locations within each RDHS area could
+    provide a more accurate representation of local
+    environmental conditions.
+
+    \item \textbf{Exploration of Alternative Forecasting Approaches:}
+    Future research could investigate ensemble models,
+    hybrid statistical and machine learning approaches,
+    and region-specific forecasting strategies.
+
+    \item \textbf{Improvement of Outbreak Alert Thresholds:}
+    Alternative threshold calculation methods and
+    alert classification approaches should be evaluated
+    using development data to improve the balance
+    between precision and recall.
+
+    \item \textbf{Prediction Uncertainty Estimation:}
+    Future models could provide prediction intervals
+    alongside estimated dengue case counts to communicate
+    forecasting uncertainty more effectively.
+
+    \item \textbf{Continuous Model Evaluation:}
+    Forecasting performance should be monitored using
+    newly available reporting data. Periodic model
+    retraining could also be investigated to address
+    changing dengue transmission patterns.
+
+    \item \textbf{Automated Data Integration:}
+    The preprocessing pipeline could be extended to
+    support automated weekly data collection, validation,
+    feature generation and forecast production.
+
+    \item \textbf{Operational Dashboard Enhancement:}
+The developed dashboard could be extended to support
+automated weekly data collection, scheduled forecast
+generation, geographical risk visualisations,
+prediction uncertainty intervals, and automated
+alert notifications.
+
+    \item \textbf{Public Health Validation:}
+    Collaboration with epidemiologists and relevant
+    public health authorities could support the
+    evaluation of alert thresholds and the practical
+    usefulness of the proposed forecasting system.
+
+\end{itemize}
+
+These improvements could strengthen the predictive
+reliability, practical usability and long-term
+applicability of the proposed dengue early warning
+system in Sri Lanka. 
+
+\section{Conclusion}
+
+This research developed and evaluated a data-driven
+approach for forecasting dengue cases four reporting
+weeks ahead across all 26 RDHS areas in Sri Lanka.
+
+Historical dengue observations and meteorological data
+were integrated into a common forecasting framework.
+Four predefined feature sets were systematically
+evaluated using LightGBM, Elastic Net and SARIMAX
+under a consistent temporal validation protocol.
+
+LightGBM with Feature Set C was selected as the
+final forecasting model based on its lowest pooled
+validation MAE. Independent testing using the 2025
+and partial 2026 reporting periods resulted in an
+MAE of 15.5277 and an RMSE of 31.1343.
+
+Although the selected model achieved lower observed
+forecasting errors than both simple baseline methods,
+statistically significant improvements could not be
+established. This finding emphasizes the importance
+of baseline comparisons when evaluating complex
+forecasting models.
+
+The regional threshold-based alert mechanism further
+demonstrated the feasibility of converting dengue
+case forecasts into potential outbreak warnings.
+However, its moderate recall and relatively low
+precision highlight the need for further refinement.
+
+The selected forecasting model and regional
+threshold-based alert mechanism were integrated into
+an interactive Streamlit dashboard. The deployed
+application demonstrates the practical implementation
+of four-reporting-week-ahead dengue forecasting across
+all 26 RDHS areas in Sri Lanka.
+
+Overall, this research establishes a reproducible
+foundation for regional dengue forecasting and
+data-driven public health decision support.
+The findings demonstrate the feasibility of the
+developed approach while highlighting the importance
+of baseline comparisons, temporal validation,
+and reliable alert generation.
+
+Further improvements in data availability,
+forecasting accuracy, alert precision, and operational
+validation are required before the system can be
+adopted as an official dengue early warning tool.

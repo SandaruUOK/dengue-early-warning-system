@@ -1,0 +1,2376 @@
+%% chapters/chapter02/chapter02.tex
+%% CHAPTER 2: LITERATURE REVIEW
+
+\chapterfigpath{chapter02}
+
+\chapter{Literature Review}
+\label{chap:literature_review}
+
+\section{Overview}
+\label{sec:literature_overview}
+
+This chapter critically reviews the existing literature relevant 
+to dengue incidence forecasting and outbreak early warning 
+systems, with particular emphasis on the Sri Lankan context. 
+The review examines dengue epidemiology, geographical and 
+seasonal variations, climatic influences, and delayed 
+relationships between meteorological variables and dengue 
+incidence. It also explores the use of historical epidemiological 
+and meteorological data, feature engineering, and feature 
+selection techniques in predictive modelling.
+
+Furthermore, the chapter examines statistical, machine learning, 
+and deep learning approaches to dengue forecasting, with 
+particular attention to SARIMAX, Elastic Net Regression, and 
+LightGBM. Existing forecasting horizons, temporal validation 
+strategies, performance evaluation methods, outbreak-risk 
+assessment techniques, and decision-support systems are 
+critically discussed. Through a comparative analysis of 
+previous studies, the chapter identifies research gaps and 
+establishes the theoretical and methodological foundation for 
+the proposed four-week-ahead RDHS-level dengue early warning 
+system in Sri Lanka.
+
+\section{Dengue Epidemiology in Sri Lanka}
+\label{sec:dengue_epidemiology}
+
+\subsection{Dengue Transmission and Disease Burden}
+
+Dengue is a mosquito-borne viral disease caused by the 
+dengue virus (DENV), which is primarily transmitted to 
+humans through infected \textit{Aedes aegypti} mosquitoes. 
+Other mosquito species, particularly \textit{Aedes albopictus}, 
+can also contribute to disease transmission. Dengue is 
+particularly prevalent in tropical and subtropical regions, 
+where environmental conditions support mosquito survival, 
+reproduction, and disease transmission \cite{who2025dengue}.
+
+Sri Lanka is a dengue-endemic country that experiences 
+recurrent outbreaks with considerable variations in disease 
+incidence over time. A systematic review conducted by 
+Fernando et al.~\cite{fernando2024}, covering 
+literature published between 2000 and 2020, identified a 
+substantial increase in the national dengue burden after 
+2009. Particularly high case counts were recorded in 2017 
+and 2019, reaching 186,101 and 105,049 reported cases, 
+respectively.
+
+Tissera et al.~\cite{tissera2020severe} investigated the 
+major dengue epidemic experienced in Sri Lanka in 2017, 
+during which 186,101 suspected cases and 440 dengue-related 
+deaths were reported. Their findings demonstrated a 
+substantial increase in dengue incidence across the country. 
+The study also identified changes in circulating viral 
+strains and epidemiological conditions as important 
+considerations when interpreting outbreak magnitude.
+
+These findings highlight the complex and dynamic nature 
+of dengue epidemiology in Sri Lanka. Although conventional 
+surveillance provides valuable information about disease 
+incidence, predictive forecasting can complement existing 
+surveillance mechanisms by supporting earlier identification 
+of potential increases in reported cases.
+
+
+\subsection{Geographical and Seasonal Variations}
+
+Dengue incidence in Sri Lanka exhibits considerable 
+geographical and temporal variation. Differences in 
+climatic conditions, population distribution, human 
+mobility, and environmental characteristics contribute 
+to heterogeneous disease transmission patterns across 
+regions.
+
+Prabodanie et al.~\cite{prabodanie2020} 
+analysed weekly dengue case data across Sri Lanka between 
+2007 and 2019 to investigate the spatial and temporal 
+patterns of dengue outbreaks. Their findings indicated 
+that regions within the southwestern wet zone commonly 
+experience two epidemic waves annually, whereas parts of 
+the northern and eastern dry zone generally experience 
+one major annual epidemic wave.
+
+The study further identified stronger synchronisation 
+of dengue outbreaks within the wet zone compared to 
+several northern and eastern districts. These differences 
+suggest that dengue outbreak patterns cannot be explained 
+solely by national monsoon cycles, as regional climatic 
+conditions, geographical proximity, and human mobility 
+may also influence disease transmission.
+
+Fernando et al.~\cite{fernando2024} similarly 
+identified considerable geographical variation in dengue 
+notifications, with Colombo and Gampaha recording 
+particularly high notification rates during the period 
+examined.
+
+Such geographical and seasonal heterogeneity highlights 
+the importance of considering regional differences when 
+developing dengue forecasting models. A nationwide 
+forecasting framework should therefore be evaluated across 
+different geographical areas rather than relying solely 
+on aggregated national-level predictions.
+
+
+\subsection{Dengue Surveillance and Reporting}
+
+Dengue surveillance in Sri Lanka forms part of the 
+national communicable disease surveillance system. 
+The Epidemiology Unit of the Ministry of Health 
+publishes Weekly Epidemiological Reports (WERs), 
+which provide information on notifiable communicable 
+diseases across Regional Director of Health Services 
+(RDHS) areas.
+
+These reports provide geographical summaries of dengue 
+notifications, including the number of cases reported 
+during the corresponding reporting week and cumulative 
+case counts for the year \cite{epidemiologyunit2024wer}. 
+The availability of weekly RDHS-level observations 
+provides a valuable foundation for analysing historical 
+dengue trends and developing regional forecasting models.
+
+Nevertheless, surveillance-based data have inherent 
+limitations. Tissera et al.~\cite{tissera2020severe} 
+highlighted that dengue surveillance records may include 
+clinically suspected cases because laboratory diagnostic 
+facilities are not uniformly accessible. Consequently, 
+reported case counts should not be interpreted as a 
+complete representation of all dengue infections occurring 
+within the population.
+
+Furthermore, reporting completeness, delays, and 
+differences between report publication dates and the 
+corresponding surveillance periods should be considered 
+when constructing forecasting datasets.
+
+For predictive modelling, maintaining consistent 
+temporal and geographical alignment is therefore essential. 
+Historical case observations must be organised according 
+to their corresponding reporting periods, while ensuring 
+that only information available at the forecast origin 
+is used to generate future predictions.
+
+\section{Climatic Factors Influencing Dengue Incidence}
+\label{sec:climatic_factors}
+
+Climatic conditions play an important role in dengue 
+transmission by influencing mosquito development, survival, 
+breeding activity, and disease transmission. Rainfall, 
+temperature, and relative humidity are particularly relevant 
+environmental variables in dengue forecasting research. 
+However, their relationships with dengue incidence may 
+vary across geographical locations and time periods 
+\cite{liyanage2016,prabodanie2020coherence}.
+
+Understanding these relationships provides a foundation 
+for identifying relevant meteorological predictors and 
+developing climate-informed dengue forecasting models.
+
+
+\subsection{Rainfall}
+
+Rainfall influences the availability of mosquito breeding 
+habitats through the accumulation of water in natural 
+and artificial containers. However, the relationship 
+between rainfall and dengue incidence is not necessarily 
+linear, as its influence depends on rainfall intensity, 
+local environmental conditions, and the time required 
+for mosquito development and disease transmission.
+
+Liyanage et al.~\cite{liyanage2016} investigated weekly 
+meteorological observations and dengue notifications 
+across ten Medical Officer of Health (MOH) divisions 
+in Kalutara District between 2009 and 2013. The study 
+identified an increasing dengue risk associated with 
+weekly rainfall above 50 mm. The strongest association 
+was observed approximately six to ten weeks after 
+rainfall exceeding 300 mm per week.
+
+Similarly, Withanage et al.~\cite{withanage2018} identified 
+a significant association between rainfall and dengue 
+incidence at a two-month lag in Gampaha District.
+
+These findings support the inclusion of historical 
+rainfall observations as candidate predictors in dengue 
+forecasting models. However, rainfall thresholds and 
+lag periods identified in individual districts should 
+not be assumed to apply uniformly across Sri Lanka.
+
+
+\subsection{Temperature}
+
+Temperature influences biological processes associated 
+with dengue transmission, including mosquito development 
+and viral incubation. Consequently, temperature variations 
+may affect mosquito populations and the timing of 
+subsequent dengue infections.
+
+Liyanage et al.~\cite{liyanage2016} identified an 
+association between increasing temperature and elevated 
+dengue risk in Kalutara District, beginning approximately 
+four weeks after exposure.
+
+However, the influence of temperature may differ 
+between climatic regions. Prabodanie et 
+al.~\cite{prabodanie2020coherence} reported a negative 
+association between temperature and dengue incidence 
+in Batticaloa, whereas the corresponding relationship 
+in Colombo was not statistically significant.
+
+These contrasting findings suggest that temperature 
+should not be treated as a uniformly positive predictor 
+of dengue incidence. Its predictive contribution should 
+instead be evaluated while considering regional 
+differences and historical disease patterns.
+
+
+\subsection{Relative Humidity}
+
+Relative humidity represents another environmental 
+factor relevant to mosquito survival and dengue 
+transmission. Its relationship with dengue incidence 
+may also depend on interactions with temperature, 
+rainfall, and local environmental conditions.
+
+Withanage et al.~\cite{withanage2018} identified 
+significant correlations between minimum relative 
+humidity and dengue incidence at one-month and 
+two-month lags in Gampaha District.
+
+Furthermore, Prabodanie et 
+al.~\cite{prabodanie2020coherence} identified relative 
+humidity as a potentially informative predictor of 
+dengue incidence in both Colombo and Batticaloa.
+
+These findings provide a basis for considering relative 
+humidity alongside rainfall and temperature when 
+constructing candidate forecasting features. Nevertheless, 
+its individual predictive contribution should be 
+determined through empirical model evaluation.
+
+
+\subsection{Delayed Climatic Effects}
+
+The influence of climatic conditions on reported dengue 
+incidence may occur after a temporal delay rather than 
+immediately. This delay reflects several processes, 
+including mosquito development, viral incubation, human 
+infection, and subsequent disease notification.
+
+Liyanage et al.~\cite{liyanage2016} investigated climatic 
+associations over lag periods of up to twelve weeks. 
+Their findings demonstrated that rainfall and temperature 
+can exhibit different delayed relationships with dengue 
+incidence.
+
+Withanage et al.~\cite{withanage2018} also identified 
+significant associations between dengue incidence and 
+meteorological variables at different monthly lag 
+periods. These findings highlight the importance of 
+considering historical weather observations rather than 
+relying exclusively on contemporaneous measurements.
+
+However, a statistically significant lagged relationship 
+does not necessarily guarantee improved forecasting 
+accuracy. Prabodanie et al.~\cite{prabodanie2020coherence} 
+found that recent dengue incidence provided greater 
+explanatory value than historical meteorological 
+observations in their analysis of Colombo and Batticaloa.
+
+Therefore, lagged meteorological features should be 
+considered together with historical dengue case counts. 
+Alternative lag configurations should be evaluated 
+empirically to identify their predictive contribution 
+for the required forecasting horizon.
+
+
+\subsection{Regional Climatic Variations}
+
+Sri Lanka exhibits geographical differences in rainfall 
+distribution, seasonal conditions, and environmental 
+characteristics. These variations are important when 
+investigating regional dengue transmission patterns.
+
+Prabodanie et al.~\cite{prabodanie2020coherence} compared 
+dengue dynamics in Colombo and Batticaloa, representing 
+the wet and dry climatic zones, respectively. The study 
+identified a predominant six-month epidemic cycle in 
+Colombo and an annual epidemic cycle in Batticaloa. 
+Differences in the timing of dengue responses to 
+meteorological conditions were also observed.
+
+In a separate nationwide investigation, Prabodanie et 
+al.~\cite{prabodanie2020} analysed weekly dengue 
+observations across Sri Lanka between 2007 and 2019. 
+Their findings indicated that regional epidemic patterns 
+were influenced by a combination of climatic conditions, 
+human mobility, geographical proximity, and other 
+regional characteristics.
+
+Collectively, these findings demonstrate the importance 
+of considering geographical heterogeneity when 
+developing nationwide dengue forecasting approaches. 
+They also highlight the limitations of explaining 
+dengue incidence exclusively through meteorological 
+variables.
+
+The reviewed literature provides a foundation for 
+investigating rainfall, temperature, relative humidity, 
+historical dengue incidence, and geographical information 
+within the proposed four-week-ahead dengue forecasting 
+framework. The suitability of individual predictors 
+and lag configurations should subsequently be established 
+through systematic temporal validation.
+
+\section{Data Sources and Feature Engineering in Dengue Forecasting}
+\label{sec:data_feature_engineering}
+
+The effectiveness of dengue forecasting models depends 
+on the quality, relevance, and representation of the 
+input data. Historical dengue observations provide 
+information about previous disease activity, while 
+meteorological observations represent environmental 
+conditions associated with dengue transmission.
+
+Feature engineering transforms these observations into 
+predictors that represent temporal relationships, 
+geographical differences, seasonal patterns, and 
+historical disease activity. Previous dengue forecasting 
+studies provide a foundation for integrating 
+epidemiological and meteorological information within 
+predictive models \cite{withanage2018,uduwanage2025}.
+
+
+\subsection{Epidemiological and Meteorological Data}
+
+Historical dengue case records are an important data 
+source for understanding disease trends and developing 
+forecasting models. In Sri Lanka, the Epidemiology 
+Unit of the Ministry of Health publishes Weekly 
+Epidemiological Reports (WERs), which provide reported 
+dengue case counts across administrative health areas 
+\cite{epidemiologyunit2024wer}.
+
+These records support the construction of geographically 
+disaggregated epidemiological time series and provide 
+a basis for investigating historical dengue patterns.
+
+Previous studies in Sri Lanka have investigated the 
+relationships between dengue incidence and environmental 
+variables, including rainfall, temperature, and relative 
+humidity \cite{liyanage2016,withanage2018,
+prabodanie2020coherence}.
+
+The National Aeronautics and Space Administration's 
+Prediction Of Worldwide Energy Resources (NASA POWER) 
+platform provides access to meteorological variables, 
+including near-surface air temperature and relative 
+humidity \cite{nasapower_meteorology}.
+
+Rainfall estimates are available through the Integrated 
+Multi-satellitE Retrievals for Global Precipitation 
+Measurement (IMERG) product, which combines 
+precipitation information from multiple satellite 
+observations \cite{nasa_imerg}.
+
+When integrating epidemiological and meteorological 
+datasets, consistent temporal aggregation and 
+geographical alignment are essential. Daily temperature 
+and relative humidity observations can be aggregated 
+using weekly mean values, while daily rainfall 
+observations can be aggregated using weekly totals.
+
+The resulting meteorological observations must be 
+aligned with the corresponding epidemiological 
+reporting weeks to maintain temporal consistency.
+
+
+\subsection{Lagged Features and Historical Dengue Incidence}
+
+Lagged features represent observations from previous 
+time periods. They allow forecasting models to 
+incorporate historical information about dengue 
+incidence and environmental conditions.
+
+Liyanage et al.~\cite{liyanage2016} investigated delayed 
+relationships between meteorological conditions and 
+dengue incidence in Kalutara District. Their findings 
+demonstrated the importance of considering different 
+temporal delays when analysing climatic influences 
+on dengue transmission.
+
+Similarly, Withanage et al.~\cite{withanage2018} 
+incorporated historical dengue incidence and lagged 
+meteorological variables into forecasting models 
+developed for Gampaha District.
+
+Historical dengue observations are particularly 
+important because recent disease activity may contain 
+valuable information about ongoing transmission 
+patterns. Prabodanie et al.~\cite{prabodanie2020coherence}
+highlighted the importance of considering historical 
+disease dynamics alongside meteorological information.
+
+Meteorological variables can be represented through 
+multiple lag periods to capture delayed relationships 
+between weather conditions and reported dengue cases.
+
+However, selecting suitable lag periods requires 
+empirical evaluation because statistically significant 
+climatic relationships do not necessarily improve 
+forecasting performance.
+
+In a four-week-ahead forecasting framework, lagged 
+predictors must be aligned with the target reporting 
+week while ensuring that all input observations are 
+available at the forecast origin.
+
+The present study considers predefined configurations 
+of historical dengue observations and lagged 
+meteorological variables. Their predictive contribution 
+is evaluated through a consistent temporal validation 
+framework.
+
+
+\subsection{Geographical and Seasonal Features}
+
+Dengue incidence varies across geographical locations 
+due to differences in climatic conditions, environmental 
+characteristics, population distribution, and other 
+regional factors.
+
+Prabodanie et al.~\cite{prabodanie2020} investigated 
+spatiotemporal dengue outbreak patterns in Sri Lanka, 
+providing evidence of geographical differences in 
+disease dynamics.
+
+Wickramasinghe et al.~\cite{wickramasinghe2026} reviewed 
+spatial patterns of dengue in Sri Lanka, further 
+highlighting the importance of geographical information 
+when investigating dengue distribution.
+
+Geographical information can be represented through 
+administrative region identifiers and climatic-zone 
+classifications. One-Hot Encoding transforms these 
+categorical variables into binary numerical features 
+without imposing an artificial numerical ordering 
+among geographical categories.
+
+The present study retains One-Hot Encoding for both 
+RDHS areas and climatic zones to allow forecasting 
+models to distinguish between geographical and 
+climatic categories.
+
+Seasonal information is also important in dengue 
+forecasting. Prabodanie et al.~\cite{prabodanie2020coherence}
+identified differences in seasonal dengue dynamics 
+between the wet and dry climatic regions of Sri Lanka.
+
+Cyclical encoding represents recurring seasonal patterns
+without introducing artificial discontinuities between
+consecutive years.
+
+In the present study, seasonal features are derived from
+the day of the year of the target reporting week's start
+date. The detailed calculation is presented in
+Section~\ref{sec:feature_engineering}.
+
+The target reporting date is known at the forecast origin.
+Therefore, its seasonal information can be used without
+accessing future observed dengue case counts.
+
+These transformations provide a cyclical representation 
+of the time of year. Both geographical categorical 
+features and weekly cyclical features are retained 
+within the core feature configuration of the present 
+study.
+
+Meteorological observations can also be represented 
+relative to historical seasonal conditions. A rainfall 
+anomaly can be expressed as:
+
+\begin{equation}
+    A_{r,t} = R_{r,t} -
+    \overline{R}^{\,\mathrm{train}}_{r,m(t)}
+\end{equation}
+
+where $A_{r,t}$ represents the rainfall anomaly for 
+region $r$ during reporting week $t$, $R_{r,t}$ 
+represents the observed weekly rainfall total, and 
+$\overline{R}^{\,\mathrm{train}}_{r,m(t)}$ represents 
+the historical mean weekly rainfall for the 
+corresponding region and calendar month, estimated 
+using training observations only.
+
+The calendar month is determined from the ending 
+date of the corresponding reporting week.
+
+Rainfall anomalies provide a representation of 
+unusually wet or dry conditions relative to historical 
+seasonal patterns. Their predictive contribution can 
+be assessed by comparing feature configurations 
+containing raw rainfall observations with equivalent 
+configurations containing rainfall anomalies.
+
+
+\subsection{Systematic Feature Set Evaluation}
+
+The construction of multiple epidemiological, 
+meteorological, geographical, and seasonal predictors 
+can substantially increase the dimensionality of a 
+forecasting dataset.
+
+Although additional predictors may provide valuable 
+information, some features may contain redundant 
+or overlapping information. This is particularly 
+relevant when multiple lagged observations are 
+derived from the same meteorological variable.
+
+Regularisation provides one approach to managing 
+model complexity and correlated predictors. Zou 
+and Hastie~\cite{zou2005elasticnet} introduced Elastic 
+Net Regression, which combines the regularisation 
+properties of Lasso and Ridge Regression. This 
+approach supports coefficient shrinkage and feature 
+selection while addressing relationships among 
+correlated predictors.
+
+An alternative approach involves the systematic 
+evaluation of predefined feature configurations 
+under a common forecasting protocol. This allows 
+the predictive contribution of different groups 
+of features to be assessed using comparable 
+validation periods and performance metrics.
+
+The present study adopts four predefined feature 
+configurations:
+
+\begin{itemize}
+
+    \item \textbf{Set A -- Core Features (34):}
+    Historical dengue observations, weekly cyclical 
+    features, and one-hot encoded RDHS and climatic 
+    zone information.
+
+    \item \textbf{Set B -- Core and Selected Rainfall 
+    Lags (37):}
+    Core features combined with three rainfall 
+    predictors at target-relative lags of eight, 
+    nine, and ten reporting weeks.
+
+    \item \textbf{Set C -- Core and Broad Meteorological 
+    Lag Pool (61):}
+    Core features combined with 27 lagged rainfall, 
+    temperature, and relative humidity predictors 
+    covering target-relative lags of four to twelve 
+    reporting weeks.
+
+    \item \textbf{Set D -- Core and Rainfall Anomalies 
+    (37):}
+    Core features combined with three rainfall 
+    anomaly predictors at target-relative lags of 
+    eight, nine, and ten reporting weeks.
+
+\end{itemize}
+
+These configurations allow the predictive contribution 
+of selected rainfall lags, broader meteorological 
+information, and seasonally adjusted rainfall to be 
+evaluated relative to a common core feature set.
+
+Rather than relying on manual correlation-based 
+feature elimination, the suitability of each predefined 
+feature configuration is determined through automated 
+temporal evaluation.
+
+All data-dependent transformations must be fitted 
+using the corresponding training observations only. 
+Feature set evaluation and model selection must also 
+be conducted without accessing the independent 
+unseen testing periods.
+
+This approach provides a consistent and reproducible 
+foundation for comparing alternative feature 
+configurations across statistical and machine 
+learning forecasting models.
+
+\section{Dengue Forecasting Approaches}
+\label{sec:forecasting_approaches}
+
+Dengue forecasting has been investigated using various
+statistical, machine learning, and deep learning approaches.
+These approaches differ in their ability to represent
+temporal dependencies, seasonal patterns, non-linear
+relationships, and interactions between epidemiological
+and meteorological variables.
+
+Previous studies have applied different forecasting
+techniques depending on the available data, geographical
+coverage, and forecasting objectives
+\cite{withanage2018,karasinghe2024,uduwanage2025}.
+
+Therefore, the selection of a suitable forecasting model
+requires consideration of both predictive performance
+and the characteristics of the available data.
+
+
+\subsection{Statistical Time-Series Approaches}
+
+Statistical time-series models provide structured methods
+for analysing historical observations, temporal dependencies,
+trends, and recurring patterns.
+
+The Autoregressive Integrated Moving Average (ARIMA)
+model combines autoregressive components, differencing,
+and moving average components to represent the temporal
+structure of a time series. Seasonal extensions allow
+recurring patterns to be represented, while models
+with external predictors can incorporate additional
+environmental information.
+
+Karasinghe et al.~\cite{karasinghe2024} investigated
+a modified ARIMA modelling approach for forecasting
+weekly dengue incidence in Sri Lanka. This study
+provides evidence of the application of statistical
+time-series techniques within the Sri Lankan context.
+
+Similarly, Withanage et al.~\cite{withanage2018}
+developed forecasting models incorporating historical
+dengue incidence and meteorological variables for
+Gampaha District.
+
+Statistical approaches provide a relatively structured
+and interpretable modelling framework. However, their
+performance depends on the selected model formulation
+and its ability to represent the relationships present
+within the data.
+
+
+\subsection{Machine Learning Approaches}
+
+Machine learning approaches provide alternative methods
+for identifying predictive relationships from historical
+observations. These approaches include regularised
+regression, decision trees, random forests, and gradient
+boosting algorithms.
+
+Tree-based machine learning models are particularly
+relevant when relationships between dengue incidence
+and environmental variables are non-linear or involve
+interactions between multiple predictors.
+
+Uduwanage et al.~\cite{uduwanage2025} investigated
+different predictive modelling techniques for dengue
+forecasting in Sri Lanka. Their research provides
+a basis for comparing statistical and machine learning
+approaches within a common application domain.
+
+Rahman et al.~\cite{rahman2025dengue} investigated
+interpretable tree-based machine learning techniques
+for dengue outbreak prediction and early warning
+in Bangladesh.
+
+These studies demonstrate the relevance of machine
+learning approaches to dengue forecasting and outbreak
+prediction. However, differences in geographical
+coverage, input variables, forecasting horizons, and
+evaluation procedures limit direct comparisons between
+individual studies.
+
+Consequently, machine learning models should be
+evaluated using consistent datasets, appropriate
+feature configurations, and temporal validation
+procedures.
+
+
+\subsection{Deep Learning Approaches}
+
+Deep learning techniques provide another approach
+to epidemiological forecasting through their ability
+to learn complex representations from sequential
+and multivariate observations.
+
+Recurrent Neural Networks (RNNs), including Long
+Short-Term Memory (LSTM) networks, are designed
+to represent temporal dependencies within sequential
+data.
+
+Such models can incorporate historical dengue
+incidence and environmental observations to learn
+relationships across multiple time periods.
+
+However, deep learning models may require additional
+computational resources, architectural optimisation,
+and careful control of model complexity. Their
+predictive performance must therefore be evaluated
+empirically rather than assumed to be superior to
+simpler forecasting approaches.
+
+Although deep learning represents a relevant direction
+in dengue forecasting research, the present study
+focuses on statistical time-series modelling,
+regularised linear regression, and gradient boosting
+to compare three distinct modelling approaches
+within a consistent experimental framework.
+
+
+\subsection{Seasonal Autoregressive Integrated Moving Average
+with Exogenous Variables (SARIMAX)}
+
+SARIMAX extends seasonal ARIMA modelling by incorporating
+external explanatory variables alongside the temporal
+dependencies of the response variable.
+
+The model can represent autoregressive relationships,
+differencing, moving average components, and seasonal
+patterns while incorporating relevant external
+predictors.
+
+A SARIMAX model is commonly represented as:
+
+\begin{equation}
+    \mathrm{SARIMAX}(p,d,q)(P,D,Q)_s
+\end{equation}
+
+where $p$, $d$, and $q$ represent the non-seasonal
+autoregressive order, differencing order, and moving
+average order, respectively. Similarly, $P$, $D$,
+and $Q$ represent the corresponding seasonal
+components, while $s$ denotes the seasonal period.
+
+In dengue forecasting, external predictors may include
+rainfall, temperature, relative humidity, and other
+relevant environmental variables.
+
+Uduwanage et al. \cite{uduwanage2025} evaluated
+dengue forecasting models across nine districts
+in Sri Lanka and reported favourable performance
+for SARIMAX. However, the use of monthly
+meteorological data limits direct comparison
+with the weekly forecasting framework adopted
+in the present study.
+
+An important consideration when applying SARIMAX
+is the availability of external predictors during
+forecast generation. Future observed meteorological
+values must not be used when they are unavailable
+at the forecast origin.
+
+Appropriate temporal alignment of external predictors
+is therefore essential for maintaining a realistic
+forecasting framework.
+
+SARIMAX is included in the present study as a
+statistical forecasting approach capable of
+representing temporal dependencies, seasonal
+patterns, and external climatic influences.
+
+
+\subsection{Elastic Net Regression}
+
+Elastic Net Regression is a regularised linear
+regression technique introduced by Zou and
+Hastie~\cite{zou2005elasticnet}. It combines the
+$L_1$ regularisation penalty associated with Lasso
+Regression and the $L_2$ regularisation penalty
+associated with Ridge Regression.
+
+A common formulation of the Elastic Net objective
+function is expressed as:
+
+\begin{equation}
+\begin{split}
+    \min_{\beta_0,\boldsymbol{\beta}}\quad
+    &\frac{1}{2n}
+    \sum_{i=1}^{n}
+    (y_i-\beta_0-\mathbf{x}_i^\top
+    \boldsymbol{\beta})^2 \\
+    &+\alpha \left[
+    \rho \|\boldsymbol{\beta}\|_1
+    +\frac{1-\rho}{2}
+    \|\boldsymbol{\beta}\|_2^2
+    \right]
+\end{split}
+\end{equation}
+
+where $n$ represents the number of training
+observations, $\beta_0$ denotes the intercept,
+and $\boldsymbol{\beta}$ represents the regression
+coefficients. The parameter $\alpha$ controls
+the overall regularisation strength, while $\rho$
+determines the relative contribution of the
+$L_1$ and $L_2$ penalties.
+
+The $L_1$ penalty can reduce some regression
+coefficients to zero, thereby supporting feature
+selection. The $L_2$ penalty reduces coefficient
+magnitudes and can improve model stability when
+predictors are strongly correlated.
+
+These characteristics are particularly relevant
+to dengue forecasting datasets containing multiple
+lagged meteorological observations and historical
+dengue features, where predictors may contain
+overlapping information.
+
+Elastic Net provides a mechanism for controlling
+model complexity while maintaining a relatively
+interpretable representation of predictive
+relationships.
+
+However, its linear formulation may limit its
+ability to represent complex non-linear relationships
+unless suitable feature transformations are introduced.
+
+Elastic Net Regression is therefore included in
+the present study as a regularised linear forecasting
+approach for comparison with statistical time-series
+and non-linear machine learning models.
+
+
+\subsection{Light Gradient Boosting Machine (LightGBM)}
+
+LightGBM is a tree-based gradient boosting framework
+designed for efficient predictive modelling.
+
+Gradient boosting constructs an ensemble of decision
+trees sequentially, with successive trees contributing
+to the reduction of the selected prediction loss.
+
+Unlike conventional linear regression, tree-based
+boosting can represent non-linear relationships
+and interactions between multiple input variables.
+
+These characteristics are relevant to dengue
+forecasting because the relationships between
+dengue incidence and climatic conditions may
+vary across geographical locations and historical
+time periods.
+
+Rahman et al.~\cite{rahman2025dengue} investigated
+interpretable tree-based machine learning models,
+including LightGBM, for dengue prediction and
+early warning in Bangladesh.
+
+This study provides application-specific evidence
+for considering LightGBM in dengue-related
+predictive modelling. However, its suitability
+for four-week-ahead forecasting across Sri Lankan
+RDHS areas requires separate empirical evaluation.
+
+LightGBM can incorporate historical dengue case
+counts, lagged meteorological observations, and
+geographical predictors within a common regression
+framework.
+
+Nevertheless, the flexibility of gradient boosting
+models may increase the risk of overfitting when
+model complexity is not appropriately controlled.
+
+Hyperparameters such as the learning rate, number
+of trees, maximum tree depth, and number of leaves
+should therefore be selected through appropriate
+temporal validation procedures.
+
+LightGBM is included in the present study as a
+non-linear machine learning approach capable of
+representing complex predictive relationships
+between epidemiological, meteorological, and
+geographical variables.
+
+Overall, SARIMAX, Elastic Net Regression, and
+LightGBM represent three complementary modelling
+approaches: statistical time-series modelling,
+regularised linear regression, and non-linear
+ensemble learning.
+
+Their comparative evaluation under a consistent
+forecasting protocol provides a structured basis
+for identifying a suitable modelling approach
+for four-week-ahead dengue forecasting across
+the 26 RDHS areas in Sri Lanka.
+
+\section{Forecasting Evaluation Methodologies}
+\label{sec:forecasting_evaluation}
+
+The evaluation of dengue forecasting models is 
+essential for determining their reliability and 
+suitability for public health decision-making.
+
+Forecasting performance depends not only on the 
+selected modelling technique but also on the 
+forecasting horizon, validation strategy, input 
+data availability, and performance metrics.
+
+Previous dengue forecasting studies have investigated 
+different statistical and machine learning approaches 
+under varying experimental conditions 
+\cite{withanage2018,karasinghe2024,uduwanage2025}.
+
+Differences in evaluation methodologies can limit 
+direct comparisons between forecasting models. 
+Therefore, a consistent evaluation framework is 
+necessary when comparing alternative models and 
+feature configurations.
+
+
+\subsection{Forecasting Horizons}
+
+The forecasting horizon represents the interval 
+between the forecast origin and the future period 
+being predicted.
+
+In dengue forecasting, the selection of an appropriate 
+horizon is important because it determines the time 
+available for preventive interventions and public 
+health preparedness.
+
+Short forecasting horizons may benefit from recent 
+epidemiological observations, while longer horizons 
+can provide additional time for resource allocation, 
+vector-control activities, and outbreak preparedness.
+
+Previous studies have investigated dengue forecasting 
+using different temporal resolutions, including 
+weekly and monthly observations 
+\cite{withanage2018,karasinghe2024}.
+
+For a four-week-ahead forecasting framework, the 
+prediction can be represented as:
+
+\begin{equation}
+    \hat{y}_{r,t+4} = f(\mathbf{x}_{r,t})
+\end{equation}
+
+where $\hat{y}_{r,t+4}$ represents the predicted 
+dengue case count for region $r$ four reporting 
+weeks after the forecast origin $t$, and 
+$\mathbf{x}_{r,t}$ represents the predictor 
+information available at the forecast origin.
+
+Maintaining a consistent forecasting horizon is 
+essential when comparing alternative forecasting 
+models.
+
+In the present study, the forecasting horizon is 
+defined as four actual reporting weeks rather than 
+a fixed interval of 28 calendar days. This definition 
+accommodates changes in epidemiological reporting 
+calendars while maintaining a consistent reporting-week 
+forecasting protocol.
+
+
+\subsection{Temporal Validation Strategies}
+
+Unlike conventional regression problems involving 
+independent observations, time-series forecasting 
+requires validation strategies that preserve the 
+chronological order of observations.
+
+Randomly dividing time-series observations into 
+training and validation datasets may allow future 
+information to influence model development, resulting 
+in overly optimistic estimates of forecasting 
+performance.
+
+Temporal validation addresses this limitation by 
+training models using historical observations and 
+evaluating their performance on subsequent periods.
+
+An expanding-window walk-forward validation strategy 
+progressively increases the amount of training data 
+while evaluating model performance on later 
+observations.
+
+Compared with a single chronological train-test split, 
+multiple temporal validation periods provide additional 
+information about model stability under changing 
+epidemiological and environmental conditions.
+
+For geographically distributed dengue datasets, 
+observations corresponding to the same reporting 
+period should be assigned consistently across all 
+geographical areas.
+
+The present study employs four expanding-window 
+outer validation folds covering the years 2021, 
+2022, 2023, and 2024.
+
+These validation periods provide a common framework 
+for comparing forecasting models and predefined 
+feature configurations.
+
+Data from 2025 and the available period of 2026 
+are reserved for independent unseen testing. These 
+observations are excluded from feature set selection, 
+hyperparameter optimisation, and model selection.
+
+
+\subsection{Hyperparameter Optimisation}
+
+Hyperparameters control the behaviour and complexity 
+of forecasting models. Their appropriate selection 
+can influence predictive performance, generalisation, 
+and computational efficiency.
+
+Different forecasting approaches require different 
+hyperparameter configurations.
+
+SARIMAX requires the selection of autoregressive, 
+differencing, moving average, and seasonal orders.
+
+Elastic Net Regression requires the selection of 
+regularisation strength and the relative contribution 
+of the $L_1$ and $L_2$ penalties 
+\cite{zou2005elasticnet}.
+
+Similarly, LightGBM requires the selection of 
+parameters controlling tree complexity, learning 
+rate, and the number of boosting iterations.
+
+A nested temporal validation framework separates 
+hyperparameter optimisation from model performance 
+evaluation.
+
+Inner temporal validation splits are used to evaluate 
+alternative hyperparameter configurations within 
+each outer training period. The resulting model 
+configuration is subsequently evaluated using the 
+corresponding outer validation period.
+
+The present study applies this framework independently 
+to each combination of the three forecasting models 
+and four predefined feature sets, resulting in 12 
+model--feature-set combinations.
+
+This approach allows each combination to be tuned 
+appropriately while maintaining consistent forecasting 
+targets, outer validation periods, and performance 
+metrics.
+
+Such separation reduces the risk of obtaining overly 
+optimistic performance estimates through repeated 
+hyperparameter selection on the same evaluation 
+dataset.
+
+
+\subsection{Forecasting Performance Metrics}
+
+Forecasting performance can be evaluated using 
+quantitative metrics that measure the differences 
+between observed and predicted dengue case counts.
+
+Previous dengue forecasting studies have employed 
+prediction error measurements to assess alternative 
+modelling approaches 
+\cite{withanage2018,karasinghe2024,uduwanage2025}.
+
+The present study uses Mean Absolute Error (MAE), 
+Root Mean Squared Error (RMSE), and forecast bias 
+to evaluate forecasting performance.
+
+
+\subsubsection{Mean Absolute Error (MAE)}
+
+MAE measures the average absolute difference between 
+observed and predicted values.
+
+\begin{equation}
+    \mathrm{MAE} =
+    \frac{1}{n}
+    \sum_{i=1}^{n}
+    |y_i-\hat{y}_i|
+\end{equation}
+
+where $n$ represents the number of evaluated 
+observations, $y_i$ represents the observed dengue 
+case count, and $\hat{y}_i$ represents the predicted 
+case count.
+
+MAE is expressed in the original unit of the 
+forecasting target and provides an interpretable 
+measurement of average forecasting error.
+
+Lower MAE values indicate smaller average absolute 
+forecasting errors.
+
+
+\subsubsection{Root Mean Squared Error (RMSE)}
+
+RMSE measures forecasting error by assigning greater 
+weight to larger prediction errors.
+
+\begin{equation}
+    \mathrm{RMSE} =
+    \sqrt{
+        \frac{1}{n}
+        \sum_{i=1}^{n}
+        (y_i-\hat{y}_i)^2
+    }
+\end{equation}
+
+RMSE is particularly relevant when large forecasting 
+errors may have important practical consequences, 
+such as substantial underestimation of dengue 
+incidence during outbreak periods.
+
+Considering both MAE and RMSE provides a more 
+comprehensive understanding of forecasting 
+performance.
+
+
+\subsubsection{Forecast Bias}
+
+Forecast bias measures the average signed difference 
+between predicted and observed values.
+
+\begin{equation}
+    \mathrm{Bias} =
+    \frac{1}{n}
+    \sum_{i=1}^{n}
+    (\hat{y}_i-y_i)
+\end{equation}
+
+A positive bias indicates an overall tendency towards 
+overprediction, while a negative bias indicates 
+an overall tendency towards underprediction.
+
+A bias value close to zero indicates that positive 
+and negative forecasting errors are approximately 
+balanced. However, this does not necessarily 
+indicate accurate predictions because individual 
+errors may cancel each other.
+
+Therefore, forecast bias should be interpreted 
+alongside MAE and RMSE.
+
+The combined use of these three metrics supports 
+the evaluation of average forecasting accuracy, 
+large prediction errors, and systematic prediction 
+tendencies.
+
+
+\subsection{Baseline Forecasting Models}
+
+Baseline forecasting models provide reference 
+predictions against which more complex forecasting 
+approaches can be evaluated.
+
+A persistence baseline assumes that the most recent 
+available dengue case count remains unchanged over 
+the forecasting horizon.
+
+For four-week-ahead forecasting, the persistence 
+prediction can be expressed as:
+
+\begin{equation}
+    \hat{y}_{r,t+4}^{\mathrm{Persistence}}
+    = y_{r,t}
+\end{equation}
+
+Another baseline approach uses the mean dengue 
+case count observed during a recent historical 
+period.
+
+A three-week historical mean baseline can be 
+expressed as:
+
+\begin{equation}
+    \hat{y}_{r,t+4}^{\mathrm{Mean}}
+    =
+    \frac{
+        y_{r,t}+y_{r,t-1}+y_{r,t-2}
+    }{3}
+\end{equation}
+
+Both approaches use historical observations available 
+at the forecast origin without requiring complex 
+model training.
+
+Comparing advanced forecasting models against simple 
+baselines is important because historical dengue 
+incidence may already contain substantial predictive 
+information.
+
+Baseline comparisons should use the same forecasting 
+horizon, evaluation observations, and performance 
+metrics as the advanced forecasting models.
+
+These comparisons help determine whether increased 
+model complexity provides meaningful improvements 
+in forecasting performance.
+
+
+\subsection{Temporal Data Leakage Prevention}
+
+Data leakage occurs when information that would not 
+be available during actual forecast generation is 
+introduced into the model development process.
+
+In dengue forecasting, temporal data leakage may 
+occur when future dengue observations, future 
+meteorological measurements, or information from 
+unseen evaluation periods are used during training 
+or feature construction.
+
+Potential sources of temporal data leakage include:
+
+\begin{itemize}
+
+    \item Randomly splitting chronologically dependent 
+    observations into training and testing datasets.
+
+    \item Constructing lagged features using observations 
+    beyond the forecast origin.
+
+    \item Estimating scaling parameters or rainfall 
+    anomaly reference values using the complete dataset.
+
+    \item Performing feature selection or hyperparameter 
+    optimisation using unseen testing observations.
+
+    \item Including training observations whose target 
+    reporting weeks extend beyond the permitted 
+    training cutoff.
+
+\end{itemize}
+
+Preventing these issues requires chronological dataset 
+separation, appropriate feature alignment, and 
+training-only estimation of data-dependent 
+transformations.
+
+The present study ensures that rainfall anomaly 
+reference values and other data-dependent 
+transformations are fitted using the corresponding 
+training observations within each validation split.
+
+Both the forecast origin and the target reporting 
+week must be considered when defining temporal 
+training and validation boundaries.
+
+Furthermore, the unseen testing periods must remain 
+independent of all feature selection, hyperparameter 
+optimisation, and model selection decisions.
+
+
+\subsection{Statistical Uncertainty and Block Bootstrap}
+
+Forecasting performance metrics provide numerical 
+summaries of prediction errors. However, differences 
+between model performance values may arise from 
+variability within the evaluation dataset.
+
+Consecutive epidemiological observations may exhibit 
+temporal dependence. Consequently, conventional 
+bootstrap procedures that independently resample 
+individual observations may fail to preserve 
+important temporal relationships.
+
+Block bootstrap provides an alternative resampling 
+approach in which consecutive reporting weeks are 
+resampled in blocks rather than independently.
+
+For geographically distributed dengue forecasting, 
+observations from the same reporting weeks can be 
+retained together across RDHS areas during resampling.
+
+This approach can be used to estimate confidence 
+intervals for forecasting performance metrics and 
+differences in prediction errors between models 
+and baseline forecasts.
+
+These intervals describe uncertainty in estimated 
+forecasting performance rather than prediction 
+intervals for individual future dengue case counts.
+
+Block bootstrap supports the assessment of
+uncertainty in observed forecasting performance
+differences while accounting for temporal
+dependence. The resampling procedure adopted
+in the present study is described in
+Section~\ref{sec:model_evaluation_strategy}.
+
+Collectively, temporal validation, independent 
+hyperparameter optimisation, appropriate performance 
+metrics, baseline comparisons, leakage prevention, 
+and statistical uncertainty assessment provide 
+a consistent foundation for evaluating four-week-ahead 
+dengue forecasting models across Sri Lankan 
+RDHS areas.
+
+\section{Early Warning and Decision Support}
+\label{sec:early_warning_decision_support}
+
+Dengue forecasting provides an opportunity to identify 
+potential increases in disease incidence before they 
+occur. However, forecasting alone may not be sufficient 
+to support effective public health interventions.
+
+Predicted information must be interpreted and 
+communicated in a manner that supports timely 
+decision-making.
+
+Early warning systems combine disease surveillance, 
+predictive modelling, risk assessment, and information 
+communication to support preparedness and preventive 
+activities.
+
+Previous research has investigated the application 
+of predictive modelling and risk assessment techniques 
+for dengue outbreak surveillance and early warning 
+\cite{rahman2025dengue}.
+
+
+\subsection{Dengue Early Warning Systems}
+
+A dengue early warning system aims to identify 
+potential increases in disease incidence before 
+they develop into more severe public health 
+situations.
+
+Conventional disease surveillance primarily provides 
+information about reported cases and existing disease 
+activity. Although this information is essential 
+for monitoring dengue transmission, it may provide 
+limited time for preventive interventions when case 
+counts increase rapidly.
+
+Predictive early warning approaches can complement 
+conventional surveillance by estimating future 
+disease incidence using historical epidemiological 
+and environmental observations.
+
+Withanage et al.~\cite{withanage2018} investigated 
+dengue forecasting in Gampaha District, demonstrating 
+the relevance of predictive modelling within the 
+Sri Lankan context.
+
+Similarly, Rahman et al.~\cite{rahman2025dengue} 
+investigated interpretable tree-based machine learning 
+techniques for dengue outbreak prediction and early 
+warning in Bangladesh.
+
+Forecast-based early warning information may support 
+public health authorities in planning vector-control 
+activities, allocating resources, and preparing for 
+potential increases in dengue incidence.
+
+The effectiveness of such systems depends on forecast 
+accuracy, data availability, reporting timeliness, 
+and the ability to communicate predictions clearly.
+
+
+\subsection{Outbreak Risk Identification}
+
+Forecasting dengue case counts and identifying 
+outbreak risk are related but distinct tasks.
+
+Dengue incidence forecasting estimates the expected 
+number of cases during a future reporting period, 
+whereas outbreak risk identification aims to 
+determine whether the predicted disease activity 
+indicates a potentially concerning epidemiological 
+situation.
+
+Risk identification may involve comparing predicted 
+case counts against historical disease patterns, 
+predefined thresholds, or region-specific reference 
+values.
+
+A uniform case-count threshold may not be suitable 
+for all geographical areas because dengue incidence 
+and historical disease patterns differ considerably 
+across Sri Lanka.
+
+Prabodanie et al.~\cite{prabodanie2020} investigated 
+spatiotemporal dengue outbreak patterns in Sri Lanka, 
+highlighting geographical and temporal variations 
+in disease incidence.
+
+These regional differences suggest that outbreak 
+risk should be interpreted in relation to the 
+historical epidemiological characteristics of each 
+geographical area.
+
+Risk categories may simplify the interpretation 
+of numerical forecasts. However, the thresholds 
+used to define such categories must be appropriately 
+established and evaluated.
+
+Accurate case-count forecasting does not necessarily
+guarantee accurate outbreak identification.
+Therefore, outbreak-risk assessment should be
+evaluated separately using clearly defined
+observed events and forecast alerts.
+
+Threshold-based warnings should be interpreted
+as indicators of potential outbreak risk rather
+than confirmed epidemiological outbreaks.
+
+
+\subsection{Geographical Risk Visualisation}
+
+Dengue transmission exhibits geographical variation 
+due to differences in climatic conditions, population 
+characteristics, environmental factors, and historical 
+disease activity.
+
+Prabodanie et al.~\cite{prabodanie2020} investigated 
+the spatial and temporal distribution of dengue 
+outbreaks in Sri Lanka, while Wickramasinghe et 
+al.~\cite{wickramasinghe2026} reviewed geographical 
+patterns of dengue incidence within the country.
+
+Geographical visualisation provides a mechanism 
+for communicating spatial differences in observed 
+and predicted dengue incidence.
+
+Maps can represent regional case counts, predicted 
+disease activity, and appropriately defined risk 
+indicators.
+
+Compared with numerical tables alone, geographical 
+representations may help users identify spatial 
+patterns and distinguish areas requiring additional 
+attention.
+
+For Sri Lanka, RDHS-level geographical visualisation 
+can provide information at a regional health 
+administration level rather than relying exclusively 
+on national-level summaries.
+
+However, geographical visualisations must be interpreted 
+carefully. Regions with larger populations may 
+report higher absolute case counts without necessarily 
+experiencing higher individual infection risk.
+
+Therefore, predicted case counts, population-adjusted 
+incidence, and outbreak-risk indicators should not 
+be treated as interchangeable measurements.
+
+
+\subsection{Decision Support and Interactive Dashboards}
+
+A decision-support system presents relevant 
+information in a structured manner to assist 
+users in evaluating situations and making 
+informed decisions.
+
+In dengue forecasting, interactive dashboards 
+can provide an interface for communicating 
+historical disease trends, predicted case counts, 
+geographical patterns, and model performance.
+
+A forecasting dashboard may include time-series 
+visualisations, geographical maps, regional 
+filtering options, and comparisons between 
+historical and predicted dengue incidence.
+
+These visual components allow users to examine 
+forecasting information without requiring direct 
+interaction with the underlying predictive models.
+
+For geographically distributed forecasting systems, 
+regional filtering allows users to examine disease 
+patterns within individual administrative health 
+areas while maintaining a broader national perspective.
+
+The interpretability of predictive information is 
+also important for decision support. Rahman et 
+al.~\cite{rahman2025dengue} investigated interpretable 
+machine learning approaches within a dengue early 
+warning context.
+
+The developed dashboard presents dengue case forecasts,
+regional threshold-based alerts, historical observations,
+and model evaluation results across all 26 RDHS areas
+in Sri Lanka.
+Clear communication of the forecast origin, 
+forecasting horizon, predicted case counts, and 
+associated limitations can improve the transparency 
+of forecasting information.
+
+
+\subsection{Experiment Tracking and Model Management}
+
+The development of predictive early warning 
+systems involves multiple experiments using 
+different models, feature configurations, and 
+hyperparameter settings.
+
+Maintaining consistent experiment records is 
+important for reproducibility, model comparison, 
+and subsequent model deployment.
+
+Experiment tracking enables model configurations, 
+training parameters, evaluation metrics, and 
+associated artefacts to be recorded systematically.
+
+The present study adopts MLflow for tracking 
+experiments involving LightGBM, Elastic Net 
+Regression, and SARIMAX across the predefined 
+feature configurations.
+
+Following comparative evaluation, the selected
+LightGBM model was registered together with its
+feature specification, model configuration, and
+associated training artifacts.
+
+This process provides a reproducible connection 
+between model development, performance evaluation, 
+and operational deployment.
+
+
+\subsection{Model Serving and System Integration}
+
+A forecasting model must be integrated into an accessible
+software system before its predictions can be communicated
+effectively to end users.
+
+Forecasting models can be integrated into software
+applications through different approaches, including
+dedicated application programming interfaces (APIs) and
+direct integration within web-based applications.
+The choice of integration approach depends on the
+requirements, complexity, and intended use of the system.
+
+In this study, Streamlit is used to develop an interactive
+web-based application that directly integrates the selected
+forecasting model with the user interface.
+
+The application loads the trained LightGBM model and
+its associated preprocessing components, validates input
+data, constructs the required predictor features, and
+generates dengue case forecasts four reporting weeks ahead.
+
+The predicted case counts are compared with predefined
+regional and monthly historical thresholds to generate
+alert indicators. The resulting forecasts and alerts
+are presented through interactive visualisations and
+regional summary tables.
+
+This direct integration approach reduces implementation
+complexity and provides a practical framework for
+demonstrating the research outcomes without requiring
+a separate API-based backend service.
+
+
+\subsection{Model Monitoring and Retraining}
+
+The performance of forecasting models may change 
+over time due to variations in epidemiological 
+conditions, environmental patterns, reporting 
+practices, and other external factors.
+
+Consequently, forecasting systems require mechanisms 
+for monitoring incoming observations and assessing 
+the reliability of predictions as new actual 
+dengue case counts become available.
+
+Data monitoring can support the identification 
+of changes in input distributions, while performance 
+monitoring can reveal increases in forecasting 
+error over time.
+
+When substantial changes or persistent performance 
+degradation are identified, model retraining may 
+be considered using updated historical observations.
+
+Retraining should follow consistent data validation, 
+feature engineering, temporal evaluation, and 
+experiment tracking procedures.
+
+The proposed operational framework considers 
+data drift monitoring, forecast error tracking, 
+and scheduled or performance-triggered model 
+retraining.
+
+These mechanisms provide a foundation for 
+maintaining forecasting reliability as new 
+epidemiological and meteorological observations 
+become available.
+
+
+\subsection{Limitations of Early Warning Systems}
+
+Despite their potential benefits, dengue early 
+warning systems have several practical limitations.
+
+The reliability of forecasting information depends 
+on the quality and completeness of epidemiological 
+and meteorological observations. Reporting delays, 
+missing observations, and inconsistencies in data 
+collection may affect the accuracy and timeliness 
+of generated forecasts.
+
+Dengue transmission is also influenced by factors 
+that may not be fully represented within available 
+forecasting datasets. These include changes in 
+circulating viral strains, population immunity, 
+human mobility, and public health interventions 
+\cite{tissera2020severe,prabodanie2020}.
+
+Consequently, forecasting models based on historical 
+dengue incidence and climatic observations may not 
+capture every factor contributing to future outbreaks.
+
+False warnings may lead to unnecessary resource 
+allocation, while missed warnings may reduce the 
+opportunity for timely preventive interventions.
+
+Furthermore, the operational reliability of the 
+proposed system requires additional prospective 
+evaluation beyond historical model performance 
+assessment.
+
+An early warning system should not replace 
+established epidemiological surveillance or 
+professional public health judgement. Instead, 
+it should provide complementary information to 
+support existing decision-making processes.
+
+
+\section{Comparative Analysis of Related Studies}
+\label{sec:related_work}
+
+Previous dengue research has investigated climatic
+influences, geographical variations, statistical
+forecasting, machine learning, and outbreak early
+warning systems.
+
+Although these studies provide valuable contributions,
+their research objectives, geographical coverage,
+input variables, and modelling approaches differ
+considerably.
+
+A comparative analysis is therefore necessary to
+identify the strengths and limitations of existing
+approaches and establish their relevance to the
+present research.
+
+
+\subsection{Comparison of Existing Studies}
+
+Table~\ref{tab:related_studies_comparison} summarises
+selected studies relevant to dengue forecasting
+and early warning. The comparison considers their
+geographical coverage, analytical approaches,
+main contributions, and methodological limitations.
+
+Differences in temporal resolution, forecasting
+objectives, and evaluation procedures should be
+considered when interpreting the reported findings.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of selected dengue research studies}
+\label{tab:related_studies_comparison}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{
+    @{}
+    >{\raggedright\arraybackslash}p{2.1cm}
+    >{\raggedright\arraybackslash}p{2.1cm}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X
+    @{}
+}
+\toprule
+
+\textbf{Study} &
+\textbf{Study Area} &
+\textbf{Approach} &
+\textbf{Main Contribution} &
+\textbf{Scope Limitation} \\
+
+\midrule
+
+Withanage et al.
+\cite{withanage2018}
+&
+Gampaha, Sri Lanka
+&
+Time-series regression using dengue and weather data
+&
+Demonstrated the relevance of historical dengue
+and climatic predictors
+&
+Single district and monthly observations
+\\
+
+\addlinespace
+
+Prabodanie et al.
+\cite{prabodanie2020coherence}
+&
+Colombo and Batticaloa, Sri Lanka
+&
+Wavelet analysis and climatic association analysis
+&
+Identified differences in epidemic cycles and
+climatic relationships
+&
+Comparison of two districts rather than a
+nationwide forecasting framework
+\\
+
+\addlinespace
+
+Prabodanie et al.
+\cite{prabodanie2020}
+&
+All districts of Sri Lanka
+&
+Spatiotemporal analysis of weekly dengue cases
+&
+Identified regional epidemic patterns and
+differences in outbreak synchronisation
+&
+Focused on characterising outbreak patterns
+rather than comparing forecasting models
+\\
+
+\addlinespace
+
+Karasinghe et al.
+\cite{karasinghe2024}
+&
+Colombo, Sri Lanka
+&
+Modified ARIMA
+&
+Developed a statistical model for weekly
+dengue forecasting
+&
+Single-district forecasting using historical
+dengue observations
+\\
+
+\addlinespace
+
+Uduwanage et al.
+\cite{uduwanage2025}
+&
+Nine districts, Sri Lanka
+&
+Predictive modelling using meteorological
+and epidemiological information
+&
+Demonstrated the application of predictive
+models across multiple districts
+&
+Geographical coverage limited to nine districts
+\\
+
+\addlinespace
+
+Rahman et al.
+\cite{rahman2025dengue}
+&
+Bangladesh
+&
+Random Forest, XGBoost, LightGBM and SHAP
+&
+Investigated interpretable machine learning
+for dengue prediction and early warning
+&
+Transferability to Sri Lankan RDHS areas
+requires further evaluation
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsection{Comparison of Geographical Coverage}
+
+Geographical coverage represents an important
+difference among existing dengue forecasting studies.
+
+Withanage et al.~\cite{withanage2018} focused on
+Gampaha District, while Karasinghe et
+al.~\cite{karasinghe2024} developed a weekly dengue
+forecasting model for Colombo District.
+
+These studies provide valuable evidence of the
+applicability of forecasting techniques within
+individual districts. However, their geographical
+scope limits the conclusions that can be drawn
+regarding performance in other regions.
+
+Uduwanage et al.~\cite{uduwanage2025} extended
+predictive modelling to nine districts in Sri Lanka,
+providing a broader geographical perspective.
+
+In contrast, Prabodanie et al.~\cite{prabodanie2020}
+investigated weekly dengue patterns across all
+districts of Sri Lanka and identified differences
+in regional epidemic behaviour.
+
+The findings of these studies highlight the
+importance of considering geographical heterogeneity
+when developing regional forecasting models.
+
+The present study extends this direction by
+developing a common forecasting framework covering
+all 26 RDHS areas in Sri Lanka, including Kalmunai
+as a separate health administration area.
+
+
+\subsection{Comparison of Data Sources and Predictors}
+
+Existing dengue studies differ in their selection
+of epidemiological, meteorological, and geographical
+predictors.
+
+Karasinghe et al.~\cite{karasinghe2024} developed
+a modified ARIMA model using historical weekly
+dengue observations from the Weekly Epidemiological
+Reports.
+
+This approach demonstrates the importance of
+historical disease patterns in statistical
+forecasting.
+
+Withanage et al.~\cite{withanage2018} incorporated
+historical dengue incidence together with
+meteorological variables, including rainfall,
+temperature, humidity, and wind speed.
+
+Similarly, Uduwanage et al.~\cite{uduwanage2025}
+investigated meteorological information within
+a multi-district dengue prediction framework.
+
+Prabodanie et al.~\cite{prabodanie2020coherence}
+identified differences in climatic relationships
+between Colombo and Batticaloa. Their findings
+also indicated that lagged meteorological variables
+provided limited additional predictive information
+in their analysis.
+
+This suggests that the inclusion of additional
+climatic predictors does not necessarily guarantee
+improved forecasting performance.
+
+Rahman et al.~\cite{rahman2025dengue} adopted
+a broader predictor configuration incorporating
+climatic, sociodemographic, landscape, and
+epidemiological information.
+
+Although such additional variables may provide
+valuable information, their inclusion depends
+on data availability, geographical consistency,
+and relevance to the intended forecasting task.
+
+The present study focuses on historical dengue
+incidence, rainfall, temperature, relative
+humidity, and geographical information.
+
+Alternative feature configurations are evaluated
+to determine whether additional predictors
+provide measurable improvements in forecasting
+performance.
+
+
+\subsection{Comparison of Modelling Approaches}
+
+Statistical and machine learning approaches
+provide different mechanisms for representing
+dengue incidence patterns.
+
+Statistical time-series models explicitly represent
+temporal relationships within historical observations.
+The modified ARIMA approach investigated by
+Karasinghe et al.~\cite{karasinghe2024} provides
+an example of statistical forecasting within
+the Sri Lankan context.
+
+Time-series regression approaches can additionally
+incorporate meteorological predictors, as
+demonstrated by Withanage et
+al.~\cite{withanage2018}.
+
+Machine learning approaches provide greater
+flexibility for representing complex predictive
+relationships and interactions between multiple
+input variables.
+
+Rahman et al.~\cite{rahman2025dengue} compared
+Random Forest, XGBoost, and LightGBM within
+a dengue prediction framework in Bangladesh.
+LightGBM achieved the strongest reported
+predictive performance among the evaluated
+tree-based models in that study.
+
+However, this result does not establish that
+LightGBM will necessarily outperform alternative
+models in Sri Lanka, where epidemiological
+conditions, geographical characteristics, and
+available predictors may differ.
+
+Regularised linear regression provides another
+modelling approach for datasets containing
+correlated predictors.
+
+Elastic Net Regression combines coefficient
+shrinkage and feature selection through
+$L_1$ and $L_2$ regularisation
+\cite{zou2005elasticnet}.
+
+This characteristic is relevant to dengue
+forecasting datasets containing multiple lagged
+meteorological and epidemiological predictors.
+
+The present study therefore compares SARIMAX,
+Elastic Net Regression, and LightGBM as three
+complementary modelling approaches.
+
+Their performance is evaluated under a common
+forecasting framework rather than assuming
+that a particular modelling technique is
+inherently superior.
+
+
+\subsection{Comparison of Forecasting and Evaluation
+Methodologies}
+
+Differences in temporal resolution and forecasting
+objectives represent important considerations
+when comparing existing dengue studies.
+
+Withanage et al.~\cite{withanage2018} developed
+and validated forecasting models using monthly
+observations in Gampaha District.
+
+Karasinghe et al.~\cite{karasinghe2024} focused
+on weekly dengue incidence forecasting in
+Colombo District.
+
+Prabodanie et al.~\cite{prabodanie2020}
+investigated weekly observations to characterise
+regional outbreak patterns rather than to
+compare predictive models.
+
+These differences demonstrate that studies
+using similar epidemiological data may address
+different analytical objectives.
+
+The temporal resolution of a dataset should
+not be confused with the forecasting horizon.
+A study using weekly observations does not
+necessarily generate forecasts four weeks ahead.
+Similarly, studies examining historical climatic
+associations do not necessarily evaluate
+future forecasting performance.
+
+Furthermore, prediction error values reported
+by different studies cannot be directly compared
+without considering their forecasting horizons,
+target definitions, geographical coverage,
+and evaluation datasets.
+
+A model evaluated using monthly national-level
+observations, for example, addresses a different
+forecasting task from a model evaluated using
+weekly regional observations.
+
+The present study addresses this comparability
+issue by evaluating alternative forecasting
+models using consistent forecasting targets,
+temporal validation periods, and performance
+metrics.
+
+The evaluation framework also incorporates
+simple historical baselines to determine
+whether more complex forecasting models
+provide additional predictive value.
+
+
+\subsection{Comparison of Early Warning Applications}
+
+Previous research has recognised the potential
+of predictive modelling to support dengue
+surveillance and preventive interventions.
+
+Withanage et al.~\cite{withanage2018} developed
+a dengue forecasting approach intended to
+support early warning in Gampaha District.
+
+Rahman et al.~\cite{rahman2025dengue} investigated
+interpretable machine learning for dengue
+outbreak prediction and early warning in
+Bangladesh.
+
+These studies demonstrate the relevance of
+predictive modelling to public health
+preparedness.
+
+However, the practical interpretation of
+forecasting information depends on how model
+outputs are communicated and how potential
+outbreak risks are identified.
+
+For a nationwide forecasting framework,
+geographical visualisations and regional
+forecast information may support the
+identification of areas requiring additional
+attention.
+
+The present study aims to integrate regional
+dengue forecasts into an interactive early
+warning and decision-support framework.
+
+The proposed system is intended to communicate
+forecasting information through regional
+visualisations, historical trends, and
+appropriate risk indicators.
+
+
+\subsection{Positioning of the Present Study}
+
+The comparative analysis demonstrates that
+existing research provides valuable foundations
+for dengue forecasting through statistical
+modelling, machine learning, climatic analysis,
+and geographical investigation.
+
+Nevertheless, differences in research objectives,
+geographical coverage, predictor configurations,
+and evaluation procedures limit direct
+comparisons between existing findings.
+
+The present study builds upon these contributions
+by integrating weekly epidemiological and
+meteorological observations within a common
+four-week-ahead forecasting framework covering
+all 26 RDHS areas in Sri Lanka.
+
+The research combines systematic feature
+configuration evaluation, comparative modelling,
+temporal validation, baseline comparisons,
+and a proposed early warning interface.
+
+
+The findings of this comparative analysis
+provide the basis for identifying the
+research gaps discussed in the following
+section.
+
+\section{Research Gaps}
+\label{sec:research_gap}
+
+The reviewed literature demonstrates the potential of
+statistical and machine learning approaches for dengue
+incidence forecasting. Previous studies have investigated
+climatic influences, temporal dependencies, geographical
+variations, and predictive modelling techniques in both
+Sri Lankan and international contexts.
+
+Despite these contributions, several limitations remain
+relevant to the development of a nationwide dengue
+early warning framework in Sri Lanka. The following
+research gaps motivate the present study.
+
+
+\subsection{Limited Geographical Coverage}
+
+Several dengue forecasting studies in Sri Lanka have
+focused on individual districts or selected geographical
+areas. Withanage et al.~\cite{withanage2018} developed
+forecasting models for Gampaha District, while
+Karasinghe et al.~\cite{karasinghe2024} investigated
+weekly dengue forecasting in Colombo District.
+
+Although such studies provide valuable regional
+insights, their findings may not directly generalise
+to other geographical areas with different climatic
+and epidemiological characteristics.
+
+Prabodanie et al.~\cite{prabodanie2020,
+prabodanie2020coherence} identified considerable
+geographical and temporal differences in dengue
+dynamics across Sri Lanka.
+
+These differences highlight the need for forecasting
+frameworks that consider regional heterogeneity
+while maintaining consistent nationwide coverage.
+
+The present study addresses this requirement by
+developing a forecasting framework covering all
+26 Regional Director of Health Services (RDHS)
+areas in Sri Lanka.
+
+
+\subsection{Integration of Epidemiological and
+Meteorological Information}
+
+Previous research has identified relationships
+between dengue incidence and meteorological variables,
+including rainfall, temperature, and relative humidity
+\cite{liyanage2016,withanage2018,
+prabodanie2020coherence}.
+
+However, the strength and timing of these relationships
+may vary across geographical regions. Climatic
+associations alone may therefore be insufficient
+to explain future dengue incidence.
+
+Historical dengue observations can provide additional
+information about ongoing disease transmission,
+while meteorological variables represent environmental
+conditions associated with future disease activity.
+
+The remaining challenge is to determine how these
+different information sources can be combined
+effectively within a consistent regional forecasting
+framework.
+
+The present study addresses this requirement by
+evaluating whether lagged meteorological information
+improves forecasting performance beyond a common
+core of historical dengue observations, geographical
+information, and seasonal features.
+
+Meteorological data from NASA POWER and NASA GPM
+IMERG are aligned with weekly epidemiological
+observations across all 26 RDHS areas.
+
+
+\subsection{Systematic Evaluation of Feature Configurations}
+
+Previous studies have identified delayed relationships
+between meteorological conditions and dengue incidence
+\cite{liyanage2016,withanage2018}.
+
+However, identifying statistically significant
+relationships does not necessarily establish which
+predictor configurations provide the greatest
+forecasting accuracy.
+
+The inclusion of multiple historical lag periods,
+geographical indicators, and seasonal features
+can increase the dimensionality of forecasting
+datasets. Some predictors may also contain
+redundant or overlapping information.
+
+Consequently, selecting suitable forecasting
+features remains an important methodological
+challenge.
+
+The present study addresses this challenge through
+the systematic evaluation of four predefined
+feature configurations under a common temporal
+validation framework.
+
+Set A provides the common core of historical
+dengue observations, geographical indicators,
+and seasonal features. Sets B and C evaluate
+the additional predictive value of selected
+rainfall lags and a broader meteorological
+lag pool, respectively.
+
+The comparison between Sets B and D evaluates
+raw rainfall predictors against rainfall
+anomaly predictors at equivalent lag periods.
+
+This approach allows feature set selection to
+be guided by forecasting performance rather than
+statistical associations alone.
+
+
+\subsection{Comparative Evaluation of Forecasting Models}
+
+Previous dengue forecasting studies have investigated
+various statistical and machine learning techniques
+\cite{karasinghe2024,uduwanage2025,
+rahman2025dengue}.
+
+However, differences in geographical coverage,
+input variables, forecasting horizons, and
+evaluation procedures make direct comparisons
+between independently conducted studies difficult.
+
+Furthermore, the predictive suitability of a
+particular modelling technique may depend on
+the characteristics of the available dataset.
+
+A consistent comparative framework is therefore
+necessary to determine the relative suitability
+of different forecasting approaches for the
+same forecasting task.
+
+The present study compares three complementary
+modelling approaches:
+
+\begin{itemize}
+    \item Seasonal Autoregressive Integrated
+    Moving Average with Exogenous Variables
+    (SARIMAX), representing statistical
+    time-series modelling.
+
+    \item Elastic Net Regression, representing
+    regularised linear regression.
+
+    \item Light Gradient Boosting Machine
+    (LightGBM), representing non-linear
+    ensemble learning.
+\end{itemize}
+
+These models are evaluated using consistent
+forecasting targets, temporal evaluation periods,
+and performance metrics.
+
+The comparative analysis aims to identify a
+suitable forecasting approach for four-week-ahead
+dengue incidence prediction across Sri Lankan
+RDHS areas.
+
+
+\subsection{Temporal Evaluation and Forecasting Reliability}
+
+Reliable forecasting requires evaluation procedures
+that reflect the chronological nature of
+epidemiological observations.
+
+Differences in validation strategies and forecasting
+horizons can influence reported model performance
+and limit the comparability of existing findings.
+
+For multi-step forecasting, inappropriate dataset
+separation may introduce future information into
+model development, resulting in overly optimistic
+performance estimates.
+
+Furthermore, evaluating models without appropriate
+baseline comparisons may make it difficult to
+determine whether increased model complexity
+provides meaningful predictive improvements.
+
+The present study addresses these methodological
+concerns through an expanding-window temporal
+validation framework, training-only feature
+transformations, and temporal hyperparameter
+optimisation.
+
+Separate unseen testing periods are maintained
+to evaluate the selected forecasting models
+without using those observations during model
+development.
+
+The forecasting models are also compared against
+simple historical baselines to assess whether
+more complex modelling approaches provide
+additional predictive value.
+
+This evaluation framework aims to improve the
+reliability and comparability of four-week-ahead
+dengue forecasts.
+
+
+\subsection{Integration of Forecasting with Early
+Warning and Decision Support}
+
+Accurate dengue incidence forecasting can provide
+valuable information for public health preparedness.
+However, numerical predictions alone may not be
+sufficient to support practical decision-making.
+
+Previous research has investigated predictive
+modelling within dengue outbreak prediction and
+early warning applications
+\cite{rahman2025dengue}.
+
+Nevertheless, translating regional forecasts
+into accessible and practically meaningful
+information remains an important consideration.
+
+For geographically distributed dengue forecasting,
+decision-support mechanisms should enable users
+to examine regional disease trends, predicted
+case counts, and potential increases in disease
+activity.
+
+The present study aims to address this requirement
+through the integration of four-week-ahead dengue
+forecasts into an interactive early warning
+and decision-support framework.
+
+The proposed system aims to communicate regional
+forecasting information through geographical
+visualisations, historical trends, and appropriate
+risk indicators.
+
+Such information is intended to complement
+existing dengue surveillance mechanisms and
+support public health preparedness rather than
+replace professional epidemiological judgement.
+
+
+\subsection{Summary of Identified Research Gaps}
+
+The reviewed literature provides a foundation
+for climate-informed dengue forecasting in
+Sri Lanka. However, the identified limitations
+highlight the need for an integrated forecasting
+framework that combines nationwide geographical
+coverage, systematic feature evaluation, comparative
+modelling, reliable temporal validation, and
+accessible decision-support mechanisms.
+
+The identified research gaps establish the
+foundation for the research methodology presented
+in the following chapter.
+
+\section{Chapter Summary}
+\label{sec:literature_review_summary}
+
+This chapter reviewed the existing literature related
+to dengue epidemiology, climatic influences, forecasting
+methodologies, and early warning systems, with particular
+attention to the Sri Lankan context.
+
+The literature highlighted the geographical and temporal
+variations in dengue incidence and the importance of
+meteorological factors, including rainfall, temperature,
+and relative humidity. The delayed relationships between
+climatic conditions and dengue transmission demonstrated
+the relevance of historical observations and lagged
+predictors in forecasting.
+
+Data sources and feature engineering techniques were
+reviewed to establish the foundation for integrating
+epidemiological, meteorological, and geographical
+information within a consistent forecasting framework.
+
+Statistical, machine learning, and deep learning
+approaches were examined, with particular attention
+to SARIMAX, Elastic Net Regression, and LightGBM.
+These three modelling approaches provide complementary
+methods for representing temporal dependencies,
+linear relationships, and non-linear interactions.
+
+The chapter also discussed temporal validation,
+hyperparameter optimisation, performance metrics,
+baseline comparisons, data leakage prevention,
+and statistical uncertainty assessment.
+
+The distinction between dengue case-count forecasting
+and outbreak-risk identification was highlighted,
+alongside the importance of communicating forecasts
+through decision-support systems.
+
+The comparative analysis of existing studies identified
+several research gaps related to geographical coverage,
+feature configuration evaluation, model comparison,
+forecasting reliability, and practical decision support.
+
+
+The following chapter presents the research methodology,
+including data collection, data preprocessing, feature
+engineering, model development, temporal validation,
+performance evaluation, and the proposed early warning
+system.

@@ -1,0 +1,27 @@
+# LaTeX compilation files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.loa
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex.gz(busy)
+*.xdv
+*.dvi
+
+# Generated thesis PDF
+/thesis.pdf
+
+# Temporary files
+*.bak
+*.tmp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

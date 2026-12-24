@@ -1,0 +1,122 @@
+%% thesis.tex
+%% University of Kelaniya BSc Honours Thesis - Main Document
+%% 
+%% ╔════════════════════════════════════════════════════════════════════════════╗
+%% ║  HOW TO USE THIS TEMPLATE                                                  ║
+%% ║  1. Update the thesis information below with YOUR details                  ║
+%% ║  2. Edit chapter files in the chapters/ folder                             ║
+%% ║  3. Add your references to references/references.bib                       ║
+%% ║  4. Compile: pdflatex thesis -> bibtex thesis -> pdflatex thesis (x2)      ║
+%% ║  For Overleaf: Upload this folder as ZIP and click Recompile               ║
+%% ╚════════════════════════════════════════════════════════════════════════════╝
+
+\documentclass[final,onehalfspacing]{uokthesis}
+
+%% %% ============================================================================
+%% THESIS INFORMATION - ⚠️ REPLACE ALL VALUES BELOW WITH YOUR DETAILS
+%% ============================================================================
+
+\thesistitle{RDHS-Level Dengue Outbreak Early Warning System for Sri Lanka} % Your thesis title
+
+\studentname{Research Group 10} % Your name
+\studentno{SE/2021/018, SE/2021/010, SE/2021/008, SE/2021/053} % Your student number
+\researchgroup{Group 10}
+
+% Group information
+\groupthesis
+
+\groupmembers{%
+    \groupmemberblock{Dewamullage Sachini Uresha Weerakkody}{SE/2021/018}
+    \groupmemberblock{Madurapperuma Arachchige Don Sandaru Mihiran Weerasekara}{SE/2021/010}
+    \groupmemberblock{Ediriweera Kattadi Arachchige Kavindu Amalka}{SE/2021/008}
+    \groupmemberblock{Thudugalage Hiruni Imasha}{SE/2021/053}
+}
+
+% Supply signature image paths and signing dates only after final approval.
+\groupdeclarations{%
+    \studentdeclarationblock{Dewamullage Sachini Uresha Weerakkody}{SE/2021/018}{}{}
+    \studentdeclarationblock{Madurapperuma Arachchige Don Sandaru Mihiran Weerasekara}{SE/2021/010}{}{}
+    \studentdeclarationblock{Ediriweera Kattadi Arachchige Kavindu Amalka}{SE/2021/008}{}{}
+    \studentdeclarationblock{Thudugalage Hiruni Imasha}{SE/2021/053}{}{}
+}
+
+\degree{Bachelor of Science Honours in Software Engineering}
+\faculty{Faculty of Science}
+\department{Software Engineering Teaching Unit}
+\academicyear{2024/2025} % e.g., 2023/2024
+
+\supervisorname{Prof. I.U. Hewapathirana} % Supervisor's name
+\supervisortitle{Professor} % Lecturer/ Senior Lecturer/ Professor
+\supervisordetails{
+    &   & Software Engineering Teaching Unit,\\
+    &   & Faculty of Science,\\
+    &   & University of Kelaniya,\\
+    &   & Sri Lanka
+}
+
+\submissiondate{December 2026} % e.g., March 2024
+
+%% ============================================================================
+%% ADDITIONAL PACKAGES (uncomment or add packages you need)
+%% ============================================================================
+
+% \usepackage{tikz}           % For drawing diagrams
+% \usepackage{pgfplots}       % For charts and plots
+% \usepackage{siunitx}        % For SI units
+\usepackage{tabularx}
+\usepackage{booktabs}
+%% ============================================================================
+%% CUSTOM COMMANDS (define your own shortcuts)
+%% ============================================================================
+
+\newcommand{\bigO}[1]{\ensuremath{\mathcal{O}(#1)}}  % Big-O notation: \bigO{n}
+\newcommand{\code}[1]{\texttt{#1}}                   % Inline code: \code{main()}
+
+%% ============================================================================
+%% DOCUMENT STRUCTURE - Usually no changes needed below
+%% ============================================================================
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+
+% Title Page
+\maketitlepage
+
+% Front Matter (Roman numerals)
+\frontmatter
+\makedeclaration
+\input{frontmatter/acknowledgement}
+\input{frontmatter/abstract}
+\tableofcontents
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+\listofalgorithms
+\addcontentsline{toc}{chapter}{List of Algorithms}
+\clearpage
+\input{frontmatter/abbreviations}
+
+% Main Matter (Arabic numerals)
+\mainmatter
+\input{chapters/chapter01/chapter01}
+\input{chapters/chapter02/chapter02}
+\input{chapters/chapter03/chapter03}
+\input{chapters/chapter04/chapter04}
+\input{chapters/chapter05/chapter05}
+
+% Back Matter
+\backmatter
+\bibliographystyle{ieeetr}
+\bibliography{references/references}
+\addcontentsline{toc}{chapter}{Bibliography}
+
+\begin{appendices}
+\input{appendices/appendixA}
+\input{appendices/appendixB}
+\end{appendices}
+
+\end{document}

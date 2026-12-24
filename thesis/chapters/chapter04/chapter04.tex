@@ -1,0 +1,1309 @@
+%% chapters/chapter04/chapter04.tex
+%% CHAPTER 4: RESULTS AND DISCUSSION
+
+\chapterfigpath{chapter04}
+
+\chapter{Results and Discussion}
+\label{chap:results_discussion}
+
+\section{Overview}
+\label{sec:results_overview}
+
+This chapter presents and discusses the results 
+obtained through the research methodology described 
+in Chapter~\ref{chap:methodology}.
+
+The analysis covers dataset validation, exploratory 
+data analysis, feature engineering, and the 
+performance of LightGBM, Elastic Net Regression, 
+and SARIMAX across the four predefined feature 
+configurations.
+
+Forecasting performance is assessed using MAE, 
+RMSE, forecast bias, baseline comparisons, and 
+statistical uncertainty analysis. Development 
+validation results provide the basis for feature 
+set selection and cross-model comparison.
+
+The chapter also considers final model selection, 
+unseen testing performance, and the implications 
+of the research findings for regional dengue 
+forecasting and early warning in Sri Lanka.
+
+\section{Dataset Validation Results}
+
+The original dataset contained 14,144 records covering 544
+reporting weeks across 26 RDHS areas in Sri Lanka. Following
+data preprocessing, feature engineering, and temporal separation,
+the datasets were prepared for model development and final
+unseen evaluation.
+
+The four expanding-window validation folds contained 4,914
+validation records in total. The development cutoff was
+6 December 2024. Table~\ref{tab:final_validation_records}
+presents the record counts of the validation folds.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Final walk-forward validation record counts}
+    \label{tab:final_validation_records}
+    \begin{tabular}{lrr}
+        \hline
+        Validation Year & Training Records & Validation Records \\
+        \hline
+        2021 & 6,396 & 1,248 \\
+        2022 & 7,748 & 1,274 \\
+        2023 & 9,126 & 1,248 \\
+        2024 & 10,478 & 1,144 \\
+        \hline
+        Total & -- & 4,914 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Following model selection, 11,726 eligible development records
+were used for final model training. The unseen evaluation
+dataset contained 1,898 records, including 1,352 records
+from 2025 and 546 records from January to May 2026.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Final training and unseen testing datasets}
+    \label{tab:final_dataset_records}
+    \begin{tabular}{lr}
+        \hline
+        Dataset & Number of Records \\
+        \hline
+        Final training dataset & 11,726 \\
+        Unseen testing -- 2025 & 1,352 \\
+        Unseen testing -- 2026 & 546 \\
+        \hline
+        Total unseen testing records & 1,898 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+All unseen reporting weeks maintained complete coverage
+of the 26 RDHS areas. The reporting calendar transition
+resulted in 1,794 records with a 28-day forecast horizon
+and 104 records with a 30-day horizon. Both intervals
+represented four actual reporting weeks.
+
+The verification results confirmed unique record identifiers,
+consistent target alignment, and no overlap between final
+training and unseen testing records. The unseen data were
+excluded from model selection and hyperparameter tuning.
+
+\section{Exploratory Data Analysis Results}
+
+Exploratory Data Analysis (EDA) was conducted to examine the
+temporal, geographical, seasonal and meteorological patterns
+associated with dengue cases in Sri Lanka.
+
+\subsection{Temporal and Geographical Patterns}
+
+The historical annual comparison from 2016 to 2025 showed
+considerable variation in dengue cases across years.
+The highest annual total was recorded in 2017, with 174,687
+cases, while the lowest was recorded in 2021, with 20,102 cases.
+
+Dengue burden also varied considerably across RDHS areas.
+Colombo recorded the highest cumulative number of cases,
+while Mullaitivu recorded the lowest. These observations
+highlight the importance of considering regional differences
+in dengue forecasting.
+
+\subsection{Seasonal Patterns}
+
+The monthly analysis showed a peak in dengue cases around
+July. Higher mean weekly dengue cases were observed during
+the North-East and South-West monsoon periods compared with
+the inter-monsoon periods.
+
+However, these patterns represent descriptive associations
+and do not establish a direct causal relationship between
+monsoon conditions and dengue cases.
+
+\subsection{Weather--Dengue Lag Analysis}
+
+Spearman correlation analysis was conducted using 6,370
+observations across 26 RDHS areas, with target observations
+restricted to the training period ending in 2020.
+
+Table~\ref{tab:eda_weather_lags} presents the strongest
+observed median correlations for the three weather variables.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Strongest observed median weather--dengue
+    correlations}
+    \label{tab:eda_weather_lags}
+    \begin{tabular}{lccc}
+        \hline
+        Variable & Origin Lag & Target Lag & Spearman $\rho$ \\
+         & (Weeks) & (Weeks) & \\
+        \hline
+        Rainfall    & 4 & 8 & 0.247 \\
+        Humidity    & 1 & 5 & 0.201 \\
+        Temperature & 0 & 4 & -0.139 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Rainfall and humidity showed weak positive associations
+with future dengue cases, while temperature showed a weak
+negative association. These results suggest that individual
+weather variables have limited explanatory power when
+considered separately.
+
+The correlation results were treated as exploratory evidence
+rather than direct feature selection criteria. The predefined
+feature sets were subsequently evaluated through temporal
+validation to determine their predictive suitability.
+
+\section{Feature Engineering Results}
+
+Four predefined feature sets were successfully generated using
+the feature engineering methodology described in Chapter 3.
+Each feature set represents a different combination of
+historical dengue observations, meteorological variables,
+seasonal information and regional characteristics.
+
+\subsection{Feature Set Composition}
+
+Table~\ref{tab:feature_set_composition} presents the composition
+and number of model input features in each feature set.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Composition of the predefined feature sets}
+    \label{tab:feature_set_composition}
+    \begin{tabular}{lrrrr}
+        \hline
+        Feature Group & Set A & Set B & Set C & Set D \\
+        \hline
+        Dengue case lags       & 3  & 3  & 3  & 3  \\
+        Week sine and cosine   & 2  & 2  & 2  & 2  \\
+        RDHS encoding          & 26 & 26 & 26 & 26 \\
+        Climatic zone encoding & 3  & 3  & 3  & 3  \\
+        Rainfall lags          & 0  & 3  & 9  & 0  \\
+        Temperature lags       & 0  & 0  & 9  & 0  \\
+        Humidity lags          & 0  & 0  & 9  & 0  \\
+        Rainfall anomalies     & 0  & 0  & 0  & 3  \\
+        \hline
+        \textbf{Total}         & \textbf{34}
+                               & \textbf{37}
+                               & \textbf{61}
+                               & \textbf{37} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Set A contained 34 core features. Set B extended the core
+features by including rainfall lags at 8, 9 and 10 weeks
+relative to the target week. Set C included a broader pool
+of rainfall, temperature and humidity lags ranging from
+4 to 12 weeks relative to the target week.
+
+Set D extended the core features using seasonal rainfall
+anomalies at target-relative lags of 8, 9 and 10 weeks.
+These anomalies were calculated using district-specific
+monthly rainfall averages fitted exclusively on the
+corresponding training data.
+
+Across the four feature sets, a total of 64 unique model
+input features were generated.
+
+\subsection{Feature Dataset Verification}
+
+A total of 32 datasets were generated across the four
+feature sets and four outer validation folds, consisting of
+16 training datasets and 16 validation datasets.
+
+All feature sets maintained identical evaluation records,
+target values and temporal split boundaries. Each feature
+set contained 4,914 pooled validation records covering
+all 26 RDHS areas.
+
+No missing feature values were identified in the generated
+datasets. The predefined feature sets were retained without
+manual feature elimination, allowing feature set selection
+to be performed systematically through model validation.
+
+\section{LightGBM Model Results}
+
+The pooled LightGBM model was trained and evaluated using
+all four predefined feature sets across the 26 RDHS areas.
+Hyperparameter tuning was performed independently for each
+feature set within each outer validation fold.
+
+\subsection{Hyperparameter Tuning Results}
+
+A total of 27 hyperparameter configurations were evaluated
+using three inner temporal validation folds within each of
+the four outer folds.
+
+This resulted in 1,296 hyperparameter tuning model fits
+and 16 outer validation model fits. The best hyperparameters
+were selected using MAE as the primary evaluation metric
+and RMSE as the secondary metric.
+
+\subsection{Overall Feature Set Performance}
+
+Table~\ref{tab:lightgbm_feature_results} presents the pooled
+validation performance of the four feature sets.
+
+\begin{table}[htbp]
+    \centering
+    \caption{LightGBM validation performance by feature set}
+    \label{tab:lightgbm_feature_results}
+    \begin{tabular}{lrrrr}
+        \hline
+        Feature Set & Features & MAE & RMSE & Bias \\
+        \hline
+        Set A & 34 & 18.7314 & 42.0620 & 5.1020 \\
+        Set B & 37 & 18.4330 & 42.2261 & 5.2000 \\
+        Set C & 61 & \textbf{17.2564}
+                   & \textbf{38.9892}
+                   & \textbf{3.1929} \\
+        Set D & 37 & 18.8064 & 41.8527 & 5.3215 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Set C achieved the lowest pooled MAE and RMSE among the
+four feature sets. Compared with the core feature set
+(Set A), Set C reduced MAE by approximately 7.87\%.
+
+The results suggest that including a broader range of
+meteorological lags improved the predictive performance
+of LightGBM under the adopted validation protocol.
+
+\subsection{Fold-wise Performance}
+
+Table~\ref{tab:lightgbm_fold_results} presents the MAE
+obtained by each feature set across the four outer
+validation folds.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Fold-wise MAE of LightGBM feature sets}
+    \label{tab:lightgbm_fold_results}
+    \begin{tabular}{lrrrr}
+        \hline
+        Validation Year & Set A & Set B & Set C & Set D \\
+        \hline
+        2021 & 12.4102 & 12.4119 & \textbf{11.7289} & 12.8383 \\
+        2022 & 17.7490 & 16.6641 & \textbf{15.8213} & 16.8673 \\
+        2023 & 31.2066 & 31.0332 & \textbf{29.0520} & 31.3663 \\
+        2024 & 13.1119 & 13.2255 & \textbf{12.0166} & 13.7747 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Set C achieved the lowest MAE and RMSE across all four
+validation folds. However, all feature sets recorded
+higher prediction errors in 2023 compared with the other
+validation years, indicating variation in forecasting
+difficulty over time.
+
+\subsection{Best Feature Set Selection}
+
+Based on the predefined selection criteria, Set C,
+consisting of 61 input features, was selected as the
+best feature configuration for LightGBM.
+
+Although Set C contained the largest number of features,
+its selection was based on predictive performance rather
+than feature count. Its consistent performance across
+the validation folds further supported this decision.
+
+However, the model retained a positive pooled bias and
+produced 10 negative predictions during validation,
+indicating limitations in the raw case count predictions.
+
+The selected LightGBM--Set C configuration was subsequently
+carried forward for comparison with Elastic Net and SARIMAX.
+
+\section{Elastic Net Model Results}
+
+The pooled Elastic Net model was evaluated using the same
+four predefined feature sets and temporal validation folds
+used for LightGBM.
+
+Elastic Net combines L1 and L2 regularization to control
+model complexity and reduce the influence of less
+informative predictors.
+
+\subsection{Hyperparameter Tuning Results}
+
+A total of 27 hyperparameter configurations were evaluated
+for each feature set within each outer training fold.
+The regularization strength (alpha) and the combination
+of L1 and L2 regularization (l1\_ratio) were optimized
+using inner temporal validation.
+
+For Set C, an alpha value of 3.0 and an l1\_ratio of 0.99
+were selected across all four outer folds, indicating a
+preference for stronger L1 regularization.
+
+\subsection{Overall Feature Set Performance}
+
+Table~\ref{tab:elasticnet_feature_results} presents the
+pooled validation performance of Elastic Net.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elastic Net validation performance by feature set}
+    \label{tab:elasticnet_feature_results}
+    \begin{tabular}{lrrrr}
+        \hline
+        Feature Set & Features & MAE & RMSE & Bias \\
+        \hline
+        Set A & 34 & 19.6122 & 38.1089 & 6.7995 \\
+        Set B & 37 & 20.2485 & 37.9986 & 7.4778 \\
+        Set C & 61 & \textbf{19.5730}
+                   & \textbf{37.3461}
+                   & \textbf{6.4978} \\
+        Set D & 37 & 20.1331 & 37.8202 & 6.9310 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Set C achieved the lowest pooled MAE and RMSE among the
+four feature sets. However, the improvement in MAE
+compared with Set A was approximately 0.20\%, indicating
+that the additional meteorological features provided only
+a small improvement in average absolute prediction error.
+
+\subsection{Fold-wise Performance}
+
+Table~\ref{tab:elasticnet_fold_results} presents the MAE
+obtained by each feature set across the outer validation
+folds.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Fold-wise MAE of Elastic Net feature sets}
+    \label{tab:elasticnet_fold_results}
+    \begin{tabular}{lrrrr}
+        \hline
+        Validation Year & Set A & Set B & Set C & Set D \\
+        \hline
+        2021 & \textbf{18.5061} & 20.0248 & 19.8278 & 18.9855 \\
+        2022 & 17.8781 & 18.2650 & \textbf{17.6504} & 17.8808 \\
+        2023 & 27.1484 & 27.1614 & \textbf{26.3760} & 27.6840 \\
+        2024 & 14.5286 & 15.1599 & \textbf{14.0146} & 15.6558 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Set C achieved the lowest MAE in three of the four
+validation folds, while Set A performed better in 2021.
+As observed with LightGBM, prediction errors increased
+during the 2023 validation period.
+
+\subsection{Best Feature Set Selection}
+
+Set C was selected as the best feature configuration
+for Elastic Net based on its lowest pooled validation
+MAE and RMSE.
+
+Although Set C contained 61 input features, regularization
+reduced the number of predictors with non-zero coefficients
+to between 15 and 18 across the four outer folds.
+
+However, the selected configuration recorded a positive
+pooled bias of 6.4978 and produced 70 negative predictions.
+These outcomes highlight limitations in using an
+unconstrained linear regression model for forecasting
+non-negative dengue case counts.
+
+The Elastic Net--Set C configuration was retained for
+the subsequent cross-model comparison.
+
+\section{SARIMAX Model Results}
+
+The SARIMAX model was evaluated using the four predefined
+feature sets across all 26 RDHS areas. Separate regional
+time series models were fitted, and their predictions were
+combined for pooled performance evaluation.
+
+Since RDHS and climatic zone indicators remain constant
+within each regional time series, these indicators were
+excluded from the SARIMAX exogenous input matrix.
+Regional identity was preserved through the assignment
+of a separate model to each RDHS area.
+
+\subsection{Hyperparameter Tuning Results}
+
+Ten candidate configurations of autoregressive,
+differencing, moving average and seasonal orders were
+evaluated using inner temporal validation.
+
+Seasonal configurations with a period of 52 weeks were
+also considered. Candidate configurations that failed
+to provide complete validation coverage were excluded
+from selection.
+
+The best configurations were selected using pooled MAE
+as the primary criterion and RMSE as the secondary
+criterion.
+
+\subsection{Overall Feature Set Performance}
+
+Table~\ref{tab:sarimax_feature_results} presents the
+pooled validation performance of SARIMAX.
+
+\begin{table}[htbp]
+    \centering
+    \caption{SARIMAX validation performance by feature set}
+    \label{tab:sarimax_feature_results}
+    \begin{tabular}{lrrrr}
+        \hline
+        Feature Set & Features & MAE & RMSE & Bias \\
+        \hline
+        Set A & 34 & \textbf{19.6906}
+                   & \textbf{40.8840} & 3.7613 \\
+        Set B & 37 & 19.7325 & 41.0892 & 3.6549 \\
+        Set C & 61 & 22.2613 & 44.4027 & 5.2149 \\
+        Set D & 37 & 19.8276 & 41.1057 & 3.8574 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The feature counts in the table represent the original
+predefined feature sets before excluding constant regional
+indicators from the individual SARIMAX models.
+
+Unlike LightGBM and Elastic Net, SARIMAX achieved its
+lowest pooled MAE and RMSE using Set A. The inclusion
+of the broader meteorological lag pool in Set C did
+not improve its overall predictive performance.
+
+\subsection{Fold-wise Performance}
+
+Table~\ref{tab:sarimax_fold_results} presents the MAE
+obtained by each feature set across the validation folds.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Fold-wise MAE of SARIMAX feature sets}
+    \label{tab:sarimax_fold_results}
+    \begin{tabular}{lrrrr}
+        \hline
+        Validation Year & Set A & Set B & Set C & Set D \\
+        \hline
+        2021 & \textbf{17.1773} & 17.1839 & 22.1887 & 17.3950 \\
+        2022 & \textbf{17.5694} & 18.1862 & 22.8250 & 17.7187 \\
+        2023 & 28.0985 & 28.1153 & \textbf{27.0180} & 28.2629 \\
+        2024 & 15.6224 & \textbf{15.0901} & 16.5237 & 15.6276 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Set A achieved the lowest MAE in 2021 and 2022,
+while Set C and Set B performed better in 2023 and
+2024, respectively.
+
+These results indicate that the effectiveness of
+additional meteorological features varied across
+validation periods.
+
+\subsection{Best Feature Set Selection}
+
+Based on the predefined selection criteria, Set A
+was selected as the best feature configuration for
+SARIMAX, achieving a pooled MAE of 19.6906 and an
+RMSE of 40.8840.
+
+The selected configuration produced 191 negative
+predictions during validation, demonstrating another
+limitation of the unconstrained forecasting approach.
+
+The SARIMAX--Set A configuration was retained for
+the subsequent cross-model comparison.
+
+\section{Comparative Analysis of Models}
+
+A comparative analysis was conducted using the best
+feature configuration identified for each forecasting
+model. All three configurations were evaluated using
+the same 4,914 validation records across the four
+outer temporal validation folds.
+
+\subsection{Overall Model Performance}
+
+Table~\ref{tab:final_model_comparison} presents the
+performance of the three selected model configurations.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of the selected forecasting models}
+    \label{tab:final_model_comparison}
+    \begin{tabular}{lrrrrr}
+        \hline
+        Model & Set & MAE & RMSE & Bias & Negative \\
+        \hline
+        LightGBM
+        & C & \textbf{17.2564} & 38.9892
+        & \textbf{3.1929} & \textbf{10} \\
+        Elastic Net
+        & C & 19.5730 & \textbf{37.3461}
+        & 6.4978 & 70 \\
+        SARIMAX
+        & A & 19.6906 & 40.8840
+        & 3.7613 & 191 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+LightGBM achieved the lowest pooled MAE among the three
+forecasting models. Elastic Net achieved the lowest RMSE,
+indicating better performance under a metric that assigns
+greater weight to large prediction errors.
+
+LightGBM also recorded the lowest absolute pooled bias
+and the fewest negative predictions among the selected
+configurations.
+
+Figure~\ref{fig:model_comparison} illustrates the
+pooled and year-wise forecasting performance of
+the selected model configurations and baseline methods.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/comparison.png}
+    \caption{Pooled and year-wise forecasting performance
+    of the selected models and baselines}
+    \label{fig:model_comparison}
+\end{figure}
+
+\subsection{Temporal Performance Comparison}
+
+Table~\ref{tab:model_temporal_comparison} compares
+the MAE of the selected models across the four
+validation folds.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Fold-wise MAE comparison of selected models}
+    \label{tab:model_temporal_comparison}
+    \begin{tabular}{lrrr}
+        \hline
+        Validation Year & LightGBM & Elastic Net & SARIMAX \\
+        \hline
+        2021 & \textbf{11.7289} & 19.8278 & 17.1773 \\
+        2022 & \textbf{15.8213} & 17.6504 & 17.5694 \\
+        2023 & 29.0520 & \textbf{26.3760} & 28.0985 \\
+        2024 & \textbf{12.0166} & 14.0146 & 15.6224 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+LightGBM achieved the lowest MAE among the three
+selected models in three of the four validation folds.
+Elastic Net performed better in 2023, demonstrating
+that no single model consistently achieved the best
+performance across every validation period.
+
+\subsection{Final Model Selection}
+
+Based on the predefined selection criteria, MAE was
+used as the primary metric, with RMSE serving as the
+secondary metric.
+
+Therefore, LightGBM with Feature Set C was selected
+for final training. This configuration contained 61
+input features, including historical dengue cases,
+seasonal indicators, regional indicators and a broad
+range of meteorological lags.
+
+The selection was based exclusively on development-stage
+validation results. The protected 2025 and 2026 testing
+datasets were not used during model selection.
+
+Since the validation results were also used for feature
+set selection, the observed performance represents
+development-stage evidence rather than an independent
+estimate of final generalization performance.
+
+\section{Baseline Comparison and Statistical Significance}
+
+The selected LightGBM model was compared against two
+simple forecasting baselines: Persistence and the
+Recent Three-Week Mean (Mean3).
+
+These comparisons were conducted to determine whether
+the more complex forecasting model provided additional
+predictive value beyond recent dengue case observations.
+
+\subsection{Baseline Performance Comparison}
+
+Table~\ref{tab:baseline_comparison} presents the
+pooled validation performance of LightGBM and
+the two forecasting baselines.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Validation performance against forecasting baselines}
+    \label{tab:baseline_comparison}
+    \begin{tabular}{lrrr}
+        \hline
+        Forecasting Method & MAE & RMSE & Bias \\
+        \hline
+        LightGBM--Set C
+        & \textbf{17.2564} & \textbf{38.9892} & 3.1929 \\
+        Recent Three-Week Mean
+        & 17.2602 & 40.1495 & \textbf{0.0364} \\
+        Persistence
+        & 17.2617 & 40.2063 & -0.0688 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+LightGBM achieved slightly lower MAE and RMSE values
+than both baseline methods. However, the differences
+in MAE were very small.
+
+Both baseline methods also achieved lower absolute
+bias than LightGBM. These findings demonstrate that
+recent dengue case observations provide a strong
+reference for four-week-ahead forecasting.
+
+\subsection{Statistical Significance Analysis}
+
+A paired block bootstrap approach was applied to
+evaluate the uncertainty of performance differences
+while accounting for temporal dependence.
+
+A four-week block length was used for the primary
+analysis with 2,000 bootstrap repetitions. Additional
+analyses were conducted using eight-week and
+twelve-week block lengths to examine sensitivity.
+
+Table~\ref{tab:bootstrap_comparison} presents the
+observed MAE differences and corresponding 95\%
+confidence intervals for the primary analysis.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Paired block bootstrap comparison of MAE}
+    \label{tab:bootstrap_comparison}
+    \begin{tabular}{lrrr}
+        \hline
+        Comparison with & MAE & Lower & Upper \\
+        LightGBM & Difference & Bound & Bound \\
+        \hline
+        Elastic Net & -2.3166 & -3.6388 & -0.2509 \\
+        SARIMAX     & -2.4342 & -4.3333 & -0.2182 \\
+        Mean3       & -0.0039 & -2.0391 & 2.1605 \\
+        Persistence & -0.0053 & -1.5799 & 2.0863 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Negative differences indicate lower MAE for LightGBM
+relative to the comparison method.
+
+The four-week block bootstrap results suggested lower
+MAE for LightGBM compared with Elastic Net and SARIMAX.
+However, its difference from Elastic Net was sensitive
+to the selected block length.
+
+The confidence intervals for comparisons against both
+baseline methods included zero across all three block
+lengths. Therefore, statistically significant
+improvements over the simple baselines could not be
+established.
+
+As these comparisons were conducted using development
+validation data, the statistical findings were treated
+as exploratory evidence.
+
+\subsection{Regional Performance}
+
+The RDHS-level evaluation showed that LightGBM achieved
+lower MAE than both simple baselines in eight of the
+26 RDHS areas.
+
+This indicates that the additional predictive value of
+LightGBM varied across geographical regions. The model
+did not consistently outperform the simpler methods
+across all RDHS areas.
+
+Overall, LightGBM was retained as the selected forecasting
+model based on the predefined model selection criteria.
+However, its limited improvement over the baseline
+methods remained an important finding of the study.
+
+\section{Final Model Training and Configuration}
+
+Following the comparative evaluation, LightGBM with
+Feature Set C was selected for final model training.
+
+The selected feature configuration consisted of 61
+input features and was retained without further
+manual feature elimination.
+
+\subsection{Final Hyperparameter Selection}
+
+The 27 predefined hyperparameter configurations were
+re-evaluated using Feature Set C across the four
+development validation folds, resulting in 108 model fits.
+
+Candidate 10 achieved the lowest pooled validation
+MAE of 16.9964 and an RMSE of 37.9330. Therefore,
+this configuration was selected for final training.
+
+Table~\ref{tab:final_hyperparameters} presents the
+selected LightGBM hyperparameters.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Selected final LightGBM hyperparameters}
+    \label{tab:final_hyperparameters}
+    \begin{tabular}{ll}
+        \hline
+        Hyperparameter & Selected Value \\
+        \hline
+        Objective                 & Regression \\
+        Boosting type             & GBDT \\
+        Number of estimators      & 100 \\
+        Learning rate             & 0.05 \\
+        Number of leaves          & 63 \\
+        Maximum depth             & 8 \\
+        Minimum child samples     & 40 \\
+        Subsample                 & 0.8 \\
+        Subsample frequency       & 1 \\
+        Column sampling ratio     & 0.8 \\
+        L1 regularization         & 0.0 \\
+        L2 regularization         & 0.1 \\
+        Random state              & 42 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The final hyperparameter selection was conducted using
+development data only. Therefore, these validation
+scores represent tuning results rather than independent
+test performance.
+
+\subsection{Final Training Dataset}
+
+The selected LightGBM configuration was retrained
+using all eligible development records available
+before the established temporal cutoff.
+
+Table~\ref{tab:final_training_dataset} summarizes
+the final training dataset.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Final model training dataset summary}
+    \label{tab:final_training_dataset}
+    \begin{tabular}{ll}
+        \hline
+        Description & Value \\
+        \hline
+        Training records          & 11,726 \\
+        RDHS areas                & 26 \\
+        Input features            & 61 \\
+        First input week          & 19 March 2016 \\
+        Last input week           & 2 November 2024 \\
+        Final target week ending  & 6 December 2024 \\
+        Forecasting horizon       & Four reporting weeks \\
+        \hline
+    \end{tabular}
+\end{table}
+
+All required feature transformations were fitted
+using eligible training data only. The protected
+2025 and 2026 test datasets were excluded from the
+final fitting process.
+
+\subsection{Model Registration and Reproducibility}
+
+The final trained model was registered in MLflow
+together with its selected hyperparameters, feature
+specification and fitted transformation objects.
+
+The model configuration and associated artifacts
+were locked before accessing the protected test
+outcomes.
+
+The registered model was subsequently used for
+independent evaluation on the unseen 2025 and 2026
+testing datasets and as the forecasting component
+of the proposed dengue early warning system.
+
+\section{Unseen Data Evaluation and Outbreak Alert Performance}
+
+Following final training and configuration locking,
+the selected LightGBM model was evaluated using the
+protected 2025 and 2026 testing datasets.
+
+The evaluation included 1,898 records across all
+26 RDHS areas, consisting of 1,352 records from
+the 2025 reporting year and 546 records from the
+partial 2026 reporting year.
+
+\subsection{Overall Forecasting Performance}
+
+Table~\ref{tab:unseen_forecasting_results} presents
+the forecasting performance on the unseen datasets.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Overall unseen forecasting performance}
+    \label{tab:unseen_forecasting_results}
+    \begin{tabular}{lrrr}
+        \hline
+        Forecasting Method & MAE & RMSE & Bias \\
+        \hline
+        LightGBM--Set C
+        & \textbf{15.5277} & \textbf{31.1343} & -2.1478 \\
+        Recent Three-Week Mean
+        & 16.0423 & 33.0185 & -2.0701 \\
+        Persistence
+        & 15.7619 & 32.8000 & \textbf{-1.7777} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+LightGBM achieved the lowest MAE and RMSE among the
+evaluated forecasting methods. Compared with Mean3,
+LightGBM reduced MAE by approximately 3.21\%, while
+the reduction compared with Persistence was
+approximately 1.49\%.
+
+However, the negative bias indicates that the model
+underestimated dengue cases on average. No negative
+case predictions were recorded during unseen evaluation.
+
+\subsection{Year-wise Forecasting Performance}
+
+Table~\ref{tab:unseen_yearly_results} presents the
+performance of the final LightGBM model separately
+for each testing period.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Year-wise unseen performance of LightGBM}
+    \label{tab:unseen_yearly_results}
+    \begin{tabular}{lrrrr}
+        \hline
+        Period & Records & MAE & RMSE & Bias \\
+        \hline
+        2025 & 1,352 & 13.0389 & 25.9458 & 0.2602 \\
+        2026 (Partial) & 546 & 21.6905 & 41.2636 & -8.1105 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Prediction errors were higher during the partial
+2026 testing period. The increased negative bias
+also indicates greater underestimation during
+this period.
+
+The unseen dataset contained 1,794 records with a
+28-day forecasting horizon and 104 records with a
+30-day horizon due to the reporting calendar transition.
+
+The corresponding LightGBM MAE values were 14.8147
+and 27.8274, respectively. However, this difference
+cannot be attributed solely to the forecast duration,
+as the two groups represent different reporting periods
+
+Figure~\ref{fig:weekly_forecasts} compares observed
+and predicted weekly dengue case totals across the
+26 RDHS areas during the independent testing period.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {images/Figure_04_Weekly_Case_Forecasts.png}
+    \caption{Observed and predicted weekly dengue case
+    totals during the 2025 and partial 2026 testing periods}
+    \label{fig:weekly_forecasts}
+\end{figure}
+
+\subsection{Statistical Evaluation on Unseen Data}
+
+Paired moving block bootstrap analysis was conducted
+using 2,000 repetitions and block lengths of four,
+eight and twelve weeks.
+
+Table~\ref{tab:unseen_bootstrap_results} presents
+the four-week block bootstrap results for MAE improvement.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Unseen MAE improvement with 95\% confidence intervals}
+    \label{tab:unseen_bootstrap_results}
+    \begin{tabular}{lrrr}
+        \hline
+        Baseline & Improvement & Lower Bound & Upper Bound \\
+        \hline
+        Mean3       & 0.5146 & -1.5389 & 2.1047 \\
+        Persistence & 0.2341 & -1.4474 & 1.6844 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Positive improvement values indicate lower errors
+for LightGBM. However, the confidence intervals
+included zero across all three block lengths for
+both MAE and RMSE comparisons.
+
+Therefore, although LightGBM achieved lower observed
+forecasting errors, statistically significant superiority
+over the baseline methods could not be established.
+
+Figure~\ref{fig:bootstrap_intervals} presents the
+paired bootstrap confidence intervals for forecasting
+and alert performance differences across the evaluated
+block lengths.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {images/Figure_05_Bootstrap_Confidence_Intervals.png}
+    \caption{Paired bootstrap performance differences
+    with 95\% confidence intervals}
+    \label{fig:bootstrap_intervals}
+\end{figure}
+
+\subsection{Outbreak Alert Generation}
+
+Potential outbreak alerts were generated using
+historical RDHS-specific monthly thresholds.
+
+The reference period from 2019 to 2023 contained
+6,786 historical observations. A total of 312
+thresholds were calculated across the 26 RDHS
+areas and 12 calendar months.
+
+Each threshold was defined as the historical mean
+plus two standard deviations. An alert was generated
+when the predicted dengue case count exceeded
+the corresponding regional and monthly threshold.
+
+The thresholds and prediction-based alerts were
+locked before accessing the protected test outcomes.
+
+\subsection{Outbreak Alert Performance}
+
+Table~\ref{tab:outbreak_performance} presents the
+outbreak alert classification performance of the
+three forecasting methods.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Outbreak alert performance on unseen data}
+    \label{tab:outbreak_performance}
+    \begin{tabular}{lrrrr}
+        \hline
+        Method & Precision & Recall & F1 & Accuracy \\
+        \hline
+        LightGBM   & 0.4888 & \textbf{0.5874} & 0.5336 & 0.8793 \\
+        Mean3      & 0.5575 & 0.5650 & 0.5612 & 0.8962 \\
+        Persistence & \textbf{0.5639} & 0.5740
+                    & \textbf{0.5689} & \textbf{0.8978} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Among the 1,898 unseen observations, 223 actual
+observations exceeded their corresponding historical
+thresholds. LightGBM generated 268 predicted alerts.
+
+Table~\ref{tab:lightgbm_confusion_matrix} presents
+the confusion matrix of the LightGBM alert predictions.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Confusion matrix of LightGBM outbreak alerts}
+    \label{tab:lightgbm_confusion_matrix}
+    \begin{tabular}{lrr}
+        \hline
+        Actual Condition & Predicted Alert & No Alert \\
+        \hline
+        Threshold exceeded     & 131 & 92 \\
+        Threshold not exceeded & 137 & 1,538 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+LightGBM achieved the highest observed recall,
+identifying 58.74\% of the actual threshold exceedances.
+However, its precision was lower than that of both
+baseline methods, resulting in more false alerts.
+
+The Persistence baseline achieved the highest F1-score,
+indicating a better observed balance between precision
+and recall. Bootstrap confidence intervals for recall
+and F1-score differences included zero, meaning that
+statistically significant differences could not be
+established for these metrics. LightGBM recorded lower
+observed precision than both baseline methods.
+
+Figure~\ref{fig:alert_confusion_matrices} presents
+the confusion matrices for threshold-based alert
+classification across the three evaluated
+forecasting methods.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {images/Figure_03_Confusion_Matrices.png}
+    \caption{Confusion matrices for threshold-based
+    alerts generated by LightGBM, Mean3, and Persistence}
+    \label{fig:alert_confusion_matrices}
+\end{figure}
+
+\section{Discussion of Findings}
+
+The findings demonstrate both the potential and
+limitations of using historical dengue and meteorological
+data for four-week-ahead dengue forecasting in Sri Lanka.
+
+\subsection{Influence of Feature Selection}
+
+Feature Set C achieved the best overall validation
+performance for both LightGBM and Elastic Net, while
+Feature Set A performed best for SARIMAX.
+
+These results indicate that the effectiveness of
+additional meteorological features depends on the
+forecasting model. A larger feature set does not
+necessarily produce better predictions for every
+model.
+
+The improved LightGBM performance with Set C suggests
+that a broader range of meteorological lags may provide
+useful predictive information. However, the results
+do not establish the individual contribution or causal
+influence of each meteorological variable.
+
+\subsection{Effectiveness of Machine Learning Models}
+
+LightGBM achieved the lowest pooled validation MAE
+among the three forecasting models and was therefore
+selected for final training.
+
+Its ability to represent nonlinear relationships and
+interactions between predictors may have contributed
+to its observed performance. However, Elastic Net
+achieved a lower validation RMSE, demonstrating that
+different forecasting approaches have different strengths.
+
+The final unseen evaluation also showed lower observed
+MAE and RMSE for LightGBM compared with both simple
+forecasting baselines.
+
+Nevertheless, the statistical analysis did not establish
+significant superiority over the baseline methods.
+This finding highlights the importance of including
+simple forecasting methods when evaluating more
+complex machine learning approaches.
+
+\subsection{Temporal and Regional Variation}
+
+Forecasting performance varied across reporting years
+and RDHS areas. All three forecasting models experienced
+higher validation errors during 2023, while the final
+LightGBM model recorded higher prediction errors during
+the partial 2026 testing period.
+
+Regional differences were also observed, with relatively
+large absolute prediction errors in high-burden areas
+such as Colombo and Gampaha.
+
+These findings suggest that predictive performance
+should be assessed across individual geographical
+regions and reporting periods rather than relying
+exclusively on pooled evaluation metrics.
+
+\subsection{Effectiveness of Outbreak Alerts}
+
+The threshold-based alert mechanism demonstrated
+the feasibility of converting dengue case forecasts
+into potential early warnings.
+
+LightGBM identified a greater proportion of actual
+threshold exceedances than the baseline methods.
+However, its lower precision resulted in a higher
+number of false alerts.
+
+The Persistence baseline achieved a higher observed
+F1-score, indicating that improved case count forecasting
+does not automatically result in improved outbreak
+alert performance.
+
+Therefore, the alert mechanism requires further
+refinement to achieve a suitable balance between
+missed historical threshold exceedances and false
+alerts. These results should not be interpreted as
+performance measures against independently confirmed
+epidemiological outbreaks.
+
+\subsection{Practical Implications}
+
+The selected forecasting model provides a mechanism
+for estimating dengue cases four reporting weeks
+ahead across all 26 RDHS areas.
+
+Such forecasts could support public health planning
+by identifying potential increases in dengue cases
+and assisting the prioritization of regional
+surveillance activities.
+
+However, the limitations identified in the unseen
+evaluation indicate that the proposed approach should
+be used as a supplementary decision support tool
+rather than as an automated replacement for established
+public health surveillance and outbreak confirmation
+procedures.
+
+\subsection{Interpretation of Research Findings}
+
+The study demonstrates the feasibility of combining
+historical dengue observations, meteorological
+information and regional characteristics within
+a common forecasting framework.
+
+Although LightGBM achieved the lowest pooled validation
+MAE among the evaluated forecasting models, its limited
+improvement over simple baselines during unseen testing
+indicates that additional predictors and further
+methodological refinements may be necessary to achieve
+more reliable early warning performance.
+
+Furthermore, LightGBM recorded lower alert precision
+than both baseline methods, highlighting the distinction
+between accurate case count forecasting and reliable
+alert generation.
+
+These findings demonstrate that improvements in case
+count forecasting do not necessarily translate into
+improvements in outbreak alert classification.
+
+Furthermore, the generated alerts represent historical
+threshold exceedances rather than independently
+confirmed epidemiological outbreak events. Therefore,
+the proposed system should be considered a decision
+support prototype rather than a replacement for
+official dengue surveillance procedures.
+
+\subsection{Dashboard Implementation Results}
+
+The selected LightGBM model with Feature Set C was
+successfully integrated into an interactive Streamlit
+dashboard. The application supports dengue case
+forecasting and regional alert generation across
+all 26 RDHS areas in Sri Lanka.
+
+The forecast generation functionality was demonstrated
+using historical observations from September to
+November 2024.
+
+Using observations up to the reporting week ending
+8 November 2024, the application generated forecasts
+for the reporting week from 30 November to
+6 December 2024.
+
+The results of the historical replay demonstration
+are presented in Table~\ref{tab:dashboard_replay}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Dashboard historical replay demonstration}
+    \label{tab:dashboard_replay}
+    \begin{tabular}{lc}
+        \toprule
+        \textbf{Description} & \textbf{Result} \\
+        \midrule
+        Forecasting model & LightGBM -- Set C \\
+        Model input features & 61 \\
+        Forecasting horizon & Four reporting weeks \\
+        RDHS areas covered & 26 \\
+        Total predicted cases & 788.3 \\
+        Areas above threshold & 0 \\
+        Areas at or below threshold & 26 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The historical replay example demonstrates the
+integration of the preprocessing components, trained
+model, reporting calendar, regional thresholds,
+and dashboard visualisation. As the example uses
+training-period observations, it does not constitute
+independent model evaluation.
+
+The historical evaluation mode additionally presents
+saved forecasts, observed dengue cases, and model
+performance results from the unseen testing period.
+
+The dashboard was deployed using Streamlit Community
+Cloud, providing browser-based access to the developed
+research prototype. Further prospective testing is
+required before operational adoption in public health
+surveillance.
+
+The project repository and deployed application are
+provided in Appendices A and B, respectively.
+
+Figure~\ref{fig:dashboard_forecast} illustrates the
+forecast generation and regional alert interface
+of the developed dashboard.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {images/dashboard_forecast.png}
+    \caption{Dengue forecasting and regional alert
+    dashboard}
+    \label{fig:dashboard_forecast}
+\end{figure}
+
+\section{Chapter Summary}
+
+This chapter presented the experimental results of
+the proposed dengue forecasting approach, including
+exploratory data analysis, feature engineering, model
+training, feature set selection and unseen data evaluation.
+
+Four predefined feature sets were evaluated using
+LightGBM, Elastic Net and SARIMAX under a common
+temporal validation protocol.
+
+LightGBM with Feature Set C was selected based on
+its lowest pooled validation MAE. The selected model
+was subsequently retrained using 11,726 eligible
+historical records and evaluated on 1,898 unseen
+observations from the 2025 and partial 2026 reporting
+years.
+
+The final model achieved an MAE of 15.5277 and an
+RMSE of 31.1343. Although these results were better
+than the observed baseline forecasting errors,
+statistically significant improvements over the
+baseline methods could not be established.
+
+The threshold-based outbreak alert mechanism achieved
+a recall of 58.74\% and a precision of 48.88\%,
+demonstrating both its potential and limitations
+for early warning applications.
+
+The selected forecasting model was integrated into
+a Streamlit dashboard that supports forecast generation,
+regional threshold-based alerts, and historical
+evaluation. The deployed application demonstrates
+the practical integration of the research components,
+although further operational validation is required.
+
+The following chapter presents the overall research
+conclusions, contributions, limitations and
+recommendations for future work.

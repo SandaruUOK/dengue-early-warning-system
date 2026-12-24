@@ -1,0 +1,360 @@
+%% chapters/chapter01/chapter01.tex
+%% CHAPTER 1: INTRODUCTION
+
+\chapterfigpath{chapter01}
+
+\chapter{Introduction}
+\label{chap:introduction}
+
+
+\section{Background}
+\label{sec:background}
+
+Dengue fever remains a major mosquito-borne public 
+health challenge in Sri Lanka. The transmission of 
+dengue is influenced by various epidemiological, 
+environmental, seasonal, and geographical factors. 
+Climatic variables, particularly rainfall, temperature, 
+and relative humidity, play an important role in 
+mosquito breeding, survival, and disease transmission. 
+Sri Lanka's monsoonal climate also contributes to 
+seasonal and regional variations in dengue incidence 
+\cite{fernando2024,prabodanie2020,withanage2018}.
+
+Previous studies have demonstrated that dengue incidence 
+varies across geographical areas and climatic zones. 
+Furthermore, the effects of climatic conditions on 
+dengue incidence may occur after a certain period rather 
+than immediately. Therefore, understanding regional 
+differences and delayed climatic effects is important 
+for developing effective dengue forecasting approaches 
+\cite{prabodanie2020,withanage2018}.
+
+Although existing dengue surveillance systems provide 
+valuable information for monitoring disease incidence, 
+reported case counts primarily reflect infections that 
+have already occurred. Predictive approaches can 
+complement retrospective surveillance by providing 
+additional lead time for preventive measures, resource 
+allocation, and public health preparedness.
+
+Statistical and machine learning approaches have 
+increasingly been applied to dengue forecasting. 
+However, geographical limitations, differences in 
+temporal aggregation, and the lack of a common model 
+evaluation framework remain important considerations 
+when developing nationwide forecasting systems 
+\cite{uduwanage2025,wickramasinghe2026}.
+
+This research focuses on developing a dengue outbreak 
+early warning system covering all 26 Regional Director 
+of Health Services (RDHS) areas in Sri Lanka. Historical 
+weekly dengue case counts are integrated with temperature 
+and relative humidity data obtained from NASA POWER and 
+rainfall data obtained from NASA GPM IMERG 
+\cite{nasapower_meteorology,nasa_imerg}.
+
+The study systematically evaluates predefined feature 
+sets and compares LightGBM, Elastic Net Regression, 
+and SARIMAX under a common time-aware evaluation 
+framework. The forecasting framework aims to predict 
+dengue case counts four reporting weeks ahead. The developed system presents numerical dengue forecasts
+and localised outbreak-risk information through an
+interactive Streamlit dashboard.
+
+\section{Problem Statement}
+\label{sec:problem_statement}
+
+Sri Lanka has an established dengue surveillance system that provides valuable information on reported dengue incidence. However, surveillance records primarily reflect infections that have already occurred, limiting the time available for preventive interventions. Therefore, a predictive early warning framework is needed to support timely and geographically targeted public health interventions.
+
+Several challenges in existing dengue forecasting approaches motivate this research:
+
+\begin{enumerate}
+    \item \textbf{Limited geographical coverage:} Many existing dengue forecasting studies focus on selected districts. However, dengue incidence varies across geographical areas and climatic zones, making it important to evaluate forecasting approaches across all 26 RDHS areas in Sri Lanka \cite{prabodanie2020,wickramasinghe2026}.
+
+    \item \textbf{Delayed climatic effects:} The influence of rainfall, temperature, and relative humidity on dengue incidence may occur after different time delays. Therefore, identifying relevant lagged climatic relationships is important for developing effective forecasting models \cite{withanage2018}.
+
+    \item \textbf{Limited comparative evaluation:} Existing studies employ different forecasting models, datasets, geographical coverage, and temporal resolutions. These differences make direct comparisons difficult and motivate the evaluation of multiple forecasting approaches under a consistent four-week-ahead validation framework \cite{withanage2018,uduwanage2025}.
+
+    \item \textbf{Practical decision-support requirements:} Numerical dengue case forecasts alone may not provide sufficient information for public health decision-making. Forecasts should be complemented by interpretable, localised outbreak-risk alerts and presented in an accessible manner to support preventive planning.
+\end{enumerate}
+
+Accordingly, the central research problem is the need for a nationally scoped, RDHS-level dengue outbreak early warning framework that integrates historical dengue incidence and climatic information, evaluates multiple forecasting models under a consistent methodology, and provides four-week-ahead case forecasts and localised risk alerts to support public health decision-making.
+
+\section{Research Objectives}
+\label{sec:research_objectives}
+
+The primary objective of this research is to develop a 
+data-driven dengue outbreak early warning and 
+decision-support system that provides dengue incidence 
+forecasts four reporting weeks ahead across all 26 
+RDHS areas in Sri Lanka.
+
+The specific objectives of this research are:
+
+\begin{enumerate}
+
+    \item \textbf{Data Integration:}
+    To construct a unified weekly dataset covering all 
+    26 RDHS areas by integrating historical dengue 
+    case records with rainfall, temperature, and 
+    relative humidity data.
+
+    \item \textbf{Regional and Climatic Analysis:}
+    To investigate geographical variations, seasonal 
+    patterns, and delayed relationships between 
+    climatic variables and dengue incidence.
+
+    \item \textbf{Systematic Feature Set Evaluation:}
+    To construct and evaluate four predefined feature 
+    sets incorporating historical dengue incidence, 
+    geographical information, seasonal features, 
+    lagged meteorological variables, and rainfall 
+    anomalies.
+
+    \item \textbf{Comparative Model Development:}
+    To develop, tune, and evaluate LightGBM, Elastic 
+    Net Regression, and SARIMAX across the four 
+    predefined feature sets under a consistent 
+    temporal validation framework.
+
+    \item \textbf{Forecasting Performance Evaluation:}
+To compare forecasting models using temporal
+development validation, appropriate error metrics,
+and baseline forecasts, and to assess the selected
+model using independent held-out testing periods.
+
+    \item \textbf{Early Warning Generation:}
+    To generate dengue case forecasts and localised 
+    outbreak-risk information four reporting weeks 
+    ahead.
+
+    \item \textbf{Decision-Support System Development:}
+    To develop an interactive web-based dashboard 
+    for presenting RDHS-level dengue forecasts, 
+    historical trends, model performance, and 
+    outbreak-risk information to support public 
+    health decision-making.
+
+\end{enumerate}
+\section{Research Questions}
+\label{sec:research_questions}
+
+This research addresses the following research questions:
+
+\begin{enumerate}
+
+    \item \textbf{RQ1:} What temporal relationships and geographical variations exist between weekly dengue incidence and climatic variables, including rainfall, temperature, and relative humidity, across the 26 RDHS areas in Sri Lanka?
+
+    \item \textbf{RQ2:} Which model and feature set 
+combination provides the best four-week-ahead 
+dengue case forecasts across the 26 RDHS areas 
+based on MAE, RMSE, forecast bias, and baseline 
+comparisons during temporal development validation?
+
+    \item \textbf{RQ3:} How effectively can the selected forecasting framework identify localised dengue outbreak-risk conditions four weeks in advance?
+
+    \item \textbf{RQ4:} How can RDHS-level dengue forecasts and outbreak-risk alerts be presented through an interactive dashboard to support public health decision-making?
+
+\end{enumerate}
+
+
+\section{Scope and Limitations}
+\label{sec:scope_limitations}
+
+\subsection{Scope}
+
+The scope of this research is defined as follows:
+
+\begin{itemize}
+
+    \item \textbf{Geographical Scope:}
+    The study covers all 26 RDHS administrative 
+    health areas in Sri Lanka, including the Wet, 
+    Dry, and Intermediate climatic zones.
+
+    \item \textbf{Temporal Scope:}
+    The study uses historical weekly observations 
+    covering the period from 2016 to May 2026, 
+    subject to the availability and consistency 
+    of the original data sources.
+
+    \item \textbf{Epidemiological Data:}
+    Historical weekly dengue case counts are obtained 
+    from the Weekly Epidemiological Reports published 
+    by the Epidemiology Unit of the Ministry of Health, 
+    Sri Lanka.
+
+    \item \textbf{Meteorological Data:}
+    Temperature and relative humidity data are obtained 
+    from NASA POWER, while rainfall data are obtained 
+    from NASA GPM IMERG. Daily meteorological observations 
+    are aggregated into weekly mean temperature, mean 
+    relative humidity, and total rainfall values.
+
+    \item \textbf{Analytical Scope:}
+    The study includes exploratory data analysis, 
+    climate-lag analysis, feature engineering, and 
+    automated evaluation of four predefined feature 
+    sets, namely Sets A, B, C, and D.
+
+    \item \textbf{Feature Engineering Scope:}
+    The predictor configurations incorporate historical 
+    dengue incidence, lagged meteorological observations, 
+    rainfall anomalies, one-hot encoded RDHS and climatic 
+    zone information, and cyclical seasonal features.
+
+    \item \textbf{Modelling Scope:}
+    LightGBM, Elastic Net Regression, and SARIMAX are 
+    independently trained and tuned across the four 
+    predefined feature sets, resulting in 12 
+    model--feature-set combinations.
+
+    \item \textbf{Evaluation Scope:}
+    Model development and selection are conducted using 
+    four expanding-window temporal validation folds 
+    covering 2021--2024, with inner temporal validation 
+    for hyperparameter optimisation. Data from 2025 
+    and the available period of 2026 are reserved 
+    for independent unseen testing.
+
+    \item \textbf{Performance Evaluation Scope:}
+    Forecasting performance is assessed using Mean 
+    Absolute Error (MAE), Root Mean Squared Error 
+    (RMSE), forecast bias, and comparisons against 
+    historical baseline forecasts.
+
+    \item \textbf{Prediction Scope:}
+    The forecasting framework aims to predict weekly 
+    dengue case counts four actual reporting weeks 
+    ahead for each of the 26 RDHS areas.
+
+    \item \textbf{System Scope:} The research includes
+experiment tracking, model management, and the
+development of an interactive Streamlit dashboard.
+The dashboard integrates the selected forecasting model
+and preprocessing components to generate regional
+dengue forecasts and threshold-based alerts. It also
+presents historical trends and model evaluation results.
+The application is deployed using Streamlit Community
+Cloud. Automated model monitoring and retraining are
+considered as future operational extensions.
+
+\end{itemize}
+
+
+\subsection{Limitations}
+
+The following limitations are acknowledged in this 
+research:
+
+\begin{itemize}
+
+    \item \textbf{Human Mobility Data:}
+    Human mobility was considered during the initial 
+    research design. However, access to the required 
+    data was limited by privacy, security, and data 
+    availability constraints. Therefore, human mobility 
+    is excluded from the implemented predictor sets.
+
+    \item \textbf{Meteorological Data Limitations:}
+    NASA POWER and NASA GPM IMERG provide geographically 
+    consistent meteorological estimates. However, these 
+    estimates may not fully represent local microclimatic 
+    conditions within individual RDHS areas.
+
+    \item \textbf{Historical Data Quality and Reporting Delays:}
+Changes in historical reporting formats introduce 
+challenges in data extraction, standardisation, 
+and temporal alignment. Epidemiological reports 
+may also become available after the corresponding 
+reporting week ends. Therefore, retrospective 
+forecasting performance may differ from real-time 
+operational performance.
+
+     \item \textbf{Reporting Calendar Variations:}
+Epidemiological reporting weeks changed from 
+a Saturday--Friday schedule to a Monday--Sunday 
+schedule in 2026. The forecasting horizon is 
+therefore defined as four actual reporting weeks. 
+This generally corresponds to 28 days between 
+week start dates, but extends to 30 days for 
+observations crossing the reporting calendar 
+transition.
+
+    \item \textbf{Limited Predictor Availability:}
+    The study primarily considers historical dengue 
+    incidence, meteorological variables, geographical 
+    categories, and seasonal information. Additional 
+    factors, including mosquito density, socioeconomic 
+    conditions, population mobility, and vector-control 
+    activities, are not comprehensively represented.
+
+    \item \textbf{Restricted Geographical Representation:}
+    RDHS and climatic zone information are represented 
+    through categorical encoding. These representations 
+    do not fully capture geographical distances, 
+    spatial interactions, or environmental differences 
+    within individual regions.
+
+    \item \textbf{Geographical Generalisability:}
+    The forecasting framework is developed using 
+    Sri Lankan epidemiological and climatic data. 
+    Its applicability to other countries or geographical 
+    regions requires further validation.
+
+    \item \textbf{Operational Validation:}
+    The proposed early warning system is a research 
+    prototype intended to support public health 
+    decision-making. Further prospective and operational 
+    validation is required before its adoption within 
+    official public health workflows.
+
+\end{itemize}
+
+
+\section{Significance of the Study}
+\label{sec:significance}
+
+This research contributes to the development of proactive, data-driven dengue early warning approaches in Sri Lanka. By integrating historical epidemiological and meteorological data with predictive modelling techniques, the study aims to support earlier identification of potential increases in dengue incidence.
+
+The significance of this research can be described as follows:
+
+\begin{itemize}
+
+    \item \textbf{National-Scale Geographical Coverage:} The study establishes a common forecasting framework covering all 26 RDHS areas in Sri Lanka, enabling the investigation of regional dengue patterns beyond frequently studied geographical locations.
+
+    \item \textbf{Improved Understanding of Climatic Relationships:} The investigation of lagged climatic variables and regional differences contributes to a better understanding of the temporal relationships between weather conditions and dengue incidence.
+
+    \item \textbf{Systematic Feature Engineering and Model Comparison:} The study evaluates alternative feature configurations and forecasting models under a consistent experimental methodology. This provides a structured basis for identifying suitable predictors and forecasting approaches for dengue prediction in Sri Lanka.
+
+    \item \textbf{Proactive Public Health Planning:} Four-week-ahead dengue forecasts and localised outbreak-risk alerts have the potential to support earlier preventive interventions, preparedness, and more effective resource allocation.
+
+    \item \textbf{Practical Decision Support:} The developed
+interactive dashboard presents dengue forecasts,
+regional threshold-based alerts, and historical trends
+in an accessible visual format. It demonstrates how
+forecasting results could support public health planning
+and geographically targeted preventive measures,
+subject to further operational validation.
+
+    \item \textbf{Reusable Research Foundation:} The integrated dataset, reproducible data preparation procedures, feature-engineering techniques, and temporal evaluation framework provide a foundation for future dengue forecasting research and potential operational extensions.
+
+\end{itemize}
+
+
+
+\section{Thesis Organization}
+\label{sec:organization}
+
+This thesis is organised into five chapters.
+
+\textbf{Chapter 1: Introduction} presents the research background, problem statement, research objectives, research questions, scope and limitations, and significance of the study.
+
+\textbf{Chapter 2: Literature Review} examines existing research on dengue epidemiology, climatic influences, spatiotemporal patterns, forecasting techniques, and early warning systems. It also identifies the research gaps addressed by this study.
+
+\textbf{Chapter 3: Methodology} describes the research design, data collection, data preprocessing, exploratory data analysis, climate-lag analysis, feature engineering, feature selection, model development, temporal validation strategy, evaluation metrics, and decision-support system architecture.
+
+\textbf{Chapter 4: Results and Analysis} presents the experimental findings, climate-lag analysis results, feature selection results, comparative model performance, unseen testing results, outbreak-risk evaluation, and decision-support system evaluation.
+
+\textbf{Chapter 5: Conclusion} summarises the major research findings and contributions, discusses the limitations of the study, and provides recommendations and directions for future research.
