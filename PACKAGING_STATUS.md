@@ -58,9 +58,16 @@ cases with no RDHS areas exceeding their thresholds.
 The replay uses training-period observations and is not
 independent prospective validation.
 
-Cloud historical evaluation access and table rendering
-were confirmed. Full prospective operational validation
-remains outside the scope of the current prototype.
+The deployed Streamlit application was successfully
+tested for historical evaluation, historical replay
+forecasting, weekly CSV uploads, new weekly data
+appending, forecast generation and regional alert
+calculation.
+
+The implemented functionality was verified in both
+local and cloud environments. Further prospective
+and public health operational validation remains
+outside the scope of the current research prototype.
 
 ## Reproducibility Notes
 
